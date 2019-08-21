@@ -36,3 +36,35 @@ Adjacent Parent:
 | 4-35  | hash  |
 
 total: 36 bytes
+
+## Fields
+
+**POW related values**:
+
+Arithmetic operations and comparisons on `parent`, `target`, `weight`, and `hash` 
+interpret the value as unsigned 256 bit integral numbers in little endian encoding.
+
+**Time Stamps**:
+
+`time` is a little endian twoth complement encoded integral number that counts SI microseconds since POSIX epoch. This number can be expected to always always positive (highest bit is 0).
+
+**Numbers**:
+
+* `height` is a little endian encoded unsigned integral 64 bit number.
+* `length` is a little endian encoded unsigned integral 16 bit number.
+
+**Version**:
+
+`version` identifies the chainweb version. It is a 32 bit value in little endian encoding.
+Values up tow 0x0000FFFF are reserved for production versions (which includes `Development` and testnets).
+
+| value      | version     |
+| ---------- | ----------- |
+| 0x00000001 | Development |
+| 0x00000004 | Testnet02   |
+
+**Other**:
+
+* `nonce` is any sequence of 8 bytes that is only compared for equality.
+* `chain` is any sequence of 4 bytes that identifies a chain and can be compared for equality.
+* `payload` is any sequence of 32 bytes that is a cryptographic hash of the payload associated with the block and can be compared for equality.
