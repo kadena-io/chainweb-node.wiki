@@ -56,7 +56,7 @@ interpret the value as unsigned 256 bit integral numbers in little endian encodi
 **Version**:
 
 `version` identifies the chainweb version. It is a 32 bit value in little endian encoding.
-Values up tow 0x0000FFFF are reserved for production versions (which includes `Development` and testnets).
+Values up to 0x0000FFFF are reserved for production versions (which includes `Development` and testnets).
 
 | value      | version     |
 | ---------- | ----------- |
