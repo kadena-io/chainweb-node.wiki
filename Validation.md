@@ -79,27 +79,27 @@ Intrinsic block header properties:
 
 Inductive block header properties:
 
-6.  [`prop_block_height`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs#L239):
+7.  [`prop_block_height`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs#L239):
     the height of the genesis block header is 0 and the block height of the
     parent header plus one, otherwise.
 
-7.  [`prop_block_chainwebVersion`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs#L244):
+8.  [`prop_block_chainwebVersion`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs#L244):
 
-8.  [`prop_block_creationTime`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs#L247):
+9.  [`prop_block_creationTime`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs#L247):
 
-9.  [`prop_block_weight`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs#L252):
+10.  [`prop_block_weight`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs#L252):
 
-10. [`prop_block_chainId`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs#L257):
+11. [`prop_block_chainId`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs#L257):
 
-11. `prop_block_target`: The target of the block is either the target of the
+12. `prop_block_target`: The target of the block is either the target of the
     parent or that target for the adjusted target for the first block in an
     epoch.
 
-12. `prop_block_epoch`: The epoch time of the block is either the epoch time of
+13. `prop_block_epoch`: The epoch time of the block is either the epoch time of
     the parent of the parent or the block creation time for the first block in
     an epoch.
 
-13. [`prop_payload_hash`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/Sync/WebBlockHeaderStore.hs#L299):
+14. [`prop_payload_hash`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/Sync/WebBlockHeaderStore.hs#L299):
     The payload hash matches the payload hash computed from the
     `PayloadWithOutputs` data structure that results from calling pact
     validation with the `PayloadData` of the block for the parent hash of the
@@ -112,7 +112,7 @@ Inductive block header properties:
 
 Intrinsic:
 
-14. [`prop_block_adjacent_chains`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/Sync/WebBlockHeaderStore.hs#L279):
+15. [`prop_block_adjacent_chains`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/Sync/WebBlockHeaderStore.hs#L279):
     There is an adjacent parent entry for each adjacent chain of the chain of
     the block header for the Chainweb version of the block header.
 
@@ -120,9 +120,9 @@ Intrinsic:
 
 Inductive:
 
-15.  `prop_block_adjacent_chainId`:
-16.  `prop_block_adjacent_chainwebVersion`:
-17.  `prop_block_adjacent_creationTime`:
+16.  `prop_block_adjacent_chainId`:
+17.  `prop_block_adjacent_chainwebVersion`:
+18.  `prop_block_adjacent_creationTime`:
 
 Existence of adjacent parent hashes is guaranteed by the
 [dependency resolution
@@ -157,40 +157,40 @@ This is enforced by the cut merging code, in particular in the function
 
 In particular it is guaranteed that
 
-*   block headers are from the ChainGraph of the Cut,
-*   the result cut has valid braiding, and
-*   the result cut is a cut.
+1.  block headers are from the ChainGraph of the Cut,
+2.  the result of joining two cuts is a cut, and
+3.  the result of joining to cuts has valid braiding.
 
 # Payload Validation
 
 The following list is incomplete.
 
-*   Each transaction hash is unique
+1.  Each transaction hash is unique
     (Question: the pact documentation states that each transaction nonce is
     unique which is a strictly stronger property. Is this needed?)
 
-*   Outputs correspond to the pact semantics for the respective pact version on
+2.  Outputs correspond to the pact semantics for the respective pact version on
     on the chain for the given block. I.e. the db state at the beginning of the
     transaction is the db state at the end of the previous transaction.
 
-*   Chain id is matches the chain id of the block
+3.  Chain id is matches the chain id of the block
 
-*   Chainweb version matches the version of the block
+4.  Chainweb version matches the version of the block
 
 # Implementation
 
 For each block header in the block header db it is guaranteed that
 
-*   the block satisfies all block validation properties,
-*   the parent header exists in the block header db,
-*   all adjacent parent headers exist the block header dbs of their respective
+1.  the block satisfies all block validation properties,
+2.  the parent header exists in the block header db,
+3.  all adjacent parent headers exist the block header dbs of their respective
     chains, and
-*   the payload for the payload hash exists in the payload db.
+4.  the payload for the payload hash exists in the payload db.
 
 For each cut in the cut db it is guaranteed that
 
-*   each block header in the cut exists in the block header db and
-*   the blocks in the cut satisfy the Chainweb braiding properties.
+5.  each block header in the cut exists in the block header db and
+6.  the blocks in the cut satisfy the Chainweb braiding properties.
 
 TODO: describe guarantees of the pact database.
 
