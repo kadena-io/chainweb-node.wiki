@@ -44,6 +44,11 @@ The reminder of this document is concerned only with *Chainweb Consistency*.
 
 # Block Validation
 
+We distinguish between intrinsic and inductive properties. Intrinsic properties
+are properties of just a single block header and don't depend on the chain
+context. Inductive properties relate the block header to it's context in a chain
+and are established inductively with respect to the parent header.
+
 Most (pure) properties of block headers are implemented in the module
 [Chainweb.BlockHeader.Validation](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs).
 The module is well documented, and the code of most properties is short and easy
@@ -137,12 +142,16 @@ block headers in the block header database have a valid braiding.
 
 ## Not Yet Enforced
 
+The following properties hold by construction for networks based on
+chainweb-node, but are not enforced yet during validation. This must be
+implemented before we go public:
+
 *   `prop_pow_hash`
 *   `prop_block_target`
 *   `prop_block_epoch`
 *   `prop_block_current`
 
-Not explicitly checked but covered by other validation
+Not explicitly checked but covered by other validation properties:
 
 *   `prop_block_adjacent_chains` (covered by adjacent parent validation)
 *   `prop_block_adjacent_chainId` (covered by adjacent parent validation + chain properties)
