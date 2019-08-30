@@ -65,9 +65,7 @@ Intrinsic block header properties:
     The block hash of the block header is the result of computing the hash for
     the block.
 
-3.  `prop_pow_hash`:
-    The POW hash of the block header is the result of computing the POW hash of
-    the block.
+3.  `prop_block_pow`: The POW hash of the block header is smaller or equal than the target.
 
 4.  [`prop_block_genesis_parent`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs#L224):
     A block header is the genesis block header of the chain and the Chainweb
@@ -85,24 +83,33 @@ Intrinsic block header properties:
 Inductive block header properties:
 
 7.  [`prop_block_height`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs#L239):
-    the height of the genesis block header is 0 and the block height of the
+    The height of the genesis block header is 0 and the block height of the
     parent header plus one, otherwise.
 
 8.  [`prop_block_chainwebVersion`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs#L244):
+    The chainweb version of the header equals the version of the parent header.
 
 9.  [`prop_block_creationTime`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs#L247):
+    The creation time of the block header is strictly larger than the creation
+    time of the parent header.
 
-10.  [`prop_block_weight`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs#L252):
+10. [`prop_block_weight`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs#L252):
+    The weight of the block header is difficulty of the POW target of the header
+    plus the weight of the parent header.
 
 11. [`prop_block_chainId`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs#L257):
+    The chain id of the block header equals the chain id of the parent header.
 
-12. `prop_block_target`: The target of the block is either the target of the
-    parent or that target for the adjusted target for the first block in an
-    epoch.
+12. `prop_block_target`:
+    The given target of the block is not correct. The target of the first block
+    of an epoch is the adjusted target of the previous epoch. For all other
+    blocks the target equals the target of the parent block.
 
-13. `prop_block_epoch`: The epoch time of the block is either the epoch time of
-    the parent of the parent or the block creation time for the first block in
-    an epoch.
+13. `prop_block_epoch`:
+    The epoch start time value of the block is incorrect. The epoch start time
+    of the first block of an epoch equals the block creation time of that block.
+    For all other blocks the epoch start time equls the epoch start time of the
+    parent block.
 
 14. [`prop_payload_hash`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/Sync/WebBlockHeaderStore.hs#L299):
     The payload hash matches the payload hash computed from the
@@ -146,9 +153,6 @@ The following properties hold by construction for networks based on
 chainweb-node, but are not enforced yet during validation. This must be
 implemented before we go public:
 
-*   `prop_pow_hash`
-*   `prop_block_target`
-*   `prop_block_epoch`
 *   `prop_block_current`
 
 Not explicitly checked but covered by other validation properties:
