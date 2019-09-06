@@ -1,4 +1,4 @@
-# BlockHeader Binary Format For 20 Chain Graph
+# BlockHeader Binary Format For Chain Graphs of Degree Three
 
 defined in `Chainweb.BlockHeader`
 
@@ -19,7 +19,7 @@ defined in `Chainweb.BlockHeader`
 
 total: 314 bytes
 
-Adjacent Parents Record (length 20):
+Adjacent Parents Record (length 3):
 
 | Bytes | Value     |
 | ----- | --------- |
