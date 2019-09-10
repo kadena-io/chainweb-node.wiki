@@ -2,22 +2,22 @@
 
 defined in `Chainweb.BlockHeader`
 
-| Size | Bytes   | Value     |
-| ---- | ------- | --------- |
-| 8    | 0-7     | nonce     |
-| 8    | 8-15    | time      |
-| 32   | 16-47   | parent    |
-| 110  | 48-157  | adjacents |
-| 32   | 158-189 | target    |
-| 32   | 190-221 | payload   |
-| 4    | 222-225 | chain     |
-| 32   | 226-257 | weight    |
-| 8    | 258-265 | height    |
-| 4    | 266-269 | version   |
-| 12   | 270-281 | miner     |
-| 32   | 282-313 | hash      |
+| Size | Bytes   | Value       |
+| ---- | ------- | ----------- |
+| 8    | 0-7     | nonce       |
+| 8    | 8-15    | time        |
+| 32   | 16-47   | parent      |
+| 110  | 48-157  | adjacents   |
+| 32   | 158-189 | target      |
+| 32   | 190-221 | payload     |
+| 4    | 222-225 | chain       |
+| 32   | 226-257 | weight      |
+| 8    | 258-265 | height      |
+| 4    | 266-269 | version     |
+| 8    | 270-277 | epoch start |
+| 32   | 278-309 | hash        |
 
-total: 314 bytes
+total: 302 bytes
 
 Adjacent Parents Record (length 3):
 
@@ -46,7 +46,7 @@ interpret the value as unsigned 256 bit integral numbers in little endian encodi
 
 **Time Stamps**:
 
-`time` is a little endian twoth complement encoded integral number that counts SI microseconds since POSIX epoch. This number can be expected to always always positive (highest bit is 0).
+`time` and `epoch start` are a little endian twoth complement encoded integral numbers that counts SI microseconds since POSIX epoch. These numbers are always positive (highest bit is 0).
 
 **Numbers**:
 
