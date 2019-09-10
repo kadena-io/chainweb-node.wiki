@@ -134,7 +134,6 @@ Inductive:
 
 16.  `prop_block_adjacent_chainId`:
 17.  `prop_block_adjacent_chainwebVersion`:
-18.  `prop_block_adjacent_creationTime`:
 
 Existence of adjacent parent hashes is guaranteed by the
 [dependency resolution
@@ -143,10 +142,6 @@ code](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/Sync/W
 Braiding is implied by cut validation, which provides a stronger guarantee. In
 particular each block that is part of a cut satisfies the braiding invariant.
 
-There is a [TODO](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/Sync/WebBlockHeaderStore.hs#L289)
-for adding the additional (but currently not strictly needed) guarantee that all
-block headers in the block header database have a valid braiding.
-
 ## Enforced Implicitely
 
 Not explicitly checked but covered by other validation properties:
@@ -154,7 +149,16 @@ Not explicitly checked but covered by other validation properties:
 *   `prop_block_adjacent_chains` (covered by adjacent parent validation)
 *   `prop_block_adjacent_chainId` (covered by adjacent parent validation + chain properties)
 *   `prop_block_adjacent_chainwebVersion` (covered by adjacent parent validation + chain properties)
-*   `prop_block_adjacent_creationTime` (covered by adjacent parent validation + chain properties)
+
+## Optional
+
+18.  `prop_block_adjacent_creationTime`: 
+    creation time of an adjacent block header is strictly smaller than the creation time of 
+    the block header.
+
+There is a [TODO](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/Sync/WebBlockHeaderStore.hs#L289)
+for adding the additional (but currently not strictly needed) guarantee that all
+block headers in the block header database have a valid braiding.
 
 # Cut Validation
 
