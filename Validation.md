@@ -147,13 +147,7 @@ There is a [TODO](https://github.com/kadena-io/chainweb-node/blob/master/src/Cha
 for adding the additional (but currently not strictly needed) guarantee that all
 block headers in the block header database have a valid braiding.
 
-## Not Yet Enforced
-
-The following properties hold by construction for networks based on
-chainweb-node, but are not enforced yet during validation. This must be
-implemented before we go public:
-
-*   `prop_block_current`
+## Enforced Implicitely
 
 Not explicitly checked but covered by other validation properties:
 
