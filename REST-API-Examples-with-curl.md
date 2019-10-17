@@ -1,3 +1,5 @@
+# Setup
+
 The following examples make use of the following environment variables.
 
 * `NODE`: Hostaddress (IP or domain name) of a chainweb node.
@@ -29,7 +31,9 @@ export CHAIN_ID=0
 export HEADER_ENCODING='-H accept:application/json;blockheader-encoding=object'
 ```
 
-# Block Header Encoding
+# Common Parameters 
+
+## Block Header Encoding
 
 *Base64 encoded JSON string:*
 
@@ -49,7 +53,7 @@ export HEADER_ENCODING='-H accept:application/json;blockheader-encoding=object'
 export HEADER_ENCODING='-H accept:application/octet-stream'
 ```
 
-# PAGING
+## PAGING
 
 Some endpoints return results in JSON object encoded pages. A page object contains the following properties:
 
@@ -62,7 +66,7 @@ Paging endpoints support the following optional query parameters:
 * `next`: the start of the next page. This is a block hash prefixed with either `exclusive:` or `inclusive:`.
 * `limit`: the maximum number of items in the result. The actual number of returned items may be less.
 
-# Ranges
+## Block Height Ranges
 
 Endpoints that return lists of block headers or block hashes support the specification of maximum and minimum block heights for the results.
 
