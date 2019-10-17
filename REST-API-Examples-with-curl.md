@@ -8,11 +8,19 @@ The following examples make use of the following environment variables.
 * `UPPER_BOUNDS`: a JSON array of block hashes. Used as upper limit (starting points) of branch queries
 * `LOWER_BOUNDS`: a JSON array of block hashes. Used as lower limit (cut-off points) of branch queries
 
-Example setup for devnet:
+*Example setup for devnet:*
 
 ```sh
 export NODE=us1.tn1.chainweb.com
 export CHAINWEB_VERSION=development
+export CHAIN_ID=0
+```
+
+*Example setup for devnet:*
+
+```sh
+export NODE=us1.testnet.chainweb.com
+export CHAINWEB_VERSION=testnet02
 export CHAIN_ID=0
 ```
 
