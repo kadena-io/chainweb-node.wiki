@@ -106,6 +106,8 @@ By default headers are included in the result as base64 encoded JSON strings. Ad
 
 The endpoints accepts paging query parameters.
 
+*POST body:*
+
 ```sh
 export BOUNDS="{\"upper\":${UPPER_BOUNDS}, \"lower\":${LOWER_BOUNDS}}"
 ```
