@@ -8,6 +8,8 @@ The following examples make use of the following environment variables.
 * `UPPER_BOUNDS`: a JSON array of block hashes. Used as upper limit (starting points) of branch queries
 * `LOWER_BOUNDS`: a JSON array of block hashes. Used as lower limit (cut-off points) of branch queries
 * `HEADER_ENCODING`: the accept header for selecting the block header encoding (see below)
+* `NEXT`: the value of the `next` property of a result page. Used as cursor for paging endpoints. 
+* `LIMIT`: the maximum number of items in a requested page.
 
 *Example setup for testnet:*
 
@@ -46,6 +48,19 @@ export HEADER_ENCODING='-H accept:application/json;blockheader-encoding=object'
 ```sh
 export HEADER_ENCODING='-H accept:application/octet-stream'
 ```
+
+# PAGING
+
+Some endpoints return results in JSON object encoded pages. A page object contains the following properties:
+
+* `items`: an array of JSON encoded result items,
+* `next`: the cursor the defines the start of the next page, and
+* `limit`: the number of items in the result.
+
+Paging endpoints support the following optional query parameters:
+
+* `next`: the start of the next page. This is a block hash prefixed with either `exclusive:` or `inclusive:`.
+* `limit`: the maximum number of items in the result. The actual number of returned items may be less.
 
 # Cut
 
