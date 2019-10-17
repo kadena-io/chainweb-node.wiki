@@ -15,7 +15,7 @@ The following examples make use of the following environment variables.
 export NODE=us1.tn1.chainweb.com
 export CHAINWEB_VERSION=development
 export CHAIN_ID=0
-export HEADER_ENCODING='-H accept:application/octet-stream'
+export HEADER_ENCODING='-H accept:application/json;blockheader-encoding=object'
 ```
 
 *Example setup for devnet:*
@@ -24,7 +24,7 @@ export HEADER_ENCODING='-H accept:application/octet-stream'
 export NODE=us1.testnet.chainweb.com
 export CHAINWEB_VERSION=testnet02
 export CHAIN_ID=0
-export HEADER_ENCODING='-H accept:application/octet-stream'
+export HEADER_ENCODING='-H accept:application/json;blockheader-encoding=object'
 ```
 
 # Block Header Encoding
