@@ -5,6 +5,8 @@ The following examples make use of the following environment variables.
 * `CHAIN_ID`: chain id to use (e.g. 0,1,2...)
 * `BLOCKHEADER_HASH`: block hash of the header the is queried
 * `PAYLOAD_HASH`: hash of the payload that is queried
+* `UPPER_BOUNDS`: a JSON array of block hashes. Used as upper limit (starting points) of branch queries
+* `LOWER_BOUNDS`: a JSON array of block hashes. Used as lower limit (cut-off points) of branch queries
 
 Example setup for devnet:
 
@@ -30,19 +32,19 @@ curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/cut" -XPUT -d ${CUT} 
 
 # Block Headers
 
-### Binary encoded:
+### GET Binary encoded:
 
 ```sh
 curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header/${BLOCKHEADER_HASH}" -H 'accept:application/octet-stream' | xxd -p
 ```
 
-### Binary/Base64 encoded:
+### GET Binary/Base64 encoded:
 
 ```sh
 curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header/${BLOCKHEADER_HASH}"
 ```
 
-### JSON encoded:
+### GET JSON encoded:
 
 ```sh
 curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header/${BLOCKHEADER_HASH}" -H 'accept:application/json;blockheader-encoding=object' | python -m json.tool
@@ -52,16 +54,26 @@ curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/hea
 
 The following queries return all block headers in the block header database including block headers on forks of the chain.
 
+By default headers are included in the result as base64 encoded JSON strings. Adding `-H 'accept:application/json;blockheader-encoding=object'` to the query returns the headers encoded as JSON objects.
+
 *First page:*
 
 ```sh
 curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header" | python -m json.tool
 ```
 
+```sh
+curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/hash" | python -m json.tool
+```
+
 *Next page:*
 
 ```sh
 curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header?next=${NEXT}" | python -m json.tool
+```
+
+```sh
+curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/hash?next=${NEXT}" | python -m json.tool
 ```
 
 where `NEXT` is the value of the `next` property of the previous page.
@@ -72,10 +84,42 @@ where `NEXT` is the value of the `next` property of the previous page.
 curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header?next=${NEXT}&limit=${LIMIT}" | python -m json.tool
 ```
 
+```sh
+curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/hash?next=${NEXT}&limit=${LIMIT}" | python -m json.tool
+```
+
 ### GET Genesis Block
 
 ```sh
 curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header?limit=1" | python -m json.tool
+```
+
+```sh
+curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/hash?limit=1" | python -m json.tool
+```
+
+### Query headers/hashes in descending order
+
+These queries return all predecessors of hashes in `UPPER_BOUNDS` that are no predecessors of hashes in `LOWER_BOUNDS`. Results are returned in descending order.
+
+By default headers are included in the result as base64 encoded JSON strings. Adding `-H 'accept:application/json;blockheader-encoding=object'` to the query returns the headers encoded as JSON objects.
+
+The endpoints accepts paging query parameters.
+
+```sh
+export BOUNDS="{\"upper\":${UPPER_BOUNDS}, \"lower\":${LOWER_BOUNDS}}"
+```
+
+*Block headers:*
+
+```sh
+curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header/branch" -XPOST -d "${BOUNDS}" -H "content-type:application/json" -v  | python -m json.tool
+```
+
+*Block hashes:*
+
+```sh
+curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/hash/branch" -XPOST -d "${BOUNDS}" -H "content-type:application/json" -v  | python -m json.tool
 ```
 
 # Payloads
