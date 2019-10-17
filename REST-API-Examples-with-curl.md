@@ -14,10 +14,18 @@ export CHAINWEB_VERSION=development
 export CHAIN_ID=0
 ```
 
-# Current Cut
+# Cut
+
+### GET current cut
 
 ```sh
 curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/cut" | python -m json.tool
+```
+
+### PUT current cut
+
+```sh
+curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/cut" -XPUT -d ${CUT} | python -m json.tool
 ```
 
 # Block Headers
@@ -62,6 +70,12 @@ where `NEXT` is the value of the `next` property of the previous page.
 
 ```sh
 curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header?next=${NEXT}&limit=${LIMIT}" | python -m json.tool
+```
+
+# GET Genesis Block
+
+```sh
+curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header?limit=1" | python -m json.tool
 ```
 
 # Payloads
