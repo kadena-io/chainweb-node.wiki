@@ -62,6 +62,13 @@ Paging endpoints support the following optional query parameters:
 * `next`: the start of the next page. This is a block hash prefixed with either `exclusive:` or `inclusive:`.
 * `limit`: the maximum number of items in the result. The actual number of returned items may be less.
 
+# Ranges
+
+Endpoints that return lists of block headers or block hashes support the specification of maximum and minimum block heights for the results.
+
+* `maxheight`: maximum block height for items included in the result
+* `minheight`: minimum block height for items included in the result
+
 # Cut
 
 ### GET current cut
