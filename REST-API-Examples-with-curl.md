@@ -40,6 +40,30 @@ curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/hea
 curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header/${BLOCKHEADER_HASH}" -H 'accept:application/json;blockheader-encoding=object' | python -m json.tool
 ```
 
+### Query all headers in ascending order
+
+The following queries return all block headers in the block header database including block headers on forks of the chain.
+
+*First page:*
+
+```sh
+curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header" | python -m json.tool
+```
+
+*Next page:*
+
+```sh
+curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header?next=${NEXT}" | python -m json.tool
+```
+
+where `NEXT` is the value of the `next` property of the previous page.
+
+*Page starting at `NEXT` block header of size at most `LIMIT`:*
+
+```sh
+curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header?next=${NEXT}&limit=${LIMIT}" | python -m json.tool
+```
+
 # Payloads
 
 ### Without outputs
@@ -65,7 +89,7 @@ curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/cut/peer" | python -m j
 ### PUT cut endpoint
 
 ```sh
-curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/mempool/peer" -XPUT -H 'content-type: application/json' -d "$PEER_INFO"
+curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/cut/peer" -XPUT -H 'content-type: application/json' -d "$PEER_INFO"
 ```
 
 ### GET mempool endpoints
@@ -85,15 +109,15 @@ curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/mem
 Generally, it is easier to query the peer info of a peer using a GET query for a peer database. 
 Otherwise the peer info can be computed as follows.
 
-For peers with public certificate:
+*For peers with public certificate:*
 
 ```sh
 PEER_INFO="{\"address\": {\"hostname\": \"$PEER_DOMAIN\", \"port\": 443}}"
 ```
 
-For peers with self-signed Certificates:
+*For peers with self-signed Certificates:*
 
-The peer id is the fingerprint of the certificate:
+The peer id is the fingerprint of the certificate.
 
 ```sh
 echo |
