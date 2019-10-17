@@ -8,7 +8,7 @@ The following examples make use of the following environment variables.
 * `UPPER_BOUNDS`: a JSON array of block hashes. Used as upper limit (starting points) of branch queries
 * `LOWER_BOUNDS`: a JSON array of block hashes. Used as lower limit (cut-off points) of branch queries
 
-*Example setup for testate:*
+*Example setup for testnet:*
 
 ```sh
 export NODE=us1.tn1.chainweb.com
