@@ -15,7 +15,8 @@ defined in `Chainweb.BlockHeader`
 | 8    | 258-265 | height      |
 | 4    | 266-269 | version     |
 | 8    | 270-277 | epoch start |
-| 32   | 278-309 | hash        |
+| 8    | 278-285 | flags       |
+| 32   | 286-317 | hash        |
 
 total: 302 bytes
 
@@ -68,3 +69,4 @@ Values up to 0x0000FFFF are reserved for production versions (which includes `De
 * `nonce` is any sequence of 8 bytes that is only compared for equality.
 * `chain` is any sequence of 4 bytes that identifies a chain and can be compared for equality.
 * `payload` is any sequence of 32 bytes that is a cryptographic hash of the payload associated with the block and can be compared for equality.
+* `flags` are eight bytes of value 0x0 that are reserved for future use. 
