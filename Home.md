@@ -2,6 +2,8 @@ Welcome to the chainweb-node wiki!
 
 Please watch this page for further updates
 
+All bootstrap nodes are running on port 443.
+
 ## Bootstrap Nodes
 - us-e1.chainweb.com
 - us-e2.chainweb.com
