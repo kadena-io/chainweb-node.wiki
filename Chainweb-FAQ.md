@@ -1,7 +1,5 @@
 ## What is the target block time?
 
-### How do I 
-### How can I report errors in the documentation?
 ### What are the available bootstrap  nodes
 ### How can I check my balance? 
 ### How can I check my account details? 
@@ -12,4 +10,6 @@
 ### I keep seeing "work preempted" - what does this mean? 
 ### Help, I deleted my config! How can I regenerate it?
 ### How come my balance doesn't exist on all chains?
+### How can I report errors in the documentation?
 ### Where can I find more information about Kadena tokens?
+
