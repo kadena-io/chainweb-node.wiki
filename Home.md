@@ -1,6 +1,8 @@
-Welcome to the chainweb-node wiki!  
+Welcome to the chainweb-node wiki!
 
-Please watch this page for further updates
+Please watch this page for further updates.
+
+For answers to frequently asked questions, see [our FAQ](https://github.com/kadena-io/chainweb-node/wiki/Chainweb-FAQ).
 
 ## Bootstrap Nodes
 
