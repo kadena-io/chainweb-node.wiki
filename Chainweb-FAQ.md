@@ -1,7 +1,12 @@
 ### How do I set up a CPU miner on AWS?
 
 1. Launch an instance running NixOS (search for "nixos" under "Community AMIs")
-2. After your instance starts, log in using `ssh -i <your-ssh-key> root@<instance-public-ip>`.
+2. After your instance starts, log in using
+
+```
+ssh -i <your-ssh-key> root@<instance-public-ip>
+```
+
 3. Install nix with the following command:
 
 ```
