@@ -13,6 +13,3 @@
 ### Help, I deleted my config! How can I regenerate it?
 ### How come my balance doesn't exist on all chains?
 ### Where can I find more information about Kadena tokens?
-
-
-30 seconds per chain.
