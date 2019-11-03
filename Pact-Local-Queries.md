@@ -1,6 +1,6 @@
 ## Pact Local API Queries
 
-Until December 6th, Chainweb transactions are turned off. The `send` endpoint is not available, and no smart contracts sent to Chainweb will be included in any block. However, Chainweb supports the use of the Pact smart contract language, including the `/local` API endpoints defined in [the documentation](https://pact-language.readthedocs.io/en/stable/pact-reference.html#rest-api). Using the `local` API endpoints on any Chainweb node, you can dry-run Pact smart contracts using actual data in the coin contract tables. This is perfect for checking the viability of your smart contracts, as well as to check account data without necessarily having to spend tokens! 
+Until December 6th, Chainweb transactions are turned off. The `send` endpoint is not available, and no smart contracts sent to Chainweb will be included in any block. However, Chainweb supports the use of the Pact smart contract language, including the `local` API endpoints defined in [the documentation](https://pact-language.readthedocs.io/en/stable/pact-reference.html#rest-api). Using the `local` API endpoints on any Chainweb node, you can dry-run Pact smart contracts using actual data in the coin contract tables. This is perfect for checking the viability of your smart contracts, as well as to check account data without necessarily having to spend tokens! 
 
 ### Setup
 
@@ -34,7 +34,7 @@ You can see that most entries are null, and the metadata has been stubbed out fo
 
 ### Sending the Command to Chainweb
 
-Once one has a command at the ready, they may send it as JSON using their favorite program to the `/local` pact endpoint of any chainweb node on a chain where the account exists. Using the `us-e2` bootstrap node as an example, sending to the local endpoint looks something like the following:
+Once one has a command at the ready, they may send it as JSON using their favorite program to the `local` pact endpoint of any chainweb node on a chain where the account exists. Using the `us-e2` bootstrap node as an example, sending to the local endpoint looks something like the following:
 
 ```curl
 curl -X POST \
