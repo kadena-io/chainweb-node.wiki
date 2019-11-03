@@ -74,7 +74,7 @@ For more on how to do this, see: [Pact Local Queries](https://github.com/kadena-
 
 ## How can I check my account details? 
 
-You can check your account balance by sending a Pact local API request calling `coin.details` on any node. 
+You can check your account details by sending a Pact local API request calling `coin.details` on any node. 
 
 For more on how to do this, see: [Pact Local Queries](https://github.com/kadena-io/chainweb-node/wiki/Pact-Local-Queries)
 
