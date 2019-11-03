@@ -6,7 +6,7 @@ Check out our [Medium](https://medium.com/kadena-io) account and our [Coinlist](
 ## How do I set up a CPU miner on AWS?
 
 1. Launch an instance running NixOS (search for "nixos" under "Community AMIs")
-2. After your instance starts, log in using
+2. After your instance starts, log in using (without angle brackets)
 
 ```
 ssh -i <your-ssh-key> root@<instance-public-ip>
@@ -21,7 +21,7 @@ $ nix-env --option substituters http://nixcache.kadena.io --option trusted-publi
 4. Install some useful utilities
 
 ```
-$ nix-env -iA nixos.tmux nixos.htop
+$ nix-env -i tmux htop
 ```
 
 5. Run tmux
