@@ -1,6 +1,6 @@
 ## Pact Local API Queries
 
-Chainweb supports the use of the Pact smart contract language, including its API endpoints as defined in [the documentation](https://pact-language.readthedocs.io/en/stable/pact-reference.html#rest-api). Until December 6th, transactions are turned off in the sense that the `send` endpoint is not available, and now smart contracts sent to Chainweb will be included in any block. However, you can still dry-run Pact smart contracts using the `/local` API endpoint, which interacts with actual data in the coin contract tables. This is perfect for checking the viability of your smart contracts, as well as to check account data without necessarily having to spend tokens! 
+Until December 6th, Chainweb transactions are turned off. The `send` endpoint is not available, and no smart contracts sent to Chainweb will be included in any block. However, Chainweb supports the use of the Pact smart contract language, including its API endpoints defined in [the documentation](https://pact-language.readthedocs.io/en/stable/pact-reference.html#rest-api). You can still dry-run Pact smart contracts using the `/local` API endpoint, which interacts with actual data in the coin contract tables. This is perfect for checking the viability of your smart contracts, as well as to check account data without necessarily having to spend tokens! 
 
 ### Setup
 
