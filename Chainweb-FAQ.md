@@ -151,6 +151,11 @@ Issue `./chainweb-node --print-config` to create a fresh config yaml.
 
 Chainweb's architecture is unique in the fact that account names are not global entities. Account names, as a result, only exist for whatever chain on which you create them. Consequently, you will also have a balance per chain. Chainweb supports [cross-chain transfers](https://github.com/kadena-io/chainweb-node/blob/5ba732d8d003d00afb68053bab6b2f549d6157bc/pact/coin-contract/coin.pact#L408) which allow you to unify your accounts across all chains, but there is always the possibility that if you wait, you will not be able to reserve the account name you want, so reserve quickly. 
 
+
+## How do I create an account? 
+
+Since transactions are turned off in Chainweb until December 6th, 2019, there is only one way to create an account in the coin contract: become a miner. When you win a block for the first time on some chain, an entry is made in that chain's coin contract ledger with your miner id for the account name and miner keys for the keyset guarding the account. Any subsequent blocks mined on that chain will reuse this account and simply add rewards to the existing balance on that chain. If you are not a miner, you will have to wait until transactions are turned on to reserve any names. 
+
 ## How can I report errors in the documentation?
 
 We welcome users to raise technical issues [Github](https://github.com/kadena-io/chainweb-node/issues), and UX-related issues on [Discord](https://discordapp.com/invite/bsUcWmX).
