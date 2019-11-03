@@ -36,15 +36,102 @@ $ chainweb-miner cpu --cores 4 --node <node-hostname>:443 --miner-key <your-publ
 30 seconds
 
 ### What are the available bootstrap  nodes
+
+All bootstrap nodes are running on port 443.
+
+- us-e1.chainweb.com
+- us-e2.chainweb.com
+- us-e3.chainweb.com
+- us-w1.chainweb.com
+- us-w2.chainweb.com
+- us-w3.chainweb.com
+- jp1.chainweb.com
+- jp2.chainweb.com
+- jp3.chainweb.com
+- fr1.chainweb.com
+- fr2.chainweb.com
+- fr3.chainweb.com
+
+### What are the available mining nodes? 
+
+All bootstrap nodes are running on port 443.
+
+- us-e3.chainweb.com
+- us-w3.chainweb.com
+- jp3.chainweb.com
+- fr3.chainweb.com
+
 ### How can I check my balance? 
+
+You can check your account balance by sending a Pact local API request calling `coin.get-balance` on any node. 
+
+For more on how to do this, see: [Pact Local Queries](https://github.com/kadena-io/chainweb-node/wiki/Pact-Local-Queries)
+
 ### How can I check my account details? 
+
+You can check your account balance by sending a Pact local API request calling `coin.details` on any node. 
+
+For more on how to do this, see: [Pact Local Queries](https://github.com/kadena-io/chainweb-node/wiki/Pact-Local-Queries)
+
 ### How can I tell if a node is minable
+
+Keep up to date with the list of minable nodes, or to test or yourself, point your miner at any of the available nodes and see if it starts mining. This is easiest if you set the default log level to `debug`. For example: 
+
+```bash
+./chainweb-miner cpu --cores 2 --node us-w2.chainweb.com:443 --miner-account <some account> --miner-key <some key>  --log-level debug
+```
+
 ### Help, I'm getting 404 errors!
+
+
 ### Help, I'm getting Peer Sync errors!
-### How can I tell my miner is mining? 
-### I keep seeing "work preempted" - what does this mean? 
+
+If you're running a node and getting something like this the following, then it means that peer synchronization has failed:
+
+```haskell
+  (InternalException (HostCannotConnect "76.170.96.97" [Network.Socket.connect: <socket: 142>: does not exist (Connection refused)])))
+2019-11-01T05:10:29.869Z [Warn] [chainwebVersion=mainnet01|peerId=E--IPo|port=4430|host=<some host>|component=cut|sub-component=sync|sync=payload] failed to sync peers from <some node>:7463#Asb8rw: ConnectionError (HttpExceptionRequest Request {
+  host                 = "<some host>"
+  port                 = 7463
+  secure               = True
+  requestHeaders       = [("Accept","application/json;charset=utf-8,application/json")]
+  path                 = "/chainweb/0.0/mainnet01/cut/peer"
+  queryString          = ""
+  method               = "GET"
+  proxy                = Nothing
+  rawBody              = False
+  redirectCount        = 10
+  responseTimeout      = ResponseTimeoutMicro 10000000
+  requestVersion       = HTTP/1.1
+}
+```
+
+This can happen for a variety of reasons. 
+
+#### Out of date binaries
+
+One of the most prevalent is that a node is attempting to enter the network with out of date binaries or dependencies. For example, if a node is attempting to synchronize with an improper version of `librocksdb`, then peer synchronization will fail. The solution is to make that all are up to date with the most recent official release of `chainweb-node`. 
+
+#### Timeout exceptions
+
+If the synchronizing node fails to provide timely feedback, nodes will receive a timeout exception. In general this is fine, and only considered a warning. No cause for alarm, and nodes can sync to alternative nodes in the meantime. These exceptions are usually post-fixed by a `ConnectionTimeout` statement.
+
+#### Something went wrong
+
+"Something went wrong" exceptions are thrown when an internal server error occurs due to misconfiguration. Just in case, however, consider asking in the Discord to check with us and make sure your node is configured correctly and on a happy path. 
+
 ### Help, I deleted my config! How can I regenerate it?
+
+Issue `./chainweb-node --print-config` to create a fresh config yaml. 
+
 ### How come my balance doesn't exist on all chains?
+
+Chainweb's architecture is unique in the fact that account names are not global entities. Account names, as a result, only exist for whatever chain on which you create them. Consequently, you will also have a balance per chain. Chainweb supports [cross-chain transfers](https://github.com/kadena-io/chainweb-node/blob/5ba732d8d003d00afb68053bab6b2f549d6157bc/pact/coin-contract/coin.pact#L408) which allow you to unify your accounts across all chains, but there is always the possibility that if you wait, you will not be able to reserve the account name you want, so reserve quickly. 
+
 ### How can I report errors in the documentation?
+
+We welcome users to raise technical issues [Github](https://github.com/kadena-io/chainweb-node/issues), and UX-related issues on [Discord](https://discordapp.com/invite/bsUcWmX).
+  
 ### Where can I find more information about Kadena tokens?
 
+Check out our [Medium](https://medium.com/kadena-io) account and our [Coinlist](https://coinlist.co/kadena) page for more information and updates. 
