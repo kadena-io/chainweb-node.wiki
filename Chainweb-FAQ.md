@@ -5,7 +5,7 @@ Check out our [Medium](https://medium.com/kadena-io) account and our [Coinlist](
 
 ## How do I set up a CPU miner on AWS?
 
-1. Launch an instance running NixOS (search for "nixos" under "Community AMIs")
+1. Launch an instance running NixOS (search for "nixos-19.03.173335" under "Community AMIs")
 2. After your instance starts, log in using (without angle brackets)
 
 ```
