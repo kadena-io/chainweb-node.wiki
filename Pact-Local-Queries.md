@@ -26,7 +26,7 @@ keyPairs: []
 
 Once one has such a yaml, issue `pact -l -a <my-script-name>.yaml`. The following output should look something like this: 
 
-```json
+```curl
 {"hash":"<some hash>","sigs":[],"cmd":"{\"networkId\":null,\"payload\":{\"exec\":{\"data\":null,\"code\":\"(coin.get-balance \\\"<account-name>\\\")\"}},\"signers\":[],\"meta\":{\"creationTime\":0,\"ttl\":0,\"gasLimit\":0,\"chainId\":\"\",\"gasPrice\":0,\"sender\":\"\"},\"nonce\":\"2019-11-03 01:58:38.266437 UTC\"}"}
 ```
 
