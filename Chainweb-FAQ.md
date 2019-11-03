@@ -83,7 +83,25 @@ Keep up to date with the list of minable nodes, or to test or yourself, point yo
 
 ### Help, I'm getting 404 errors!
 
+Miners will receive 404 errors when miners fail to connect to a node. This can happen for a variety of reasons: 
 
+#### Network configuration 
+
+If you do not have incoming and outgoing SSL traffic enabled on your router, miners will 404. Please make sure that you have the correct router configuration. NATs tend to be a problem if you are running on AWS. Make sure this is _off_.
+
+#### The node is down
+
+If you receive a 404, the node may be down. Diagnose this by either pinging a node with `ping -c 3 <node ip>` and seeing if it pings back or sending a cURL request to a node's health check endpoint: 
+
+```bash
+curl -k https://<node-ip>:443/health-check 
+```
+
+A healthy node should return the following: 
+
+```bash
+Health check OK.
+```
 ### Help, I'm getting Peer Sync errors!
 
 If you're running a node and getting something like this the following, then it means that peer synchronization has failed:
