@@ -107,6 +107,9 @@ A healthy node should return the following:
 ```bash
 Health check OK.
 ```
+
+If a node is down, simply switch your miner to a new node which is up. In general, bootstrap nodes should always be up for mining, but it is usually fastest to mine to a peer due to lower congestion rates. 
+
 ## Help, I'm getting Peer Sync errors!
 
 If you're running a node and getting something like this the following, then it means that peer synchronization has failed:
