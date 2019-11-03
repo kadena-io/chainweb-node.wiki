@@ -1,3 +1,8 @@
+## Where can I find more information about Kadena tokens?
+
+Check out our [Medium](https://medium.com/kadena-io) account and our [Coinlist](https://coinlist.co/kadena) page for more information and updates. 
+
+
 ## How do I set up a CPU miner on AWS?
 
 1. Launch an instance running NixOS (search for "nixos" under "Community AMIs")
@@ -85,7 +90,7 @@ Keep up to date with the list of minable nodes, or to test or yourself, point yo
 
 Miners will receive 404 errors when miners fail to connect to a node. This can happen for a variety of reasons: 
 
-#### Network misconfiguration 
+### Network misconfiguration 
 
 If you do not have incoming and outgoing SSL traffic enabled on your router, miners will 404. Please make sure that you have the correct router configuration. NATs tend to be a problem if you are running on AWS. Make sure this is _off_.
 
@@ -150,6 +155,3 @@ Chainweb's architecture is unique in the fact that account names are not global 
 
 We welcome users to raise technical issues [Github](https://github.com/kadena-io/chainweb-node/issues), and UX-related issues on [Discord](https://discordapp.com/invite/bsUcWmX).
   
-## Where can I find more information about Kadena tokens?
-
-Check out our [Medium](https://medium.com/kadena-io) account and our [Coinlist](https://coinlist.co/kadena) page for more information and updates. 
