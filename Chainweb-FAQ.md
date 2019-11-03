@@ -138,6 +138,12 @@ This can happen for a variety of reasons.
 
 One of the most prevalent is that a node is attempting to enter the network with out of date binaries or dependencies. For example, if a node is attempting to synchronize with an improper version of `librocksdb`, then peer synchronization will fail. The solution is to make that all are up to date with the most recent official release of `chainweb-node`. 
 
+### What kind of computer is required to run a Chainweb node?
+
+We recommend 4 GB of RAM.  It may be possible to make it work with 2 GB of RAM, but you may also run into trouble with that.
+
+Currently disk space is rarely an issue.  A few gigs should be more than enough.  However, the amount of data in the blockchain will continually grow, and eventually will consume a significant amount of disk space.  Plan accordingly.
+
 ### Timeout exceptions
 
 If the synchronizing node fails to provide timely feedback, nodes will receive a timeout exception. In general this is fine, and only considered a warning. No cause for alarm, and nodes can sync to alternative nodes in the meantime. These exceptions are usually post-fixed by a `ConnectionTimeout` statement.
@@ -153,7 +159,6 @@ Issue `./chainweb-node --print-config` to create a fresh config yaml.
 ## How come my balance doesn't exist on all chains?
 
 Chainweb's architecture is unique in the fact that account names are not global entities. Account names, as a result, only exist for whatever chain on which you create them. Consequently, you will also have a balance per chain. Chainweb supports [cross-chain transfers](https://github.com/kadena-io/chainweb-node/blob/5ba732d8d003d00afb68053bab6b2f549d6157bc/pact/coin-contract/coin.pact#L408) which allow you to unify your accounts across all chains, but there is always the possibility that if you wait, you will not be able to reserve the account name you want, so reserve quickly. 
-
 
 ## How do I create an account? 
 
