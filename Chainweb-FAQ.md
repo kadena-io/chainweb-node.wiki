@@ -1,26 +1,26 @@
-## Where can I find more information about Kadena tokens?
+### Where can I find more information about Kadena tokens?
 
 Check out our [Medium](https://medium.com/kadena-io) account and our [Coinlist](https://coinlist.co/kadena) page for more information and updates. 
 
-## What Hashing algorithm do you use for POW work? 
+### What Hashing algorithm do you use for POW work? 
 
 `Blake2s_256`
 
-## Where can I find the binaries? 
+### Where can I find the binaries? 
 
 You can find the binaries [here](https://github.com/kadena-io/chainweb-node/releases). Please make sure you are on the most up to date release, or it's possible that your miner/node will not work!
 
-## Where can I see network hashrate and explore blocks? 
+### Where can I see network hashrate and explore blocks? 
 
 Our [block explorer](https://explorer.chainweb.com/mainnet) contains all of this information and more. 
 
-## What kind of computer is required to run a Chainweb node?
+### What kind of computer is required to run a Chainweb node?
 
 We recommend 4 GB of RAM.  It may be possible to make it work with 2 GB of RAM, but you may also run into trouble with that.
 
 Currently disk space is rarely an issue.  A few gigs should be more than enough.  However, the amount of data in the blockchain will continually grow, and eventually will consume a significant amount of disk space.  Plan accordingly.
 
-## How do I set up a CPU miner on AWS?
+### How do I set up a CPU miner on AWS?
 
 1. Launch an instance running NixOS (search for "nixos-19.03.173335" under "Community AMIs")
 2. After your instance starts, log in using (without angle brackets)
@@ -53,11 +53,11 @@ $ tmux
 $ chainweb-miner cpu --cores 4 --node <node-hostname>:443 --miner-key <your-public-key> --miner-account <your-public-key>
 ```
 
-## What is the target block time?
+### What is the target block time?
 
 30 seconds
 
-## What are the available bootstrap  nodes
+### What are the available bootstrap  nodes
 
 All bootstrap nodes are running on port 443.
 
@@ -74,7 +74,7 @@ All bootstrap nodes are running on port 443.
 - fr2.chainweb.com
 - fr3.chainweb.com
 
-## What are the available mining nodes? 
+### What are the available mining nodes? 
 
 All bootstrap nodes are running on port 443.
 
@@ -83,19 +83,19 @@ All bootstrap nodes are running on port 443.
 - jp3.chainweb.com
 - fr3.chainweb.com
 
-## How can I check my balance? 
+### How can I check my balance? 
 
 You can check your account balance by sending a Pact local API request calling `coin.get-balance` on any node. 
 
 For more on how to do this, see: [Pact Local Queries](https://github.com/kadena-io/chainweb-node/wiki/Pact-Local-Queries)
 
-## How can I check my account details? 
+### How can I check my account details? 
 
 You can check your account details by sending a Pact local API request calling `coin.details` on any node. 
 
 For more on how to do this, see: [Pact Local Queries](https://github.com/kadena-io/chainweb-node/wiki/Pact-Local-Queries)
 
-## How can I tell if a node is minable
+### How can I tell if a node is minable
 
 Keep up to date with the list of minable nodes, or to test or yourself, point your miner at any of the available nodes and see if it starts mining. This is easiest if you set the default log level to `debug`. For example: 
 
@@ -103,15 +103,15 @@ Keep up to date with the list of minable nodes, or to test or yourself, point yo
 ./chainweb-miner cpu --cores 2 --node us-w2.chainweb.com:443 --miner-account <some account> --miner-key <some key>  --log-level debug
 ```
 
-## Help, I'm getting 404 errors!
+### Help, I'm getting 404 errors!
 
 Miners will receive 404 errors when miners fail to connect to a node. This can happen for a variety of reasons: 
 
-### Network misconfiguration 
+#### Network misconfiguration 
 
 If you do not have incoming and outgoing SSL traffic enabled on your router, miners will 404. Please make sure that you have the correct router configuration. NATs tend to be a problem if you are running on AWS. Make sure this is _off_.
 
-### The node is down
+#### The node is down
 
 If you receive a 404, the node may be down. Diagnose this by either pinging a node with `ping -c 3 <node ip>` and seeing if it pings back or sending a cURL request to a node's health check endpoint: 
 
@@ -127,7 +127,7 @@ Health check OK.
 
 If a node is down, simply switch your miner to a new node which is up. In general, bootstrap nodes should always be up for mining, but it is usually fastest to mine to a peer due to lower congestion rates. 
 
-## Help, I'm getting Peer Sync errors!
+### Help, I'm getting Peer Sync errors!
 
 If you're running a node and getting something like this the following, then it means that peer synchronization has failed:
 
@@ -151,31 +151,31 @@ If you're running a node and getting something like this the following, then it 
 
 This can happen for a variety of reasons. 
 
-### Out of date binaries
+#### Out of date binaries
 
 One of the most prevalent is that a node is attempting to enter the network with out of date binaries or dependencies. For example, if a node is attempting to synchronize with an improper version of `librocksdb`, then peer synchronization will fail. The solution is to make that all are up to date with the most recent official release of `chainweb-node`. 
 
-### Timeout exceptions
+#### Timeout exceptions
 
 If the synchronizing node fails to provide timely feedback, nodes will receive a timeout exception. In general this is fine, and only considered a warning. No cause for alarm, and nodes can sync to alternative nodes in the meantime. These exceptions are usually post-fixed by a `ConnectionTimeout` statement.
 
-### Something went wrong
+#### Something went wrong
 
 "Something went wrong" exceptions are thrown when an internal server error occurs due to misconfiguration. Just in case, however, consider asking in the Discord to check with us and make sure your node is configured correctly and on a happy path. 
 
-## Help, I deleted my config! How can I regenerate it?
+### Help, I deleted my config! How can I regenerate it?
 
 Issue `./chainweb-node --print-config` to create a fresh config yaml. 
 
-## How come my balance doesn't exist on all chains?
+### How come my balance doesn't exist on all chains?
 
 Chainweb's architecture is unique in the fact that account names are not global entities. Account names, as a result, only exist for whatever chain on which you create them. Consequently, you will also have a balance per chain. Chainweb supports [cross-chain transfers](https://github.com/kadena-io/chainweb-node/blob/5ba732d8d003d00afb68053bab6b2f549d6157bc/pact/coin-contract/coin.pact#L408) which allow you to unify your accounts across all chains, but there is always the possibility that if you wait, you will not be able to reserve the account name you want, so reserve quickly. 
 
-## How do I create an account? 
+### How do I create an account? 
 
 Since transactions are turned off in Chainweb until December 6th, 2019, there is only one way to create an account in the coin contract: become a miner. When you win a block for the first time on some chain, an entry is made in that chain's coin contract ledger with your miner id for the account name and miner keys for the keyset guarding the account. Any subsequent blocks mined on that chain will reuse this account and simply add rewards to the existing balance on that chain. If you are not a miner, you will have to wait until transactions are turned on to reserve any names. 
 
-## How can I report errors in the documentation?
+### How can I report errors in the documentation?
 
 We welcome users to raise technical issues [Github](https://github.com/kadena-io/chainweb-node/issues), and UX-related issues on [Discord](https://discordapp.com/invite/bsUcWmX).
   
