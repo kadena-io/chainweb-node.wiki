@@ -2,6 +2,9 @@
 
 Check out our [Medium](https://medium.com/kadena-io) account and our [Coinlist](https://coinlist.co/kadena) page for more information and updates. 
 
+## Where can I see network hashrate and explore blocks? 
+
+Our [block explorer](https://explorer.chainweb.com/mainnet) contains all of this information and more. 
 
 ## How do I set up a CPU miner on AWS?
 
