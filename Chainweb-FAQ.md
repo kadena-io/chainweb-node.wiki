@@ -14,6 +14,12 @@ You can find the binaries [here](https://github.com/kadena-io/chainweb-node/rele
 
 Our [block explorer](https://explorer.chainweb.com/mainnet) contains all of this information and more. 
 
+## What kind of computer is required to run a Chainweb node?
+
+We recommend 4 GB of RAM.  It may be possible to make it work with 2 GB of RAM, but you may also run into trouble with that.
+
+Currently disk space is rarely an issue.  A few gigs should be more than enough.  However, the amount of data in the blockchain will continually grow, and eventually will consume a significant amount of disk space.  Plan accordingly.
+
 ## How do I set up a CPU miner on AWS?
 
 1. Launch an instance running NixOS (search for "nixos-19.03.173335" under "Community AMIs")
@@ -148,12 +154,6 @@ This can happen for a variety of reasons.
 ### Out of date binaries
 
 One of the most prevalent is that a node is attempting to enter the network with out of date binaries or dependencies. For example, if a node is attempting to synchronize with an improper version of `librocksdb`, then peer synchronization will fail. The solution is to make that all are up to date with the most recent official release of `chainweb-node`. 
-
-### What kind of computer is required to run a Chainweb node?
-
-We recommend 4 GB of RAM.  It may be possible to make it work with 2 GB of RAM, but you may also run into trouble with that.
-
-Currently disk space is rarely an issue.  A few gigs should be more than enough.  However, the amount of data in the blockchain will continually grow, and eventually will consume a significant amount of disk space.  Plan accordingly.
 
 ### Timeout exceptions
 
