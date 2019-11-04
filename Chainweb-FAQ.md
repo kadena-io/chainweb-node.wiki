@@ -2,6 +2,14 @@
 
 Check out our [Medium](https://medium.com/kadena-io) account and our [Coinlist](https://coinlist.co/kadena) page for more information and updates. 
 
+## What Hashing algorithm do you use for POW work? 
+
+`Blake2s_256`
+
+## Where can I find the binaries? 
+
+You can find the binaries [here](https://github.com/kadena-io/chainweb-node/releases). Please make sure you are on the most up to date release, or it's possible that your miner/node will not work!
+
 ## Where can I see network hashrate and explore blocks? 
 
 Our [block explorer](https://explorer.chainweb.com/mainnet) contains all of this information and more. 
