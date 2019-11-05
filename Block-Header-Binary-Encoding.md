@@ -1,4 +1,4 @@
-# BlockHeader Binary Format For Chain Graphs of Degree Three
+# BlockHeader Binary Format For Chain Graphs of Degree Three without Hash
 
 defined in `Chainweb.BlockHeader`
 
@@ -70,3 +70,28 @@ Values up to 0x0000FFFF are reserved for production versions (which includes `De
 * `chain` is any sequence of 4 bytes that identifies a chain and can be compared for equality.
 * `payload` is any sequence of 32 bytes that is a cryptographic hash of the payload associated with the block and can be compared for equality.
 * `flags` are eight bytes of value 0x0 that are reserved for future use. 
+
+# Work Header Binary Format
+
+The work bytes received the `/miner/work` endpoint is slightly different than the above header format. These headers do not include the blockhash, instead prefixing the header above (without hash) with version and hash target bytes.  
+
+Defined in `Chainweb.Miner.Core`
+
+| Size | Bytes   | Value       |
+| ---- | ------- | ----------- |
+| 4    | 0-3     | version     |
+| 32   | 4-35    | hash-target |
+| 8    | 8-15    | time        |
+| 32   | 16-47   | parent      |
+| 110  | 48-157  | adjacents   |
+| 32   | 158-189 | target      |
+| 32   | 190-221 | payload     |
+| 4    | 222-225 | chain       |
+| 32   | 226-257 | weight      |
+| 8    | 258-265 | height      |
+| 4    | 266-269 | version     |
+| 8    | 270-277 | epoch start |
+| 8    | 278-285 | flags       |
+| 32   | 286-317 | target      |
+
+total: 322 bytes
