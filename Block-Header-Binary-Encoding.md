@@ -81,6 +81,7 @@ Defined in `Chainweb.Miner.Core`
 | ---- | ------- | ----------- |
 | 4    | 0-3     | chain       |
 | 32   | 4-35    | hash-target |
+| 8    | 0-7     | nonce       |
 | 8    | 8-15    | time        |
 | 32   | 16-47   | parent      |
 | 110  | 48-157  | adjacents   |
