@@ -18,7 +18,7 @@ defined in `Chainweb.BlockHeader`
 | 8    | 278-285 | flags       |
 | 32   | 286-317 | hash        |
 
-total: 310 bytes
+total: 318 bytes
 
 Adjacent Parents Record (length 3):
 
