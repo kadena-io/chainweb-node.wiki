@@ -73,13 +73,13 @@ Values up to 0x0000FFFF are reserved for production versions (which includes `De
 
 # Work Header Binary Format
 
-The work bytes received the `/miner/work` endpoint is slightly different than the above header format. These headers do not include the blockhash, instead prefixing the header above (without hash) with version and hash target bytes.  
+The work bytes received the `/miner/work` endpoint is slightly different than the above header format. These headers do not include the blockhash, instead prefixing the header above (without hash) with chain id and hash target bytes.  
 
 Defined in `Chainweb.Miner.Core`
 
 | Size | Bytes   | Value       |
 | ---- | ------- | ----------- |
-| 4    | 0-3     | version     |
+| 4    | 0-3     | chain       |
 | 32   | 4-35    | hash-target |
 | 8    | 8-15    | time        |
 | 32   | 16-47   | parent      |
