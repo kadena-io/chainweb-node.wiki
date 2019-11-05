@@ -181,6 +181,69 @@ Chainweb's architecture is unique in the fact that account names are not global 
 
 Since transactions are turned off in Chainweb until December 6th, 2019, there is only one way to create an account in the coin contract: become a miner. When you win a block for the first time on some chain, an entry is made in that chain's coin contract ledger with your miner id for the account name and miner keys for the keyset guarding the account. Any subsequent blocks mined on that chain will reuse this account and simply add rewards to the existing balance on that chain. If you are not a miner, you will have to wait until transactions are turned on to reserve any names. 
 
+### How can I discover peers to mine? 
+
+Every chainweb node maintains a list of peers. If you want a list of peers to mine, curl the `/cut/peer` endpoint on any node to discover its list of peers. A good start would be any bootstrap node: 
+
+```bash
+→ curl -sk "https://us-e2.chainweb.com/chainweb/0.0/mainnet01/cut/peer" | python -m json.tool | grep hostname
+                "hostname": "176.9.155.62",
+                "hostname": "us-e3.chainweb.com",
+                "hostname": "ec2-52-90-219-244.compute-1.amazonaws.com",
+                "hostname": "ec2-52-90-219-244.compute-1.amazonaws.com",
+                "hostname": "sg.blockventur.es",
+                "hostname": "jp2.chainweb.com",
+                "hostname": "46.101.138.85",
+                "hostname": "138.197.1.18",
+                "hostname": "139.9.250.2",
+                "hostname": "fr2.chainweb.com",
+                "hostname": "us-w2.chainweb.com",
+                "hostname": "3.133.150.112",
+                "hostname": "us-w1.chainweb.com",
+                "hostname": "45.55.44.109",
+                "hostname": "198.11.174.208",
+                "hostname": "electrumx.xpresit.net",
+                "hostname": "52.59.31.81",
+                "hostname": "204.12.208.162",
+                "hostname": "51.68.125.180",
+                "hostname": "kadenamining.com",
+                "hostname": "194.8.3.67",
+                "hostname": "194.8.3.66",
+                "hostname": "159.203.110.246",
+                "hostname": "165.227.120.51",
+                "hostname": "68.183.52.129",
+                "hostname": "157.245.158.238",
+                "hostname": "34.224.26.11",
+                "hostname": "18.188.85.154",
+                "hostname": "3.85.163.10",
+                "hostname": "35.202.222.36",
+                "hostname": "134.209.219.168",
+                "hostname": "76.234.69.149",
+                "hostname": "3.15.198.246",
+                "hostname": "54.235.54.129",
+                "hostname": "us-w3.chainweb.com",
+                "hostname": "us-e2.chainweb.com",
+                "hostname": "144.76.57.201",
+                "hostname": "39.99.139.143",
+                "hostname": "3.91.216.143",
+                "hostname": "45.55.35.136",
+                "hostname": "fr1.chainweb.com",
+                "hostname": "45.55.48.112",
+                "hostname": "159.203.174.78",
+                "hostname": "159.203.97.208",
+                "hostname": "jp3.chainweb.com",
+                "hostname": "a056aa11effd211e9804d028deada979-1489191938.us-east-2.elb.amazonaws.com",
+                "hostname": "188.150.103.124",
+                "hostname": "68.183.154.83",
+                "hostname": "142.93.184.114",
+                "hostname": "us-e1.chainweb.com",
+                "hostname": "118.189.191.191",
+                "hostname": "34.201.31.147",
+                "hostname": "fr3.chainweb.com",
+                "hostname": "78.47.85.65",
+                "hostname": "54.200.80.43",
+                "hostname": "jp1.chainweb.com",
+```
 ### How can I report errors in the documentation?
 
 We welcome users to raise technical issues [Github](https://github.com/kadena-io/chainweb-node/issues), and UX-related issues on [Discord](https://discordapp.com/invite/bsUcWmX).
