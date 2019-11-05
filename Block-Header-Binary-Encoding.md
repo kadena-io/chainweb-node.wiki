@@ -81,18 +81,18 @@ Defined in `Chainweb.Miner.Core`
 | ---- | ------- | ----------- |
 | 4    | 0-3     | chain       |
 | 32   | 4-35    | hash-target |
-| 8    | 0-7     | nonce       |
-| 8    | 8-15    | time        |
-| 32   | 16-47   | parent      |
-| 110  | 48-157  | adjacents   |
-| 32   | 158-189 | target      |
-| 32   | 190-221 | payload     |
-| 4    | 222-225 | chain       |
-| 32   | 226-257 | weight      |
-| 8    | 258-265 | height      |
-| 4    | 266-269 | version     |
-| 8    | 270-277 | epoch start |
-| 8    | 278-285 | flags       |
+| 8    | 36-43   | nonce       |
+| 8    | 44-51   | time        |
+| 32   | 52-83   | parent      |
+| 110  | 84-193  | adjacents   |
+| 32   | 194-225 | target      |
+| 32   | 226-257 | payload     |
+| 4    | 258-261 | chain       |
+| 32   | 262-293 | weight      |
+| 8    | 294-301 | height      |
+| 4    | 302-305 | version     |
+| 8    | 306-313 | epoch start |
+| 8    | 314-321 | flags       |
 | 32   | 286-317 | target      |
 
 total: 322 bytes
