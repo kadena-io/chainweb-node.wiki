@@ -2,7 +2,7 @@
 
 http://testnet.chainweb.com/
 
-# Testnet Nodes
+## Testnet Nodes
 
 - us1.testnet.chainweb.com
 - us2.testnet.chainweb.com
