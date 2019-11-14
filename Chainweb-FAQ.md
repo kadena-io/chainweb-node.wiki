@@ -32,13 +32,13 @@ ssh -i <your-ssh-key> root@<instance-public-ip>
 3. Install nix with the following command:
 
 ```
-$ nix-env --option substituters http://nixcache.kadena.io --option trusted-public-keys kadena-cache.local-1:8wj8JW8V9tmc5bgNNyPM18DYNA1ws3X/MChXh1AQy/Q= -i /nix/store/iya534sx6w2hjygjfqmjv3gwc7b3mxyj-chainweb-1.0.3
+$ nix-env --option substituters http://nixcache.kadena.io --option trusted-public-keys kadena-cache.local-1:8wj8JW8V9tmc5bgNNyPM18DYNA1ws3X/MChXh1AQy/Q= -i /nix/store/25h561nqmh6v01cdf5wz2gw5pfysjmxa-chainweb-1.0.4
 ```
 
 (if you already have Kadena's nix cache in your `/etc/nix/nix.conf`, you can install with the simpler)
 
 ```
-$ nix-env -i /nix/store/iya534sx6w2hjygjfqmjv3gwc7b3mxyj-chainweb-1.0.3
+$ nix-env -i /nix/store/25h561nqmh6v01cdf5wz2gw5pfysjmxa-chainweb-1.0.4
 ```
 
 4. Install some useful utilities
