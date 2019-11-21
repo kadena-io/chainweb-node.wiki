@@ -93,6 +93,5 @@ Defined in `Chainweb.Miner.Core`
 | 4    | 302-305 | version     |
 | 8    | 306-313 | epoch start |
 | 8    | 314-321 | flags       |
-| 32   | 286-317 | target      |
 
 total: 322 bytes
