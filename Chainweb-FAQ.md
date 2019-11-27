@@ -202,4 +202,4 @@ Proof-of-Work algorithms rely on the fact that only one winning chain is chosen 
 
 ### Where can I find block rewards?
 
-Block rewards are calculated in blockheight brackets. See here: https://github.com/kadena-io/chainweb-node/blob/master/rewards/miner_rewards.csv. 
+Block rewards are calculated in blockheight brackets. See [here](https://github.com/kadena-io/chainweb-node/blob/master/rewards/miner_rewards.csv) for the full list. 
