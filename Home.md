@@ -36,7 +36,7 @@ The easiest way to obtain a Key Pair is by typing `chainweb-miner keys` in your 
 The best way to ensure that your account does not already exist is by setting your account name equal to your public key
 
 ## Using the miner
-As above, this assumes you have obtained a chainweb-miner binary, the full setup instructions for which can be found  [here](https://github.com/kadena-io/chainweb-node/blob/master/miner/README.org)
+As above, this assumes you have obtained a chainweb-miner binary, the full setup instructions for which can be found  [here](https://github.com/kadena-io/chainweb-node/blob/master/README.md)
 
 Type this in your terminal window:
 
