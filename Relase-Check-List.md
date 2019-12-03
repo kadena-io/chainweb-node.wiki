@@ -17,6 +17,8 @@
     * [ ] Create PR for updating terraform templates
         * [ ] Add comment to PR for when it should be merged
 
+* [ ] Grepped for KILLSWITCH and removed all outdated killswitch code.
+
 # Documentation
 
 * [ ] CHANGELOG.md is up to date
