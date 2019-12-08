@@ -20,7 +20,28 @@ Once the node is initialized and API servers and the P2P clients are started, co
 
 Most components do this by being wrapped in `runForever` or `runForeverThrottled` from `Chainweb.Utils`.
 
-Components **must not** catch asynchronous exceptions, that don't originate from the component itself. The functions `catchSynchronous` and `catchAllSynchronous` (and their variants) from `Chainweb.Utils` can be used to catch synchronous exceptions but ignoring asynchronous exceptions.
+Components **must not** catch *asynchronous* exceptions, that don't originate from the component itself. The functions `catchSynchronous` and `catchAllSynchronous` (and their variants) from `Chainweb.Utils` can be used to catch synchronous exceptions but ignore asynchronous exceptions.
+
+## Exceptions that terminate the node
+
+There are a few fatal conditions that a node can't recover from by itself. In those cases an *asynchronous* exception should be thrown that terminates the node.
+
+One example of such a condition is when the node receives a `KILL` signal from the environment. Another example is when a kill-switch triggers.
+
+Here is an example how an asynchronous exception can be defined:
+
+```Haskell
+newtype KillSwitch = KillSwitch T.Text
+instance Show KillSwitch where
+    show (KillSwitch t) = "kill switch triggered: " <> T.unpack t
+instance Exception KillSwitch where
+    fromException = asyncExceptionFromException
+    toException = asyncExceptionToException
+```
+
+When such an exception is thrown it will escape from the exception handlers use in `runForever` and terminate the chainweb node. When this happens the exception value is printed by the runtime to stderr. 
+
+The code should also write a meaning full `Error` log message before throwing such an exception.
 
 # List of Initialization Failures
 
@@ -68,4 +89,6 @@ Components **must not** catch asynchronous exceptions, that don't originate from
 
 # List of Unrecoverable Operation Failures
 
-TODO
+* `Ctrl-C` / `kill`
+* `KillSwitch`
+* `ReorgLimitExceeded`
