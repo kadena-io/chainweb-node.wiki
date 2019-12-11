@@ -20,7 +20,7 @@ We recommend 4 GB of RAM.  It may be possible to make it work with 2 GB of RAM, 
 
 Currently disk space is rarely an issue.  A few gigs should be more than enough.  However, the amount of data in the blockchain will continually grow, and eventually will consume a significant amount of disk space.  Plan accordingly.
 
-### How do I set up a CPU miner on AWS?
+### How do I set up a node on AWS?
 
 1. Launch an instance running NixOS (search for "nixos-19.03.173335" under "Community AMIs")
 2. After your instance starts, log in using (without angle brackets)
@@ -39,24 +39,6 @@ $ nix-env --option substituters http://nixcache.kadena.io --option trusted-publi
 
 ```
 $ nix-env -i /nix/store/1h657p8w2l44151mhnh1y0kv37nfgvhg-chainweb-1.3.1
-```
-
-4. Install some useful utilities
-
-```
-$ nix-env -i tmux htop
-```
-
-5. Run tmux
-
-```
-$ tmux
-``` 
-
-6. Start your miner inside tmux
-
-```
-$ chainweb-miner cpu --cores 4 --node <node-hostname>:443 --miner-key <your-public-key> --miner-account <your-public-key>
 ```
 
 ### What is the target block time?
