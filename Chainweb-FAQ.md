@@ -32,13 +32,13 @@ ssh -i <your-ssh-key> root@<instance-public-ip>
 3. Install Chainweb with the following command:
 
 ```
-$ nix-env --option substituters http://nixcache.kadena.io --option trusted-public-keys kadena-cache.local-1:8wj8JW8V9tmc5bgNNyPM18DYNA1ws3X/MChXh1AQy/Q= -i /nix/store/1h657p8w2l44151mhnh1y0kv37nfgvhg-chainweb-1.3.1
+$ nix-env --option substituters http://nixcache.kadena.io --option trusted-public-keys kadena-cache.local-1:8wj8JW8V9tmc5bgNNyPM18DYNA1ws3X/MChXh1AQy/Q= -i /nix/store/j3x58fyxhb7162mzbc6haln6d9rxmfj8-chainweb-1.4
 ```
 
 (if you already have Kadena's nix cache in your `/etc/nix/nix.conf`, you can install with the simpler)
 
 ```
-$ nix-env -i /nix/store/1h657p8w2l44151mhnh1y0kv37nfgvhg-chainweb-1.3.1
+$ nix-env -i /nix/store/j3x58fyxhb7162mzbc6haln6d9rxmfj8-chainweb-1.4
 ```
 
 ### What is the target block time?
