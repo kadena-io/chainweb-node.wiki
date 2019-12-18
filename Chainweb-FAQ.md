@@ -161,7 +161,7 @@ Chainweb's architecture is unique in the fact that account names are not global 
 
 ### How do I create an account? 
 
-Since transactions are turned off in Chainweb until December 6th, 2019, there is only one way to create an account in the coin contract: become a miner. When you win a block for the first time on some chain, an entry is made in that chain's coin contract ledger with your miner id for the account name and miner keys for the keyset guarding the account. Any subsequent blocks mined on that chain will reuse this account and simply add rewards to the existing balance on that chain. If you are not a miner, you will have to wait until transactions are turned on to reserve any names. 
+Since transactions are turned off in Chainweb until December 17th, 2019, there is only one way to create an account in the coin contract: become a miner. When you win a block for the first time on some chain, an entry is made in that chain's coin contract ledger with your miner id for the account name and miner keys for the keyset guarding the account. Any subsequent blocks mined on that chain will reuse this account and simply add rewards to the existing balance on that chain. If you are not a miner, you will have to wait until transactions are turned on to reserve any names. 
 
 ### How can I discover peers to mine? 
 
