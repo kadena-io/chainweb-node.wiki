@@ -21,12 +21,6 @@ All bootstrap nodes are running on port 443.
 - fr2.chainweb.com
 - fr3.chainweb.com
 
-## Nodes that have mining turned on
-- us-e3.chainweb.com
-- us-w3.chainweb.com
-- jp3.chainweb.com
-- fr3.chainweb.com
-
 ## Instructions for generating a key pair
 This assumes you have obtained a chainweb-miner binary, the full setup instructions for which can be found  [here](https://github.com/kadena-io/chainweb-node/blob/master/README.md)
 
