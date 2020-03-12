@@ -4,7 +4,7 @@ defined in `Chainweb.BlockHeader`
 
 | Size | Bytes   | Value       |
 | ---- | ------- | ----------- |
-| 8    | 0-7     | nonce       |
+| 8    | 0-7     | flags       |
 | 8    | 8-15    | time        |
 | 32   | 16-47   | parent      |
 | 110  | 48-157  | adjacents   |
@@ -15,7 +15,7 @@ defined in `Chainweb.BlockHeader`
 | 8    | 258-265 | height      |
 | 4    | 266-269 | version     |
 | 8    | 270-277 | epoch start |
-| 8    | 278-285 | flags       |
+| 8    | 278-285 | nonce       |
 | 32   | 286-317 | hash        |
 
 total: 318 bytes
@@ -81,7 +81,7 @@ Defined in `Chainweb.Miner.Core`
 | ---- | ------- | ----------- |
 | 4    | 0-3     | chain       |
 | 32   | 4-35    | hash-target |
-| 8    | 36-43   | nonce       |
+| 8    | 36-43   | flags       |
 | 8    | 44-51   | time        |
 | 32   | 52-83   | parent      |
 | 110  | 84-193  | adjacents   |
@@ -92,6 +92,6 @@ Defined in `Chainweb.Miner.Core`
 | 8    | 294-301 | height      |
 | 4    | 302-305 | version     |
 | 8    | 306-313 | epoch start |
-| 8    | 314-321 | flags       |
+| 8    | 314-321 | nonce       |
 
 total: 322 bytes
