@@ -73,7 +73,12 @@ Values up to 0x0000FFFF are reserved for production versions (which includes `De
 
 # Work Header Binary Format
 
-The work bytes received the `/miner/work` endpoint is slightly different than the above header format. These headers do not include the blockhash, instead prefixing the header above (without hash) with chain id and hash target bytes.  
+The work bytes received the `/miner/work` endpoint is slightly different than the above header format. These headers do not include the block hash, instead prefixing the header above (without hash) with chain id and hash target bytes.
+
+The first 36 bytes are informational. Only the bytes from position 36 to the end are subject the the POW hash computation.
+
+The final 8 bytes are the nonce. The creation time is encoded in bytes 44-52 (see above for details of the encoding). Miners are encouraged to update the time to reflect the solve time for the block as close as possible.
+A larger value for the creation time increases the accuracy of difficulty adjustment which is in the interest of miners -- the high difficulty guarantees that the outcome of the race of winning blocks is determined by actual hash power. However, blocks that are predated (i.e. have a a creation time that is in the future) are rejected during block header validation.
 
 Defined in `Chainweb.Miner.Core`
 
