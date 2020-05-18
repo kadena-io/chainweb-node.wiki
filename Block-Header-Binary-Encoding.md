@@ -80,23 +80,18 @@ The first 36 bytes are informational. Only the bytes from position 36 to the end
 The final 8 bytes are the nonce. The creation time is encoded in bytes 44-52 (see above for details of the encoding). Miners are encouraged to update the time to reflect the solve time for the block as close as possible.
 A larger value for the creation time increases the accuracy of difficulty adjustment which is in the interest of miners -- the high difficulty guarantees that the outcome of the race of winning blocks is determined by actual hash power. However, blocks that are predated (i.e. have a a creation time that is in the future) are rejected during block header validation.
 
+Miners must not change or make any assumptions about the content of the "reserved" bytes.
+
 Defined in `Chainweb.Miner.Core`
 
 | Size | Bytes   | Value       |
 | ---- | ------- | ----------- |
 | 4    | 0-3     | chain       |
 | 32   | 4-35    | hash-target |
-| 8    | 36-43   | flags       |
+| ---- | ------- | ----------- |
+| 8    | 36-43   | reserved    |
 | 8    | 44-51   | time        |
-| 32   | 52-83   | parent      |
-| 110  | 84-193  | adjacents   |
-| 32   | 194-225 | target      |
-| 32   | 226-257 | payload     |
-| 4    | 258-261 | chain       |
-| 32   | 262-293 | weight      |
-| 8    | 294-301 | height      |
-| 4    | 302-305 | version     |
-| 8    | 306-313 | epoch start |
+| 298  | 52-313  | reserved    |
 | 8    | 314-321 | nonce       |
 
 total: 322 bytes
