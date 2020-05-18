@@ -88,10 +88,10 @@ Defined in `Chainweb.Miner.Core`
 | ---- | ------- | ----------- |
 | 4    | 0-3     | chain       |
 | 32   | 4-35    | hash-target |
-| ---- | ------- | ----------- |
+|      |         |             |
 | 8    | 36-43   | reserved    |
-| 8    | 44-51   | time        |
+| 8    | 44-51   | **time**    |
 | 298  | 52-313  | reserved    |
-| 8    | 314-321 | nonce       |
+| 8    | 314-321 | **nonce**   |
 
 total: 322 bytes
