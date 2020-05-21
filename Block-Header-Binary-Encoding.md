@@ -25,7 +25,7 @@ Adjacent Parents Record (length 3):
 | Bytes | Value     |
 | ----- | --------- |
 | 0-1   | length    |
-| 2-107 | adjacents |
+| 2-109 | adjacents |
 
 total: 110 bytes
 
