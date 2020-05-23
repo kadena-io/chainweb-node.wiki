@@ -93,8 +93,8 @@ c0: ... --------->|----->|--------->|-------->|----->|------->|---------> ...
 ```
 
 What value should a miner choose? A rational miner will choose whatever results in the largest difficulty,
-for the above mentioned reasons. So, the difficulty adjustment algorithm must take this into account
-must align its goals with the this objective of the miners. There is on lower bound block times with respect to real world  time. There's only an upper bound.
+for the above mentioned reasons. So, the difficulty adjustment algorithm must take this into account and
+must align its goals with the this objective of the miners. Note, that there is no lower bound block times with respect to real world  time. There is only an upper bound.
 
 In order to minimize the `wait` time, we need a way to measure the accumulative length of the `wait` 
 phase during an epoch. We don't have enough information to measure an absolute value for a single chain.
