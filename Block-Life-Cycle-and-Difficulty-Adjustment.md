@@ -36,11 +36,15 @@ newTarget = oldTarget * epochTime / targetedEpochTime
 
 with `difficulty = maxTarget / target`, for a given target.
 
+This is what is currently implemented in the Kadena Mainnet.
+
 Because chains synchronize with their adjacent chains during each block cycle, the wall-clock time for an epoch is mostly the same. The difference between chains are only in the order of the differences for a single block cycles time the diameter of the network. Assuming uniform distribution over the time of the epoch, on mainet with 10 chains the expected global difference is roughly `2/120` of the expected accumulated local differences. 
 
 Any discrepancy in the hash power or the targets between different chains takes a long time to adjust. Generally, that isn't an issue, because miners have an interest in accurate difficulties and are expected to distributed their hash power accordingly. If the relative difficulty between chains is too much off, chains become blocked often which increases the number of orphans and thus decreases the efficiency of mining. Also mining on chain with too low difficulty becomes a lottery with the actual hash power being less relevant for the outcome.
 
 ## Per-Chain Difficulty Adjustment
+
+The ideas in this section are not yet deployed on a public chainweb network.
 
 The goal of per chain difficulty adjustment is to minimize the time that chains are in the `wait` phase. This is achieved by allowing for larger differences in the adjustments between chains. There are two approaches to per chain adjustments:
 
@@ -101,7 +105,7 @@ sum<sub>blocks in epoch</sub> (creationTime - parentCreationTime) = creationTime
 
 This does even hold if miners make really pathological choices for block creation times, like only increasing block times by microseconds starting from genesis. However, difficulty would become very low and thus there is an incentive for miners to choose values that result in long epoch times.
 
-We can't measure the absolute value of the `wait` time on a chain. But we can measure the difference in creation times between chains. 
+We can't measure the absolute value of the `wait` time on a chain. But we can measure the difference in creation times between chains.
 
 ---
 ###### [1]
