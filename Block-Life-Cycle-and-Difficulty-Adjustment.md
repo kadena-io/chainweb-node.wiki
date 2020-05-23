@@ -21,21 +21,19 @@ The `wait` phase is making up for any variance in the other phases between chain
 
 For the purpose of DA, we assume that `createPayload` and the `validate` phase are more or less constant across chains and we will refer to them jointly as `latency`
 
-In the following we we show the different phases in diagrams using different arrows: `-->` for `latency`, `~~>` for `wait, and `==>` for `mine`. If the `wait` phase is of zero length we don't show it. `c0` is chain 0 and `c1` is chain 1, and so on. The vertical bars between chains (rows) indicate synchronization.
+In the following we we show the different phases in diagrams using different arrows: `-->` for `latency`, `~~>` for `wait, and `==>` for `mine`. If the `wait` phase is of zero length we don't show it. `c0` is chain 0 and `c1` is chain 1, and so on. The vertical bars between chains indicate synchronization.
 
 ```
-c0: ... |===>-->~~~~~>|====>-->~~~~~~~>| ...
-c1: ... |=========>-->|==========>-->~>| ...
-c2: ... |======>-->~~>|============>-->| ...
+c0: ... |=========>-->|==========>-->~>|========> ...
+c1: ... |===>-->~~~~~>|~~~~~>|=====>-->|~~~~~>|=> ...
+c2: ... |================>-->|============>-->|=> ...
 ```
 
-In this example we assume that all three chains are adjacent two each other. Thus the synchronization is tight.
-In real chainweb networks the sets of adjacent chains are different and a chain synchronizes with different adjacent at different times.
 
-Note that even with all chains having the same adjacent, synchronization doesn't necessarily correspond to the same absolute real world time on different nodes, since blocks arrive add remote nodes at different times and also the times for creating payloads differ. But in the context of difficulty adjustment we can ignore those differences.
+Synchronization doesn't necessarily correspond to the same absolute real world time on different nodes, since blocks arrive add remote nodes at different times and also the times for creating payloads differ. But in the context of difficulty adjustment we can ignore those differences.
 
-In the example diagram above the chain `c0` is consistently faster in mining then `c1` and `c2`, which results 
-in long `wait` times, during which the chain is *blocked*.
+In the example diagram above the chain `c1` is consistently faster in mining then `c0` and `c2`, which results 
+in longer `wait` times, during which the chain is *blocked*.
 
 ## Global Difficulty Adjustment
 
@@ -126,9 +124,9 @@ This does even hold if miners make really pathological choices for block creatio
 We can't measure the absolute value of the `wait` time on a chain. But we can measure the difference in creation times between chains.
 
 ```
-c0: ... |===>-->~~~~~>|====>-->~~~~~~~>| ...
-c1: ... |=========>-->|==========>-->~>| ...
-c2: ... |======>-->~~>|============>-->| ...
+c0: ... |=========>-->|==========>-->~>|========> ...
+c1: ... |===>-->~~~~~>|~~~~~>|=====>-->|~~~~~>|=> ...
+c2: ... |================>-->|============>-->|=> ...
 ```
 
 
