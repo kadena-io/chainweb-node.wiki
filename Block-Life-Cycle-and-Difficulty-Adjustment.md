@@ -12,28 +12,18 @@ where
 * `mine` means that miners are working to resolve the POW challenge, and
 * `validate` is the time it takes to propagate the and validate the block in the consensus network.
 
-In a Chainweb, adjacent chains synchronize after the `wait` and at the beginning of the `mine` phase:
+In a Chainweb, chains synchronize the beginning of the `mine` phase with end of 
+`validdate` phase of all parents on adjacent chains.
 
-```
-     createPayload   wait | mine       validate   createPayload   wait | mine     validate
-... -------------->|----->|--------->|--------->|-------------->|----->|------->|---------> ...
-... --------->|---------->|----->|--------->|-------------->|--------->|--------->|---------> ...
-... ------------>|------->|------->|--------->|-------------->|------->|--------->|---------> ...
-                          |                                            |
-```
-
-The wait phase is making up for any variance in the phases.
+The `wait` phase is making up for any variance in the other phases between chains.
 
 ## Global Difficulty Adjustment
 
 For the purpose of DA, we assume that `createPayload` and the `validate` phase are more or less constant across chains and we will refer to them jointly as `latency`:
 
 ```
-     latency   wait  | mine       latency   wait | mine     latency
-... --------->|----->|--------->|-------->|----->|------->|---------> ...
-... ---->|---------->|----->|-------->|--------->|--------->|--------> ...
-... ------->|------->|------->|-------->|------->|------->|--------> ...
-                     |                           |
+         latency   wait  | mine       latency   wait | mine     latency
+c0: ... --------->|----->|--------->|-------->|----->|------->|---------> ...
 ```
 
 Difficulty Adjustment works by measuring the time that it takes to process a fixed number (120 on mainnet) of those block cycles, which is called an *Epoch* and adjusting the POW difficulty such that the expected time of an epoch matches the targeted time.<sup><a href="#1">[1]</a></sup>
@@ -76,7 +66,42 @@ the current and all adjacent chains and use the average.
 
 The second case is more interesting and we focus on it in the following.
 
-[TODO, more content coming soon...]
+Miner a free to select a creation time for a new block at any time in any phase of a block cycle as long as
+
+1.  the creation time of a block is strictly larger than the creation time of the parent and
+    all adjacent parents and
+2.  the creation time is not in the future, or more precisely is not in the future during validation.
+
+From the second point it follows that the creation time can be from the `validation` phase of the previous
+block but not in the `validation` phase of the block itself. Actually, depending on where the previous block
+picked its validation time it can go back even further.
+
+The current mining coordination code of a chainweb node picks the end of the `wait` phase (start of the `mining` phase) as block creation time. But it's important to not that miners are free to change/update that.
+
+```
+         latency   wait  | mine       latency   wait | mine     latency
+c0: ... --------->|----->|--------->|-------->|----->|------->|---------> ...
+    ... ...........................> 
+                               ..............................> 
+                                                         ................
+                         ^                           ^
+                   creationTime                 creationTime
+```
+
+What value should a miner choose? A rational miner will choose whatever results in the largest difficulty,
+for the above mentioned reasons. So, the difficulty adjustment algorithm must take this into account
+must align its goals with the this objective of the miners. There is on lower bound block times with respect to real world  time. There's only an upper bound.
+
+In order to minimize the `wait` time, we need a way to measure the accumulative length of the `wait` 
+phase during an epoch. We don't have enough information to measure an absolute value for a single chain.
+We only have the creation times and sum of the differences of the creation times is the wall-clock
+time since epoch start:
+
+sum<sub>blocks in epoch</sub> (creationTime - parentCreationTime) = creationTime<sub>last block in epoch</sub> - epochStart
+
+This does even hold if miners make really pathological choices for block creation times, like only increasing block times by microseconds starting from genesis. However, difficulty would become very low and thus there is an incentive for miners to choose values that result in long epoch times.
+
+We can't measure the absolute value of the `wait` time on a chain. But we can measure the difference in creation times between chains. 
 
 ---
 ###### [1]
