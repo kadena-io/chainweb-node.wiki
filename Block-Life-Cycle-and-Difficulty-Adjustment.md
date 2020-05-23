@@ -7,26 +7,41 @@ The overall process of creating new blocks on a single chain is:
 
 where
 
-* `createPaylaod` is the call to pact newBlock that assembles a new payload and executes Pact on it,
-* `wait` indicates that the chain is waiting for the parent headers on adjacent chains to become available,
-* `mine` means that miners are working to resolve the POW challenge, and
-* `validate` is the time it takes to propagate the and validate the block in the consensus network.
+*   `createPaylaod` is the call to pact newBlock that assembles a new payload and executes Pact on it,
+*   `wait` indicates that the chain is waiting for the parent headers on adjacent chains to become available 
+    and may be of zero length,
+*   `mine` means that miners are working to resolve the POW challenge, and
+*   `validate` is the time it takes to propagate the and validate the block in the consensus network.
 
 In a Chainweb, chains synchronize the beginning of the `mine` phase with end of 
-`validdate` phase of all parents on adjacent chains.
+`validate` phase of all adjacent chains, because it is only possible to mine a new block if all adjacent
+parents are available.
 
 The `wait` phase is making up for any variance in the other phases between chains.
 
+For the purpose of DA, we assume that `createPayload` and the `validate` phase are more or less constant across chains and we will refer to them jointly as `latency`
+
+In the following we we show the different phases in diagrams using different arrows: `-->` for `latency`, `~~>` for `wait, and `==>` for `mine`. If the `wait` phase is of zero length we don't show it. `c0` is chain 0 and `c1` is chain 1, and so on. The vertical bars between chains (rows) indicate synchronization.
+
+```
+c0: ... |===>-->~~~~~>|====>-->~~~~~~~>| ...
+c1: ... |=========>-->|==========>-->~>| ...
+c2: ... |======>-->~~>|============>-->| ...
+```
+
+In this example we assume that all three chains are adjacent two each other. Thus the synchronization is tight.
+In real chainweb networks the sets of adjacent chains are different and a chain synchronizes with different adjacent at different times.
+
+Note that even with all chains having the same adjacent, synchronization doesn't necessarily correspond to the same absolute real world time on different nodes, since blocks arrive add remote nodes at different times and also the times for creating payloads differ. But in the context of difficulty adjustment we can ignore those differences.
+
+In the example diagram above the chain `c0` is consistently faster in mining then `c1` and `c2`, which results 
+in long `wait` times, during which the chain is *blocked*.
+
 ## Global Difficulty Adjustment
 
-For the purpose of DA, we assume that `createPayload` and the `validate` phase are more or less constant across chains and we will refer to them jointly as `latency`:
+The goal of difficulty adjustment is to maintain a targeted block rate on each chain and also globally.
 
-```
-         latency   wait  | mine       latency   wait | mine     latency
-c0: ... --------->|----->|--------->|-------->|----->|------->|---------> ...
-```
-
-Difficulty Adjustment works by measuring the time that it takes to process a fixed number (120 on mainnet) of those block cycles, which is called an *Epoch* and adjusting the POW difficulty such that the expected time of an epoch matches the targeted time.<sup><a href="#1">[1]</a></sup>
+Global difficulty Adjustment works by measuring the time that it takes to process a fixed number (120 on mainnet) of those block cycles, which is called an *Epoch* and adjusting the POW difficulty such that the expected time of an epoch matches the targeted time.<sup><a href="#1">[1]</a></sup>
 
 When the measure epoch time is too short the new target is lower, and, conversely, when the measure epoch time is too big the target is increased. Without going into all details, the formula is roughly
 
@@ -83,14 +98,17 @@ picked its validation time it can go back even further.
 The current mining coordination code of a chainweb node picks the end of the `wait` phase (start of the `mining` phase) as block creation time. But it's important to not that miners are free to change/update that.
 
 ```
-         latency   wait  | mine       latency   wait | mine     latency
-c0: ... --------->|----->|--------->|-------->|----->|------->|---------> ...
-    ... ...........................> 
-                               ..............................> 
-                                                         ................
-                         ^                           ^
-                   creationTime                 creationTime
+c0: ... |====>-->~~~~>|========>-->~~~~~>|======>-->~~~~>| ...
+     ........> 
+             ..................>
+                               .................> 
+                                                .............
+        ^             ^                   ^              ^
+    creationTime  creationTime        creationTime    creationTime
 ```
+
+The dots indicate the possible choices for miners (within the mentioned constraints). Note that the
+intervals are open to the left. The bottom two lines indicate the choice by the current node implementation.
 
 What value should a miner choose? A rational miner will choose whatever results in the largest difficulty,
 for the above mentioned reasons. So, the difficulty adjustment algorithm must take this into account and
@@ -106,6 +124,13 @@ sum<sub>blocks in epoch</sub> (creationTime - parentCreationTime) = creationTime
 This does even hold if miners make really pathological choices for block creation times, like only increasing block times by microseconds starting from genesis. However, difficulty would become very low and thus there is an incentive for miners to choose values that result in long epoch times.
 
 We can't measure the absolute value of the `wait` time on a chain. But we can measure the difference in creation times between chains.
+
+```
+c0: ... |===>-->~~~~~>|====>-->~~~~~~~>| ...
+c1: ... |=========>-->|==========>-->~>| ...
+c2: ... |======>-->~~>|============>-->| ...
+```
+
 
 ---
 ###### [1]
