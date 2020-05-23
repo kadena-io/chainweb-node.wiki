@@ -1,8 +1,8 @@
 The overall process of creating new blocks on a single chain is:
 
 ```
-  createPayload   wait   mine   validate   createPayload   wait   mine   validate
-|-------------->|----->|----->|--------->|-------------->|----->|----->|--------->| ...
+      createPayload   wait   mine   validate   createPayload   wait   mine   validate
+... |-------------->|----->|----->|--------->|-------------->|----->|----->|--------->| ...
 ```
 
 where
@@ -15,10 +15,11 @@ where
 In a Chainweb, adjacent chains synchronize after the `wait` and at the beginning of the `mine` phase:
 
 ```
-     createPayload   wait   mine       validate   createPayload   wait   mine     validate
+     createPayload   wait | mine       validate   createPayload   wait | mine     validate
 ... -------------->|----->|--------->|--------->|-------------->|----->|------->|---------> ...
 ... --------->|---------->|----->|--------->|-------------->|--------->|--------->|---------> ...
 ... ------------>|------->|------->|--------->|-------------->|------->|--------->|---------> ...
+                          |                                            |
 ```
 
 The wait phase is making up for any variance in the phases.
@@ -28,10 +29,11 @@ The wait phase is making up for any variance in the phases.
 For the purpose of DA, we assume that `createPayload` and the `validate` phase are more or less constant across chains and we will refer to them jointly as `latency`:
 
 ```
-     latency   wait   mine       latency   wait   mine     latency
+     latency   wait  | mine       latency   wait | mine     latency
 ... --------->|----->|--------->|-------->|----->|------->|---------> ...
 ... ---->|---------->|----->|-------->|--------->|--------->|--------> ...
 ... ------->|------->|------->|-------->|------->|------->|--------> ...
+                     |                           |
 ```
 
 Difficulty Adjustment works by measuring the time that it takes to process a fixed number (120 on mainnet) of those block cycles, which is called an *Epoch* and adjusting the POW difficulty such that the expected time of an epoch matches the targeted time.<sup><a href="#1">[1]</a></sup>
