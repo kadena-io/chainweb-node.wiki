@@ -130,7 +130,7 @@ times is the wall-clock time since epoch start with ![f4]:
 
 ![f5]
 
-[f5]: http://chart.apis.google.com/chart?cht=tx&chl=\sum_{b\in{E}}\left(creationTime(b)-creationTime(parent(b))\right)=creationTime(b_{n-1})-epochStartTime
+[f5]: http://chart.apis.google.com/chart?cht=tx&chl=\sum_{b\in{E}}\left(creationTime(b)-creationTime(parent(b))\right)=creationTime(b_{n-1})-start(E)
 
 This does even hold if miners make pathological choices for block creation times, like only increasing block times by microseconds starting from genesis. However, difficulty would become very low and thus there is an incentive for miners to choose values that result in long epoch times.
 
