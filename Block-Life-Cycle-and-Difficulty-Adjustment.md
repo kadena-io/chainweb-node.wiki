@@ -121,14 +121,78 @@ sum<sub>blocks in epoch</sub> (creationTime - parentCreationTime) = creationTime
 
 This does even hold if miners make really pathological choices for block creation times, like only increasing block times by microseconds starting from genesis. However, difficulty would become very low and thus there is an incentive for miners to choose values that result in long epoch times.
 
-We can't measure the absolute value of the `wait` time on a chain. But we can measure the difference in creation times between chains.
+We can't measure the absolute value of the `wait` time on a chain. But we can measure the difference in creation times between chains. Difficulty adjustment then works as follows:
+
+On each block: 
+
+epochTime = blockEpochTime(parent) + max 0 ((max<sub>adjacent parents</sub> creationTime) - creationTime(parent))
+
+At start of new epoch
+
+newTarget = oldTarget * x * epochTime(parent) / targetedEpochTime
+newEpochTime = creationTime(parent)
+
+where `x` is some constant that depends on the properties of the exponential distribution, the targeted block rate, and the number of chains. The algorithm is supposed to increase the difficulty of "fast" chains and
+reduce the time that chains are blocked. Ideally, the added difficulty is compensated by hash power that is
+gained due to the lower amount of orphans because mining is distributed more evenly across chains.
+
+Let's consider an example:
 
 ```
 c0: ... |=========>-->|==========>-->~>|========> ...
 c1: ... |===>-->~~~~~>|~~~~~>|=====>-->|~~~~~>|=> ...
 c2: ... |================>-->|============>-->|=> ...
+
+blocks: b0            b1     b1        b2     b2
 ```
 
+The `wait` times per chain and per block are ordered as follows:
+
+*   `b1: c1 > c0 == c1`, 
+*   `b2: c1 > c0 > c2` 
+
+Let consider what happens with different choices of creation time in this example:
+
+1.  Start of `mine` (current behavior): `b1: c0 < c1 == c2`, `b2: c0 < c1 == c2`.
+2.  Start of `wait`: `b1: c1 < c0 < c2`, `b2: c0 < c1 < c2`.
+3.  Start of `validate`: `b1: c1 < c0 < c2`, `b2: c0 < c1 < c2`.
+
+On obvious observation is that the current behavior (start of `mine`) is not a good basis for measuring
+wait times, because of the fixed synchronization between chains. (It may be a measure for `latency` but that not what we are interested in here.) Actually, we should measure differences between chains based on the how long mining and/or waiting takes relative to those (relatively) fixed synchronization points.
+
+Another observation is that we can not hope to get a perfect result with this approach, because a chain being slower or faster than one adjacent chain depends not only on the chain itself but also on other adjacent chains. Since we can only observe the "speed" of a chain relative to synchronization points and chains synchronize with different chains at different times the measurement/difference between two chains is transitively affected by indirect neighbors. 
+
+That indicates that the lower bound of the number of adjustment steps needed in worst case to reach a global adjustment depends on the diameter of the graph. Luckily, this number is small for Chainweb and a dependency on this number would fit smoothly into the overall Chainweb consensus algorithm.
+
+Which solution should we pick:
+
+1.  Start of `mine`, as already discussed isn't a good measure.
+2.  Start of wait, has the problem that it can be only picked if *all* miners agree to use it.
+    If a miner picks a later time for a parent block, say start of `validate`,  the start of `wait` 
+    would violate the validation constraints. Only values after start of `mine` are reliable, because
+    at that time all adjacent parent exist and thus it's guaranteed that the time is strictly larger
+    than the creation time of dependencies.
+3.  This solution is guaranteed to produce valid values independent on the the creation times of the
+    parent headers. It has the disadvantage that miners have to inject updated values during the
+    mining processes, in order of produce POW solutions for creation times that are close to the
+    actual solve time. However with targeted expected block times in the order of 30 seconds it should
+    be fine to update the time value in the work header, say, every second.
+
+Is this solution sound? The question can be rephrased as: assuming that at least 50% of the miners 
+try to maximize the difficulty, will difficulty adjustment succeed to keep the actual block rate 
+close to the target block rate?
+
+We'd have to show that the differences in `epochBlockTime` at the and of the epoch are proportional to
+the differences in the accumulative `wait` times. We'd also want to show that for each block 
+`epochBlockTime < creationTime(parent)`. Assuming all miners use the same strategy for setting
+the creation time, it is clear that for a chain that is always the slowest
+chain difficulty adjustment is the same as with the global adjustment algorithm 
+(except for the constant factor which accounts for the fact that under normal circumstances no 
+chain is expected to always be the slowest). This provides an upper bound on the new target.
+
+Fully describing the properties of this algorithm, in particular in the presence of different strategies
+for choosing creation time values, is subject to ongoing research that is beyond 
+the scope of this wiki page.
 
 ---
 ###### [1]
