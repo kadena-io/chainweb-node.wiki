@@ -84,14 +84,14 @@ Miners must not change or make any assumptions about the content of the "reserve
 
 Defined in `Chainweb.Miner.Core`
 
-| Size | Bytes   | Value       |
-| ---- | ------- | ----------- |
-| 4    | 0-3     | chain       |
-| 32   | 4-35    | hash-target |
-|      |         |             |
-| 8    | 36-43   | reserved    |
-| 8    | 44-51   | **time**    |
-| 298  | 52-313  | reserved    |
-| 8    | 314-321 | **nonce**   |
+| Size | Bytes   | Work Bytes | Value       |
+| ---- | ------- | -----------| ----------- |
+| 4    | 0-3     | NA         | chain       |
+| 32   | 4-35    | NA         | hash-target |
+|      |         |            |             |
+| 8    | 36-43   | 0-7        | reserved    |
+| 8    | 44-51   | 8-15       | **time**    |
+| 298  | 52-313  | 16-277     | reserved    |
+| 8    | 314-321 | 278-285    | **nonce**   |
 
 total: 322 bytes
