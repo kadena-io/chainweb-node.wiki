@@ -43,11 +43,11 @@ Global difficulty Adjustment works by measuring the time that it takes to proces
 
 When the measure epoch time is too short the new target is lower, and, conversely, when the measure epoch time is too big the target is increased. Without going into all details, the formula is roughly
 
-<pre>
+<i><pre>
 newTarget = oldTarget * epochTime / targetedEpochTime
-</pre>
+</pre></i>
 
-with `difficulty = maxTarget / target`, for a given target.
+with *`difficulty = maxTarget / target`*, for a given target.
 
 Because chains synchronize with their adjacent chains during each block cycle, the wall-clock time for an epoch is mostly the same. The difference between chains are only in the order of the differences for a single block cycles time the diameter of the network. Assuming uniform distribution over the time of the epoch, on mainet with 10 chains the expected global difference is roughly `2/120` of the expected accumulated local differences. 
 
@@ -117,9 +117,9 @@ phase during an epoch. We don't have enough information to measure an absolute v
 We only have the creation times and sum of the differences of the creation times is the wall-clock
 time since epoch start:
 
-<pre>
+<i><pre>
 &sum;<sub>(blocks in epoch)</sub> (creationTime - parentCreationTime) = creationTime<sub>(last block in epoch)</sub> - epochStart
-</pre>
+</pre></i>
 
 This does even hold if miners make really pathological choices for block creation times, like only increasing block times by microseconds starting from genesis. However, difficulty would become very low and thus there is an incentive for miners to choose values that result in long epoch times.
 
@@ -127,16 +127,18 @@ We can't measure the absolute value of the `wait` time on a chain. But we can me
 
 On each block: 
 
-<pre>
+<i><pre>
 epochTime = blockEpochTime(parent) + max 0 ((max<sub>(adjacent parents)</sub> creationTime) - creationTime(parent))
-</pre>
+</pre></i>
 
 At start of new epoch
 
-<pre>
+<i><pre>
 newTarget = oldTarget * x * epochTime(parent) / targetedEpochTime
+</pre></i>
+<i><pre>
 newEpochTime = creationTime(parent)
-</pre>
+</pre></i>
 
 where `x` is some constant that depends on the properties of the exponential distribution, the targeted block rate, and the number of chains. The algorithm is supposed to increase the difficulty of "fast" chains and
 reduce the time that chains are blocked. Ideally, the added difficulty is compensated by hash power that is
