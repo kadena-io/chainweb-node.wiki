@@ -37,7 +37,7 @@ in longer `wait` times, during which the chain is *blocked*.
 
 ## Global Difficulty Adjustment
 
-The goal of difficulty adjustment is to maintain a targeted block rate on each chain and also globally.
+The goal of difficulty adjustment is to maintain a targeted block rate on each chain and also globally. 
 
 Global difficulty Adjustment works by measuring the time that it takes to process a fixed number (120 on mainnet) of those block cycles, which is called an *Epoch* and adjusting the POW difficulty such that the expected time of an epoch matches the targeted time.<sup><a href="#1">[1]</a></sup>
 
@@ -54,9 +54,10 @@ Because chains synchronize with their adjacent chains during each block cycle, t
 Discrepancies in the hash power or the targets between different chains takes a long time to adjust. Generally, that isn't an issue, because miners have an interest in accurate difficulties and are expected to distributed their hash power accordingly: If the relative difficulty between chains is too much off, chains become blocked often which increases the number of orphans and thus decreases the efficiency of mining. Also mining on chain with too low difficulty becomes a lottery with the actual hash power being less relevant for the outcome. Because of this the current mining coordination algorithm is very good in balancing hash power and preventing discrepancies in first place.
 
 This is what is currently implemented in the Kadena Mainnet. It has been tested extensively and proven to be robust, both, in production Chainweb instances, as well as in numerous simulations of a wide range of conditions.
+
 ## Per-Chain Difficulty Adjustment
 
-The ideas in this section are not yet deployed on a public chainweb network.
+The ideas in this section are not yet deployed on a public chainweb network. There exist prototypes that are currently tested.
 
 The goal of per chain difficulty adjustment is to minimize the time that chains are in the `wait` phase. This is achieved by allowing for larger differences in the adjustments between chains. There are two approaches to per chain adjustments:
 
