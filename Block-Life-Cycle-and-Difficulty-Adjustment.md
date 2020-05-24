@@ -21,7 +21,7 @@ The `wait` phase is making up for any variance in the other phases between chain
 
 For the purpose of DA, we assume that `createPayload` and the `validate` phase are more or less constant across chains and we will refer to them jointly as `latency`
 
-In the following we we show the different phases in diagrams using different arrows: `-->` for `latency`, `~~>` for `wait, and `==>` for `mine`. If the `wait` phase is of zero length we don't show it. `c0` is chain 0 and `c1` is chain 1, and so on. The vertical bars between chains indicate synchronization.
+In the following we we show the different phases in diagrams using different arrows: `-->` for `latency`, `~~>` for `wait`, and `==>` for `mine`. If the `wait` phase is of zero length we don't show it. `c0` is chain 0 and `c1` is chain 1, and so on. The vertical bars between chains indicate synchronization.
 
 ```
 c0: ... |=========>-->|==========>-->~>|========> ...
@@ -43,9 +43,9 @@ Global difficulty Adjustment works by measuring the time that it takes to proces
 
 When the measure epoch time is too short the new target is lower, and, conversely, when the measure epoch time is too big the target is increased. Without going into all details, the formula is roughly
 
-```
+<pre>
 newTarget = oldTarget * epochTime / targetedEpochTime
-```
+</pre>
 
 with `difficulty = maxTarget / target`, for a given target.
 
@@ -117,7 +117,9 @@ phase during an epoch. We don't have enough information to measure an absolute v
 We only have the creation times and sum of the differences of the creation times is the wall-clock
 time since epoch start:
 
-sum<sub>blocks in epoch</sub> (creationTime - parentCreationTime) = creationTime<sub>last block in epoch</sub> - epochStart
+<pre>
+&sum;<sub>(blocks in epoch)</sub> (creationTime - parentCreationTime) = creationTime<sub>(last block in epoch)</sub> - epochStart
+</pre>
 
 This does even hold if miners make really pathological choices for block creation times, like only increasing block times by microseconds starting from genesis. However, difficulty would become very low and thus there is an incentive for miners to choose values that result in long epoch times.
 
@@ -125,12 +127,16 @@ We can't measure the absolute value of the `wait` time on a chain. But we can me
 
 On each block: 
 
-epochTime = blockEpochTime(parent) + max 0 ((max<sub>adjacent parents</sub> creationTime) - creationTime(parent))
+<pre>
+epochTime = blockEpochTime(parent) + max 0 ((max<sub>(adjacent parents)</sub> creationTime) - creationTime(parent))
+</pre>
 
 At start of new epoch
 
+<pre>
 newTarget = oldTarget * x * epochTime(parent) / targetedEpochTime
 newEpochTime = creationTime(parent)
+</pre>
 
 where `x` is some constant that depends on the properties of the exponential distribution, the targeted block rate, and the number of chains. The algorithm is supposed to increase the difficulty of "fast" chains and
 reduce the time that chains are blocked. Ideally, the added difficulty is compensated by hash power that is
