@@ -13,7 +13,7 @@ where
 *   `mine` means that miners are working to resolve the POW challenge, and
 *   `validate` is the time it takes to propagate the and validate the block in the consensus network.
 
-In a Chainweb, chains synchronize the beginning of the `mine` phase with end of 
+In a Chainweb, the beginning of the `mine` phase on a chain is synchronized with then end of 
 `validate` phase of all adjacent chains, because it is only possible to mine a new block if all adjacent
 parents are available.
 
@@ -21,7 +21,9 @@ The `wait` phase is making up for any variance in the other phases between chain
 
 For the purpose of DA, we assume that `createPayload` and the `validate` phase are more or less constant across chains and we will refer to them jointly as `latency`
 
-In the following we we show the different phases in diagrams using different arrows: `-->` for `latency`, `~~>` for `wait`, and `==>` for `mine`. If the `wait` phase is of zero length we don't show it. `c0` is chain 0 and `c1` is chain 1, and so on. The vertical bars between chains indicate synchronization.
+## Preliminaries
+
+In diagrams we draw different phases of the block live cycle using different arrows: `-->` for `latency`, `~~>` for `wait`, and `==>` for `mine`. If the `wait` phase is of zero length we don't show it. `c0` is chain 0 and `c1` is chain 1, and so on. The vertical bars between chains indicate synchronization.
 
 ```
 c0: ... |=========>-->|==========>-->~>|========> ...
@@ -29,11 +31,19 @@ c1: ... |===>-->~~~~~>|~~~~~>|=====>-->|~~~~~>|=> ...
 c2: ... |================>-->|============>-->|=> ...
 ```
 
-
 Synchronization doesn't necessarily correspond to the same absolute real world time on different nodes, since blocks arrive add remote nodes at different times and also the times for creating payloads differ. But in the context of difficulty adjustment we can ignore those differences.
 
 In the example diagram above the chain `c1` is consistently faster in mining then `c0` and `c2`, which results 
 in longer `wait` times, during which the chain is *blocked*.
+
+Mining targets are integral values with a maximum of *maxTarget = 2<sup>256</sup> - 1*. The *difficulty* and the mining *target* are related as follows:
+
+![f1]
+
+[f1]: http://chart.apis.google.com/chart?cht=tx&chl=\text{difficulty}=\frac{maxTarget}{target}
+
+For the purpose of this document we omit all numerical aspects like type and encoding of numbers and rounding.
+In the actual implementation those are important details and require great care.
 
 ## Global Difficulty Adjustment
 
@@ -43,11 +53,9 @@ Global difficulty Adjustment works by measuring the time that it takes to proces
 
 When the measure epoch time is too short the new target is lower, and, conversely, when the measure epoch time is too big the target is increased. Without going into all details, the formula is roughly
 
-<i><pre>
-newTarget = oldTarget * epochTime / targetedEpochTime
-</pre></i>
+![f2]
 
-with *`difficulty = maxTarget / target`*, for a given target.
+[f2]: http://chart.apis.google.com/chart?cht=tx&chl=newTarget=\frac{oldTarget\cdot{epochTime}}{targetedEpochTime}
 
 Because chains synchronize with their adjacent chains during each block cycle, the wall-clock time for an epoch is mostly the same. The difference between chains are only in the order of the differences for a single block cycles time the diameter of the network. Assuming uniform distribution over the time of the epoch, on mainet with 10 chains the expected global difference is roughly `2/120` of the expected accumulated local differences. 
 
@@ -113,32 +121,34 @@ for the above mentioned reasons. So, the difficulty adjustment algorithm must ta
 must align its goals with the this objective of the miners. Note, that there is no lower bound block times with respect to real world  time. There is only an upper bound.
 
 In order to minimize the `wait` time, we need a way to measure the accumulative length of the `wait` 
-phase during an epoch. We don't have enough information to measure an absolute value for a single chain.
-We only have the creation times and sum of the differences of the creation times is the wall-clock
-time since epoch start:
+phase during an epoch. We don't have enough information to measure an absolute value for a single chain. We only have the creation times of the blocks and the epoch start time.
+Let `n` be the size of an epoch. For a given epoch ![f3] the sum of the differences of the creation 
+times is the wall-clock time since epoch start with ![f4]:
 
-<i><pre>
-&sum;<sub>(blocks in epoch)</sub> (creationTime - parentCreationTime) = creationTime<sub>(last block in epoch)</sub> - epochStart
-</pre></i>
+[f3]: http://chart.apis.google.com/chart?cht=tx&chl=E=b_{0}...{b_{n-1}}
+[f4]: http://chart.apis.google.com/chart?cht=tx&chl=start(E)=creationTime(parent(b_0))
 
-This does even hold if miners make really pathological choices for block creation times, like only increasing block times by microseconds starting from genesis. However, difficulty would become very low and thus there is an incentive for miners to choose values that result in long epoch times.
+![f5]
 
-We can't measure the absolute value of the `wait` time on a chain. But we can measure the difference in creation times between chains. Difficulty adjustment then works as follows:
+[f5]: http://chart.apis.google.com/chart?cht=tx&chl=\sum_{b\in{E}}\left(creationTime(b)-creationTime(parent(b))\right)=creationTime(b_{n-1})-epochStartTime
 
-On each block: 
+This does even hold if miners make pathological choices for block creation times, like only increasing block times by microseconds starting from genesis. However, difficulty would become very low and thus there is an incentive for miners to choose values that result in long epoch times.
 
-<i><pre>
-epochTime = blockEpochTime(parent) + max 0 ((max<sub>(adjacent parents)</sub> creationTime) - creationTime(parent))
-</pre></i>
+So, we can't measure the absolute value of the `wait` time on a chain. We can, however, measure the difference
+in creation times between chains. We use this in difficulty adjustment as follows:
 
-At start of new epoch
+For each block `b`, with ![f6] and ![f7], we define
 
-<i><pre>
-newTarget = oldTarget * x * epochTime(parent) / targetedEpochTime
-</pre></i>
-<i><pre>
-newEpochTime = creationTime(parent)
-</pre></i>
+![f8]
+
+and
+
+![f9]
+
+[f6]: http://chart.apis.google.com/chart?cht=tx&chl=p=parent(b)
+[f7]: http://chart.apis.google.com/chart?cht=tx&chl=adjs=adjacentParents(b)
+[f8]: http://chart.apis.google.com/chart?cht=tx&chl=epochTime(b)=\max_{x\in\\{adjs,p\\}}creationTime(x)-creationTime(p)%2b\begin{cases}creationTime(p)%26\text{for%20$b$%20at%20epoch%20start,}\\\\epochTime(p)%26\text{otherwise,}\end{cases}
+[f9]: http://chart.apis.google.com/chart?cht=tx&chl=target(b)=\begin{cases}\frac{target(p)\cdot{x}\cdot{epochTime(p)}}{targetedEpochTime}%26\text{for%20$b$%20at%20epoch%20start,}\\\\target(b)%26\text{otherwise.}\end{cases}
 
 where `x` is some constant that depends on the properties of the exponential distribution, the targeted block rate, and the number of chains. The algorithm is supposed to increase the difficulty of "fast" chains and
 reduce the time that chains are blocked. Ideally, the added difficulty is compensated by hash power that is
