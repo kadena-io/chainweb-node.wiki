@@ -43,11 +43,13 @@ total: 36 bytes
 **POW related values**:
 
 Arithmetic operations and comparisons on `parent`, `target`, `weight`, and `hash` 
-interpret the value as unsigned 256 bit integral numbers in little endian encoding.
+interpret the value as unsigned 256 bit integral numbers in little endian encoding. 
+All operations are performed using rational arithmetic of unlimited precision and the final result is rounded.
+Please consult the code for details of how the result is rounded. 
 
 **Time Stamps**:
 
-`time` and `epoch start` are a little endian twoth complement encoded integral numbers that counts SI microseconds since POSIX epoch. These numbers are always positive (highest bit is 0).
+`time` and `epoch start` are a little endian twoth complement encoded integral numbers that count SI microseconds since POSIX epoch based on UTC time (i.e. leap seconds are included). These numbers are always positive (highest bit is 0).
 
 **Numbers**:
 
@@ -61,8 +63,9 @@ Values up to 0x0000FFFF are reserved for production versions (which includes `De
 
 | value      | version     |
 | ---------- | ----------- |
+| 0x00000005 | Mainnet01   |
 | 0x00000001 | Development |
-| 0x00000004 | Testnet02   |
+| 0x00000007 | Testnet04   |
 
 **Other**:
 
@@ -95,3 +98,8 @@ Defined in `Chainweb.Miner.Core`
 | 8    | 314-321 | 278-285    | **nonce**   |
 
 total: 322 bytes
+
+
+For arithmetic comparisons the `hash-target` is interpreted as unsigned 256 bit integral number in little endian encoding.
+
+`time` is a little endian twoth complement encoded integral number that counts SI microseconds since POSIX epoch based on UTC time (i.e. leap seconds are included). The value is always positive (highest bit is 0).
