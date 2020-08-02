@@ -1,5 +1,15 @@
 The chain data, i.e. block headers and payloads, are stored in RocksDb.
 
+# Summary
+
+Key format:
+
+```
+<Database namespace> '-' (<Table name component> '/' <Table name component> ...) '$' <Binary key data>
+```
+
+For production databases the namespace is the empty string "".
+
 # Databases and Tables
 
 ## Database
