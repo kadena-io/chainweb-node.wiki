@@ -1,8 +1,6 @@
 The chain data, i.e. block headers and payloads, are stored in RocksDb.
 
-# Summary
-
-Key format:
+### Key format Summary:
 
 ```
 <Database namespace> '-' (<Table name component> '/' <Table name component> ...) '$' <Binary key data>
