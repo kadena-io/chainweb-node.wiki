@@ -1,0 +1,83 @@
+The chain data, i.e. block headers and payloads, are stored in RocksDb.
+
+# Databases and Tables
+
+## Database
+
+It is possible to store more than one chain database in a single RocksDb.
+This is used during testing, but may also become useful for implementing 
+database migrations and other advanced features. Each chain database uses
+a unique database namespace, which is implemented as a key prefix that is 
+separated by the character `-` from the remainder of the key.
+
+Database namespace must not contain the character `-`.
+
+Production Chainweb chain databases use the empty namespace `""`.
+
+Keys spaces of different chain databases are terminated by the key `<NAMESPACE>.`
+
+This means all keys `k` of a chain database with namespace `s` it holds that
+
+```
+"s-" <= k < "s."
+```
+
+## Tables
+
+Each chain database contains a number of tables, that are identified by a list of table name components.
+
+Table name components must NOT contain any of the characters `$`, `%`, and `/`. A user
+error is raised if the namespace contains any of these characters.
+
+For keys `k` in database namespace `s` and a table with name components `ns` it holds that
+
+```
+("s-" + intercalate "/" ns + "$") <= k < ("s-" + intercalate "/" ns + "%")
+```
+
+# Chainweb Chain Database
+
+## Block Header Table
+
+For each chain `c` there is table with table name components `["BlockHeader", c, "header"]`
+that maps a tuple of block height and block hash to the corresponding 
+block header for the respective chain.
+
+Keys are binary encoded as `height + hash`, where `height` is the block height 
+encoded as big endian unsigned 64 bit word. 
+The `hash` is the binary encoded the block hash. 
+
+(Usually, little endian encoding is used throughout chainweb. 
+Here big endian encoding is used in order to preserve lexicographic ordering of keys.)
+
+Values are [binary encoded block headers](Block-Header-Binary-Encoding).
+
+## Block Rank Table
+
+For each chain `c` there is a table with table name components `["BlockHeader", c, "rank"]`.
+that maps the block hash to the corresponding block height for the respective chain.
+
+Keys are the binary encoded hash. 
+
+Values are block heights encoded as little endian unsigned 64 bit words as described 
+in [binary encoded block headers](Block-Header-Binary-Encoding).
+
+
+## Payload Tables
+
+Payloads are stored in a normalize format in the following tables:
+
+* `["BlockPayload"]`
+* `["BlockTransactions"]`
+* `["BlockOutputs"]`
+* `["TransactionTree"]`
+* `["OutputTree"]`
+
+Keys are the binary encoded Merkel Hashes of the respective payload component.
+Values are JSON structures with the respective Merkel hashes or base64 payload 
+components as provided by Pact. The database makes no assumption about the content
+of the transactions, outputs, and other payload components provided by Pact.
+
+Details can be found in the module `Chainweb.Payload`.
+
+The format is chosen to support to support creation of certain SPV proofs even without reevaluating the outputs.
