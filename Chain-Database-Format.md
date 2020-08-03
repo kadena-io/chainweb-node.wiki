@@ -70,22 +70,34 @@ Keys are the binary encoded hash.
 Values are block heights encoded as little endian unsigned 64 bit words as described 
 in [binary encoded block headers](Block-Header-Binary-Encoding).
 
-
 ## Payload Tables
 
-Payloads are stored in a normalize format in the following tables:
+Payloads are stored in a normalize format in the following tables. `*` marks the primary key.
 
-* `["BlockPayload"]`
-* `["BlockTransactions"]`
-* `["BlockOutputs"]`
-* `["TransactionTree"]`
-* `["OutputTree"]`
+* `["BlockPayload"]`:
+    `*BlockPayloadHash, BlockTransactionsHash, BlockOutputsHash`
+* `["BlockTransactions"]`:
+    `*BlockTransactionsHash, Vector Transactions, MinerData`
+* `["BlockOutputs"]`:
+    `*BlockOutputsHash, Vector TransactionOutput, CoinbaseOutput`
+* `["TransactionTree"]`:
+    `*BlockTransactionsHash, MerkleTree`
+* `["OutputTree"]`:
+    `*BlockOutputsHash, MerkleTree`
 
-Keys are the binary encoded Merkel Hashes of the respective payload component.
+`BlockPayloadHash` are unique up to `ChainId` and `BlockHeight`. I.e. if two different blocks
+have they some `BlockPayloadHash`, these blocks have the same `ChainId` and `BlockHeight`, i.e.
+the at least one of the blocks is an orphan. The only exception are Genesis blocks which can share
+'BlockPayloadHashes` across chains.
+
+The `BlockOutputsHash` is unique for the respective `BlockPayloadHash`.
+`BlockTransactionsHash` is not unique, i.e. different `BlockPayload` entries 
+can share a `BlockTransactionsHash`.
+
+Keys are the binary encoded Merkel Root Hashes of the respective payload component.
 Values are JSON structures with the respective Merkel hashes or base64 payload 
 components as provided by Pact. The database makes no assumption about the content
 of the transactions, outputs, and other payload components provided by Pact.
-
 Details can be found in the module `Chainweb.Payload`.
 
 The format is chosen to support to support creation of certain SPV proofs even without reevaluating the outputs.
