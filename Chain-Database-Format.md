@@ -101,3 +101,31 @@ of the transactions, outputs, and other payload components provided by Pact.
 Details can be found in the module `Chainweb.Payload`.
 
 The format is chosen to support to support creation of certain SPV proofs even without reevaluating the outputs.
+
+# Recipes
+
+Dump all binary hex encoded block headers for all chains from the RocksDB:
+
+```sh
+l=$(echo -n "0x" ; echo -n "-BlockHeader/" | xxd -p)
+u=$(echo -n "0x" ; echo "-BlockHeader~" | xxd -p -g0)
+rocksdb_ldb --db=../chainweb-master/tmp/mainnet/db/rocksDb dump --hex --from=$l --to=$u | cut -d ' ' -f 3 | grep -v '^$'
+```
+
+Extract some fields in csv format from the block header (see [here](Block-Header-Binary-Encoding) for the offsets):
+
+```sh
+# This example extracts the chain, block height, and payload hash
+#
+# (requires gnu cut, if on MacOS install gnu-utils with brew and use gcut)
+#
+function extract_hdr () { cut --output-delimiter=',' -c $((222*2+3))-$((225*2+4)),$((258*2+3))-$((265*2+4)),$((190*2+3))-$((221*2+4)) ; }
+```
+
+Dump BlockPayload table in csv format from the RocksDB:
+
+```sh
+l=$(echo -n "0x"; echo -n "-BlockPayload$" | xxd -p)
+u=$(echo -n "0x"; echo -n "-BlockPayload%" | xxd -p)
+rocksdb_ldb --db=../../../chainweb-master/tmp/mainnet/db/rocksDb dump --key_hex --from=$l --to=$u | cut -d ' ' -f 3 | jq -r 'to_entries | [ .[] | .value ] | @csv'
+```
