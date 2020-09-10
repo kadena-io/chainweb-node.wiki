@@ -1,5 +1,3 @@
-* Mining API
-
 A ~chainweb-miner~ communicates with a ~chainweb-node~ via the following
 endpoints.
 
