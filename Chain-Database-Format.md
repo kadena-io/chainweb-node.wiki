@@ -129,3 +129,44 @@ l=$(echo -n "0x"; echo -n "-BlockPayload$" | xxd -p)
 u=$(echo -n "0x"; echo -n "-BlockPayload%" | xxd -p)
 rocksdb_ldb --db=../../../chainweb-master/tmp/mainnet/db/rocksDb dump --key_hex --from=$l --to=$u | cut -d ' ' -f 3 | jq -r 'to_entries | [ .[] | .value ] | @csv'
 ```
+
+## Useful `jq` functions
+
+paste the following into `~/.jq`
+
+```jq
+# Decode base64 URL without padding
+#
+def base64dUrl: .
+    | gsub("(?<x>[-_])"; if .x == "-" then "+" else "/" end)
+    | "\(.)==="
+    | @base64d
+    ;
+
+# Unwrap binary base64 encoded fields with pact data in chainweb payloads
+#
+def pWo: .
+    | .minerData = (.minerData | base64dUrl | fromjson)
+    | .coinbase = (.coinbase | base64dUrl | fromjson)
+    | .transactions =
+        [ .transactions[]
+        |
+            { tx: (.[0] | base64dUrl | fromjson | .cmd = (.cmd | fromjson))
+            , result: (.[1] | base64dUrl | fromjson)
+            }
+        ]
+    ;
+
+# Select all commands that aren't transfers
+#
+def nonTransfers: .[]
+    | .height as $height
+    | .tx
+    | select(.output.result.status == "success")
+    | .payload.payload.exec.code
+    | select(. != null)
+    | select(test("^\\(coin.transfer")|not)
+    | select(test("^\\(coin.create-account")|not)
+    | { code: ., height: $height }
+    ;
+```
