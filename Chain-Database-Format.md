@@ -24,7 +24,7 @@ Production Chainweb chain databases use the empty namespace `""`.
 
 Keys spaces of different chain databases are terminated by the key `<NAMESPACE>.`
 
-This means all keys `k` of a chain database with namespace `s` it holds that
+This means that for all keys `k` of a chain database with namespace `s` it holds that
 
 ```
 "s-" <= k < "s."
