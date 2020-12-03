@@ -127,8 +127,10 @@ Dump BlockPayload table in csv format from the RocksDB:
 ```sh
 l=$(echo -n "0x"; echo -n "-BlockPayload$" | xxd -p)
 u=$(echo -n "0x"; echo -n "-BlockPayload%" | xxd -p)
-rocksdb_ldb --db=../../../chainweb-master/tmp/mainnet/db/rocksDb dump --key_hex --from=$l --to=$u | cut -d ' ' -f 3 | jq -r 'to_entries | [ .[] | .value ] | @csv'
+rocksdb_ldb --db=db/0/rocksDb dump --key_hex --from=$l --to=$u | cut -d ' ' -f 3 | jq -r 'to_entries | [ .[] | .value ] | @csv'
 ```
+
+on MacOS X one may have to increase the ulimit via `ulimit -n 10000` in order to use `rocksdb_ldb`.
 
 ## Useful `jq` functions
 
@@ -159,7 +161,7 @@ def pWo: .
 
 # Select all commands that aren't transfers
 #
-def nonTransfers: .[]
+def nonTransfers: .
     | .height as $height
     | .tx
     | select(.output.result.status == "success")
