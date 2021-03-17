@@ -103,6 +103,8 @@ An empty or non-existent Pact database corresponds to the genesis header. Theref
 
 It is thus possible to rebuild the Pact database of an untrusted database simply by deleting the sqlite directory from the chainweb database directory before starting chainweb-node.
 
+Time: ~2.5 hours on a 2019 Macbook Pro at block height 1,450,000.
+
 ## Merkle Tree Validation
 
 Chainweb-node allows to validate the chain Merkle tree while pruning the chainweb database. This can be enabled with the following
@@ -113,3 +115,5 @@ command line option:
 Depending on the system performance validation of the Merkle tree can take anywhere from 30 min to several hours.
 
 Using `--prune-chain-database=headers-checked=none` completely disables database pruning and Merkle tree validation.
+
+Time: ~35 minutes on a 2019 Macbook Pro at block height 1,450,000.
