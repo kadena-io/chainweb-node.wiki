@@ -1,4 +1,4 @@
-# REST API Examples with curl
+# P2P REST API Examples with curl
 
 ## **Setup**
 
@@ -9,6 +9,7 @@ The following examples make use of the following environment variables.
 * `CHAIN_ID`: chain id to use (e.g. 0,1,2...)
 * `BLOCKHEADER_HASH`: block hash of the header the is queried
 * `PAYLOAD_HASH`: hash of the payload that is queried
+* `PAYLOAD_HASHES`: a JSON array of payload hashes
 * `UPPER_BOUNDS`: a JSON array of block hashes. Used as upper limit (starting points) of branch queries
 * `LOWER_BOUNDS`: a JSON array of block hashes. Used as lower limit (cut-off points) of branch queries
 * `HEADER_ENCODING`: the accept header for selecting the block header encoding (see below)
@@ -18,17 +19,17 @@ The following examples make use of the following environment variables.
 *Example setup for testnet:*
 
 ```sh
-export NODE=us1.tn1.chainweb.com
-export CHAINWEB_VERSION=development
+export NODE=us1.testnet.chainweb.com
+export CHAINWEB_VERSION=testnet04
 export CHAIN_ID=0
 export HEADER_ENCODING='-H accept:application/json;blockheader-encoding=object'
 ```
 
-*Example setup for devnet:*
+*Example setup for mainnet:*
 
 ```sh
-export NODE=us1.testnet.chainweb.com
-export CHAINWEB_VERSION=testnet02
+export NODE=us-e1.chainweb.com
+export CHAINWEB_VERSION=mainnet01
 export CHAIN_ID=0
 export HEADER_ENCODING='-H accept:application/json;blockheader-encoding=object'
 ```
@@ -80,13 +81,13 @@ Endpoints that return lists of block headers or block hashes support the specifi
 ### GET current cut
 
 ```sh
-curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/cut" | python -m json.tool
+curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/cut" | jq
 ```
 
 ### PUT current cut
 
 ```sh
-curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/cut" -XPUT -d ${CUT} | python -m json.tool
+curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/cut" -XPUT -d ${CUT} | jq
 ```
 
 ## **Block Headers**
@@ -102,7 +103,7 @@ curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/hea
 *JSON:*
 
 ```sh
-curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header/${BLOCKHEADER_HASH}" ${HEADE_ENCODING} | python -m json.tool
+curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header/${BLOCKHEADER_HASH}" ${HEADE_ENCODING} | jq
 ```
 
 ### Query all headers in ascending order
@@ -114,21 +115,21 @@ Only JSON block header encodings are supported. Binary encoding of block headers
 *First page:*
 
 ```sh
-curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header" ${HEADER_ENCODING} | python -m json.tool
+curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header" ${HEADER_ENCODING} | jq
 ```
 
 ```sh
-curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/hash" | python -m json.tool
+curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/hash" | jq
 ```
 
 *Next page:*
 
 ```sh
-curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header?next=${NEXT}" ${HEADER_ENCODING} | python -m json.tool
+curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header?next=${NEXT}" ${HEADER_ENCODING} | jq
 ```
 
 ```sh
-curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/hash?next=${NEXT}" | python -m json.tool
+curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/hash?next=${NEXT}" | jq
 ```
 
 where `NEXT` is the value of the `next` property of the previous page.
@@ -136,21 +137,21 @@ where `NEXT` is the value of the `next` property of the previous page.
 *Page starting at `NEXT` block header of size at most `LIMIT`:*
 
 ```sh
-curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header?next=${NEXT}&limit=${LIMIT}" ${HEADER_ENCODING} | python -m json.tool
+curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header?next=${NEXT}&limit=${LIMIT}" ${HEADER_ENCODING} | jq
 ```
 
 ```sh
-curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/hash?next=${NEXT}&limit=${LIMIT}" | python -m json.tool
+curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/hash?next=${NEXT}&limit=${LIMIT}" | jq
 ```
 
 ### GET Genesis Block
 
 ```sh
-curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header?limit=1" ${HEADER_ENCODING} | python -m json.tool
+curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header?limit=1" ${HEADER_ENCODING} | jq
 ```
 
 ```sh
-curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/hash?limit=1" | python -m json.tool
+curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/hash?limit=1" | jq
 ```
 
 ### Query headers/hashes in descending order
@@ -170,13 +171,13 @@ export BOUNDS="{\"upper\":${UPPER_BOUNDS}, \"lower\":${LOWER_BOUNDS}}"
 *Block headers:*
 
 ```sh
-curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header/branch" ${HEADER_ENCODING} -XPOST -d "${BOUNDS}" -H "content-type:application/json" -v  | python -m json.tool
+curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/header/branch" ${HEADER_ENCODING} -XPOST -d "${BOUNDS}" -H "content-type:application/json" -v  | jq
 ```
 
 *Block hashes:*
 
 ```sh
-curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/hash/branch" -XPOST -d "${BOUNDS}" -H "content-type:application/json" -v  | python -m json.tool
+curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/hash/branch" -XPOST -d "${BOUNDS}" -H "content-type:application/json" -v  | jq
 ```
 
 ## **Payloads**
@@ -184,13 +185,33 @@ curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/hash/
 ### Without outputs
 
 ```sh
-curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/payload/${PAYLOAD_HASH}" | python -m json.tool
+curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/payload/${PAYLOAD_HASH}" | jq
+```
+
+Batch:
+
+```sh
+curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/payload/batch" \
+    -H 'content-type: application/json' \
+    -XPOST \
+    -d "$PAYLOAD_HASHES" |
+jq
 ```
 
 ### With outputs
 
 ```sh
-curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/payload/${PAYLOAD_HASH}/outputs" | python -m json.tool
+curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/payload/${PAYLOAD_HASH}/outputs" | jq
+```
+
+Batch:
+
+```sh
+curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/payload/outputs/batch" \
+    -H 'content-type: application/json' \
+    -XPOST \
+    -d "$PAYLOAD_HASHES" |
+jq
 ```
 
 ## **Peer Database**
@@ -198,25 +219,25 @@ curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/pay
 ### GET cut endpoint
 
 ```sh
-curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/cut/peer" | python -m json.tool
+curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/cut/peer" | jq
 ```
 
 ### PUT cut endpoint
 
 ```sh
-curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/cut/peer" -XPUT -H 'content-type: application/json' -d "$PEER_INFO"
+curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/cut/peer" -XPUT -H 'content-type: application/json' -d "$PEER_INFO" | jq
 ```
 
 ### GET mempool endpoints
 
 ```sh
-curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/mempool/peer" | python -m json.tool
+curl -sk "https://$NODE/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/mempool/peer" | jq
 ```
 
 ### PUT mempool endpoints
 
 ```sh
-curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/mempool/peer" -XPUT -H 'content-type: application/json' -d "$PEER_INFO"
+curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/chain/${CHAIN_ID}/mempool/peer" -XPUT -H 'content-type: application/json' -d "$PEER_INFO" | jq
 ```
 
 ### Compute PeerInfo
