@@ -137,38 +137,53 @@ on MacOS X one may have to increase the ulimit via `ulimit -n 10000` in order to
 paste the following into `~/.jq`
 
 ```jq
-# Decode base64 URL without padding
-#
+# ############################################################################ #
+# Base64
+
 def base64dUrl: .
     | gsub("(?<x>[-_])"; if .x == "-" then "+" else "/" end)
     | "\(.)==="
     | @base64d
     ;
 
-# Unwrap binary base64 encoded fields with pact data in chainweb payloads
-#
+def fromjson64: .
+    | base64dUrl
+    | fromjson
+    ;
+
+# ############################################################################ #
+# Chainweb Debugging tools
+
+# Parse Payload With Outputs
 def pWo: .
-    | .minerData = (.minerData | base64dUrl | fromjson)
-    | .coinbase = (.coinbase | base64dUrl | fromjson)
+    | .minerData = (.minerData | fromjson64)
+    | .coinbase = (.coinbase | fromjson64)
     | .transactions =
         [ .transactions[]
         |
-            { tx: (.[0] | base64dUrl | fromjson | .cmd = (.cmd | fromjson))
-            , result: (.[1] | base64dUrl | fromjson)
+            { tx: (.[0] | fromjson64 | .cmd = (.cmd | fromjson))
+            , result: (.[1] | fromjson64)
             }
         ]
     ;
 
-# Select all commands that aren't transfers
-#
-def nonTransfers: .
-    | .height as $height
-    | .tx
-    | select(.output.result.status == "success")
-    | .payload.payload.exec.code
-    | select(. != null)
-    | select(test("^\\(coin.transfer")|not)
-    | select(test("^\\(coin.create-account")|not)
-    | { code: ., height: $height }
+# Extra Transfer Events
+# (Note that Pact events are avaiable only for block heights >= 1138000)
+def transfers: .
+    | .transactions[]
+    | .tx.cmd.meta.creationTime as $creationTime
+    | .tx.cmd.meta.chainId as $chainId
+    | .tx.hash as $requestKey
+    | .result.events[]?
+    | select(.name == "TRANSFER")
+    |
+        { sender: .params[0]
+        , receiver: .params[1]
+        , amount: .params[2]
+        , module: .module
+        , creationTime: $creationTime
+        , requestKey: $requestKey
+        , chainId: $chainId
+        }
     ;
 ```
