@@ -84,6 +84,8 @@ Endpoints that return lists of block headers or block hashes support the specifi
 curl -sk "https://${NODE}/chainweb/0.0/${CHAINWEB_VERSION}/cut" | jq
 ```
 
+Optional query parameter: `maxheight` - limits the maximum *cut* height of the returned cut.
+
 ### PUT current cut
 
 ```sh
