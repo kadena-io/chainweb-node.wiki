@@ -12,7 +12,9 @@ My chainweb-node gives me this message:
 Only 0 out of 12 bootstrap peers are reachable.Required number of reachable bootstrap nodes: 6
 ```
 
-This message usually happens when your node is not reachable from the rest of the network.  The most common cause of this is not putting the correct IP address / hostname and port in your chainweb config file.  It should look something like this:
+This message usually happens when your node is not reachable from the rest of the network. The most common cause of this is to putting an incorrect IP address / hostname or port in your chainweb config file. 
+
+In most cases it is fine to omit both settings and let the node figure it out by itself. If, for some reason that doesn't work you can set those values manually as follows:
 
 ```
   p2p:
