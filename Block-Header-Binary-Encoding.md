@@ -22,19 +22,19 @@ total: 318 bytes
 
 Adjacent Parents Record (length 3):
 
-| Bytes | Value     |
-| ----- | --------- |
-| 0-1   | length    |
-| 2-109 | adjacents |
+| Size | Bytes | Value     |
+| ---- | ----- | --------- |
+| 2    | 0-1   | length    |
+| 108  | 2-109 | adjacents |
 
 total: 110 bytes
 
 Adjacent Parent:
 
-| Bytes | Value |
-| ----- | ----- |
-| 0-3   | chain |
-| 4-35  | hash  |
+| Size | Bytes | Value |
+| ---- | ----- | ----- |
+| 4    | 0-3   | chain |
+| 32   | 4-35  | hash  |
 
 total: 36 bytes
 
