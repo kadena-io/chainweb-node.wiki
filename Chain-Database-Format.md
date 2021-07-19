@@ -102,6 +102,11 @@ Details can be found in the module `Chainweb.Payload`.
 
 The format is chosen to support to support creation of certain SPV proofs even without reevaluating the outputs.
 
+## CutHashes Table
+
+The `["CutHashes"]` table stores the all validated cut hashes in json format. At node startup the node traverses stored
+cut hashes starting from the most recent entry until it finds a cut hash for which it can load all dependencies.
+
 # Recipes
 
 Dump all binary hex encoded block headers for all chains from the RocksDB:
