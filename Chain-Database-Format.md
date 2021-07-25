@@ -204,6 +204,11 @@ Value: JSON encoded CutHashes structure as in the following example:
 }
 ```
 
+CutHashes can take a large portion of the storage space of a chainweb chain database. Because they are only used to resolve
+possible forks at startup, it is usually safe to deleted cuts once they reached a depth in the chain history, such that
+chain reorgs aren't an issue any more. Deleting all cuts up to a couple weeks from the current time can reduce the overall size of
+the RocksDb by more than 30%.
+
 
 # Recipes
 
