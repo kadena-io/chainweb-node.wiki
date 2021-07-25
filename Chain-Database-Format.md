@@ -102,6 +102,10 @@ Details can be found in the module `Chainweb.Payload`.
 
 The format is chosen to support to support creation of certain SPV proofs even without reevaluating the outputs.
 
+Block outputs are are not required for mining and consensus. They currently only used by the `payloads/outputs`
+REST endpoint and for off-chain SPV proof construction via the respective Pact REST endpoint. A node that
+isn't used with endpoints can safely delete old outputs (and also the outputs trees).
+
 ## CutHashes Table
 
 The `["CutHashes"]` table stores the all validated cut hashes in json format. At node startup the node traverses stored
