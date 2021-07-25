@@ -110,7 +110,39 @@ cut hashes starting from the most recent entry until it finds a cut hash for whi
 Key: `height + weight + cutId`, where `height` is the cut height encoded as big endian unsigned 64bit integer,
 `weight` is the weight of the cut encoded as big endian unsigned 256bit integer, and `cutId` is encoded as plain 32 byte value (it is a SHA512_256 hash of the block hashes that make up the cut).
 
-Value: JSON encoded CutHashes structure.
+Value: JSON encoded CutHashes structure as in the following example:
+
+```
+{
+    origin: null,
+    height: 36182508,
+    weight: 'mOkosTMqh8mMGgAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
+    hashes: {
+      '0': [Object],
+      '1': [Object],
+      '2': [Object],
+      '3': [Object],
+      '4': [Object],
+      '5': [Object],
+      '6': [Object],
+      '7': [Object],
+      '8': [Object],
+      '9': [Object],
+      '10': [Object],
+      '11': [Object],
+      '12': [Object],
+      '13': [Object],
+      '14': [Object],
+      '15': [Object],
+      '16': [Object],
+      '17': [Object],
+      '18': [Object],
+      '19': [Object]
+    },
+    id: 'Fw3XO3nBbArT2DK-O_V5a5i6-XUxScA4tRGJixCTx4A',
+    instance: 'mainnet01'
+  }
+```
 
 
 # Recipes
