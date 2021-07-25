@@ -107,8 +107,8 @@ The format is chosen to support to support creation of certain SPV proofs even w
 The `["CutHashes"]` table stores the all validated cut hashes in json format. At node startup the node traverses stored
 cut hashes starting from the most recent entry until it finds a cut hash for which it can load all dependencies.
 
-Key: `height + weight <> cutId`, where `height` is the cut height encoded as big endian unsigned 64bit integer,
-`weight` is the weight of the cut encoded as big endian unsigned 256bit integer, and `cutId` encoded as plain 32 byte value.
+Key: `height + weight + cutId`, where `height` is the cut height encoded as big endian unsigned 64bit integer,
+`weight` is the weight of the cut encoded as big endian unsigned 256bit integer, and `cutId` is encoded as plain 32 byte value (it is a SHA512_256 hash of the block hashes that make up the cut).
 
 Value: JSON encoded CutHashes structure.
 
