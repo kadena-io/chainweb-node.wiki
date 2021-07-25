@@ -112,36 +112,96 @@ Key: `height + weight + cutId`, where `height` is the cut height encoded as big 
 
 Value: JSON encoded CutHashes structure as in the following example:
 
-```
+```json
 {
-    origin: null,
-    height: 36182508,
-    weight: 'mOkosTMqh8mMGgAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
-    hashes: {
-      '0': [Object],
-      '1': [Object],
-      '2': [Object],
-      '3': [Object],
-      '4': [Object],
-      '5': [Object],
-      '6': [Object],
-      '7': [Object],
-      '8': [Object],
-      '9': [Object],
-      '10': [Object],
-      '11': [Object],
-      '12': [Object],
-      '13': [Object],
-      '14': [Object],
-      '15': [Object],
-      '16': [Object],
-      '17': [Object],
-      '18': [Object],
-      '19': [Object]
+  "origin": null,
+  "height": 36382508,
+  "weight": "HJfMUHbV72UuGwAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "hashes": {
+    "0": {
+      "height": 1819125,
+      "hash": "_aPVKsLYVSmwnjzyEBRBlKZZj1_x4LHqy-xqyrTG-QQ"
     },
-    id: 'Fw3XO3nBbArT2DK-O_V5a5i6-XUxScA4tRGJixCTx4A',
-    instance: 'mainnet01'
-  }
+    "1": {
+      "height": 1819126,
+      "hash": "7oTGD6hx0PmZm7sl4I_OrDTf-cfTfeL_fd63b-P_MAU"
+    },
+    "2": {
+      "height": 1819126,
+      "hash": "z_ELoH9E2WemIu7BN9xFzGIP7N8O1Z4KkHc8b4YczUg"
+    },
+    "3": {
+      "height": 1819126,
+      "hash": "6ltOuuZllJR-68t9W4DJM_Iwod2cIS2jq7Vv3gRudMg"
+    },
+    "4": {
+      "height": 1819126,
+      "hash": "iacRP4rVnas8CgCt6ThNjjyDvqwJp7eA4mJUvBf53JA"
+    },
+    "5": {
+      "height": 1819126,
+      "hash": "G3awWoOoVd96wX29GMqjO9utURPu0ieHuZfl4UKT71o"
+    },
+    "6": {
+      "height": 1819126,
+      "hash": "DKGzpcmc5TmYhA_diHnfuXw4HDETSDT-ClANZY-92W8"
+    },
+    "7": {
+      "height": 1819125,
+      "hash": "Kl6_NQgzFwUuZbxNSPSMSXRFopM0w1cRtfxn-k48aN0"
+    },
+    "8": {
+      "height": 1819126,
+      "hash": "6m9PZXibgzcgh487-zUIBmqoTBjMZLdYiEH0ty_mP80"
+    },
+    "9": {
+      "height": 1819125,
+      "hash": "Z9AwUQVEATpMiumyHzFtrC8R4zzmtFx9IzH4UmLph98"
+    },
+    "10": {
+      "height": 1819125,
+      "hash": "17zaXOjddEwDmPt2d5EEJ_erKyfZJE0oUy81iX2Dcdw"
+    },
+    "11": {
+      "height": 1819125,
+      "hash": "LgpL2YOjSdqWjIpeli-HNuZNLN7xRF3cdz0sARzKAqI"
+    },
+    "12": {
+      "height": 1819126,
+      "hash": "VcsvP0G7gO5qtcGkNy5WlvuKykwVnQe6eT0oPxU5v6w"
+    },
+    "13": {
+      "height": 1819125,
+      "hash": "Oo64d1aycceDerlJCpCffSYmgOGZTFmZLWX3frRhhyY"
+    },
+    "14": {
+      "height": 1819125,
+      "hash": "oMy8RThSV1bhANfBh7b9gGr44BpPYUNvTn3wVytbCBo"
+    },
+    "15": {
+      "height": 1819124,
+      "hash": "08rT1NsUT9ALJA9yJp41oNnc8-uwrNDVVCwHU0vPyFY"
+    },
+    "16": {
+      "height": 1819125,
+      "hash": "jxtrwB8CuooOrTs7t0vL-72AFc8nmXZU0kczpRZiHPQ"
+    },
+    "17": {
+      "height": 1819125,
+      "hash": "h2I7py0rXFY0yQSuikJMuiaiC15GcFRJ30_I2MZtWjc"
+    },
+    "18": {
+      "height": 1819126,
+      "hash": "wUns6xvrWx7qe0a3k0kr-Nfm_76Eb5_tzRo5yCFHmXw"
+    },
+    "19": {
+      "height": 1819125,
+      "hash": "m8vofpy2xyTcyxpVQPlGxpkJk0Ou68N0ffSw5afTKmM"
+    }
+  },
+  "id": "ONT6DXvCQ9c4QyHJfY-PArUJUfV_Z8GGInQibu1FMyA",
+  "instance": "mainnet01"
+}
 ```
 
 
