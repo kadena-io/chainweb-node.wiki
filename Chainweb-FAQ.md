@@ -1,6 +1,6 @@
 ### What kind of computer is required to run a Chainweb node?
 
-We recommend 4 GB of RAM.  It may be possible to make it work with 2 GB of RAM, but you may also run into trouble with that.
+We recommend at least 4 GB of RAM and 2 CPU cores. A modern spinning disk is fine. SSDs are better but not a required.
 
 As of 2021-07-09 the DB requires ~50 GB of disk space.  However, the amount of data in the blockchain will continually grow, and eventually will consume substantially more disk space.  Plan accordingly.
 
