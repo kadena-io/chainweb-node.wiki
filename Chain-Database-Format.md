@@ -318,3 +318,9 @@ u=$(echo -n "0x"; echo -n "-CutHashes%" | xxd -p)
 l=$(echo -n "0x"; echo -n "-CutHashes$" | xxd -p)
 ldb --db=/db/0/rocksDb approxsize --from=$l --to=$u --key_hex
 ```
+
+Key of a testnet cut from 10 days ago:
+
+```sh
+u=$(echo -n "0x$(echo -n "-CutHashes$" | xxd -p)$(printf '%016x' $(($(curl -sk "https://34.89.134.90:1789/chainweb/0.0/testnet04/cut" | jq ".height") - 28800)))")
+```
