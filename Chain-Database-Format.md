@@ -307,7 +307,8 @@ Kets of first three cuts in the database:
 ```sh
 u=$(echo -n "0x"; echo -n "-CutHashes%" | xxd -p)
 l=$(echo -n "0x"; echo -n "-CutHashes$" | xxd -p)
-ldb --db=/db/0/rocksDb scan --from=$l --to=$u --max_keys=3 --no_value --key_hex
+ldb --db=/db/0/rocksDb scan --from=$l --to=$u --max_keys=3 --no_value --key_hex | 
+cut -c 26-40
 ```
 
 Number of bytes that is used for storing cut hashes
