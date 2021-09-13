@@ -1,10 +1,53 @@
-# Database Snapshot Validation in a Nutshell
+# Database Validation
 
-Configure the location of your database:
+When creating a new node, it is recommended to start with an existing snapshot of the database.
+
+There are two types of databases:
+
+1. The chain database (stored in the `$DBPATH/0/rocksDb`)
+2. The pact databases (one for each chain, stored in `$DBPATH/0/sqlite`)
+
+If the origin of snapshot is not fully trusted, the snapshot should be validated. Validation consists of two parts:
+
+1. Validate the the Merkle tree of the chain database,
+2. Rebuild the pact databases from scratch.
+
+This can be done as follows with the following steps:
+
+1. delete all sqlite db files from database directory before starting the node,
+2. run the node with `--prune-chain-database=headers-checked`.
+
+On startup the node will first validate all Merkel Hashes (this takes about between 45min and 3h, depending on hardware), and then rebuild the pact databases (takes about between 1h and 4h, depending on hardware). After that the db is fully validated and the `--prune-chain-database` flag can be omitted when restarting the node.
+
+It is also recommended to configure the node so that it doesn't connect to the network during db validation. (use `--enable-private`, `--enable-ignore-bootstrap-nodes`, `--disable-mempool-p2p`.)
+
+To speed up the process, ideally, one should use a machine with SSD disks and more than 20 fast CPU cores, or at least as close to 20 cores as possible. (It can be done a bit faster by putting the dbs on a RAM-disk of about 64GB, but than one has to make sure to persist the resulting databases before rebooting the machine).
+
+# Step by Step Instructions
+
+Configure the location of your database (must match whatever is specified in the chainweb node configuration file or provide via `--database-directory`).
 
 ```sh
 DBDIR=${DBDIR:-$HOME/.local/share/chainweb/}
 ```
+
+## Obtain a Database Snapshot
+
+The following command synchronizes a snapshot of the chain database. It does not download the pact databases, because those are deleted anyways for validation steps.
+
+Pick a chainweb node that is geographically close to you for `SERVER` (note that only some bootstrap nodes provide `rsync` access to the db`, if possible use a different source).
+
+```sh
+SERVER=${SERVER:-us-e3.chainweb.com}
+rsync -avz --delete "${SERVER}::db/0/rocksDb" "$DBDIR/0/rocksDb"
+rsync -avz --delete "${SERVER}::db/0/rocksDb" "$DBDIR/0/rocksDb"
+rsync -avz --delete "${SERVER}::db/0/rocksDb" "$DBDIR/0/rocksDb"
+rsync -avz --delete "${SERVER}::db/0/rocksDb" "$DBDIR/0/rocksDb"
+```
+
+Repeat the synchronization `rsync` commands quickly without and delay. The reason is that this synchronizes a live db and with each reacted run the amount of data that needs to be transferred is reduced and the chance of an inconsistent view decreases. If validation fails because of a corrupted rocksDb, just repeat the previous commands and try again.
+ 
+# Validate a Database Snapshot
 
 Delete Pact database:
 
@@ -76,7 +119,7 @@ chainweb-node --config-file=validate-mainnet-db.yaml
 
 Terminate the chainweb-node when it prints the following log message: `finished synchronizing Pact DBs`
 
-# Details
+# Further Details
 
 The Chainweb database consists of two parts:
 
