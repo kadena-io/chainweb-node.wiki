@@ -98,6 +98,7 @@ Defined in `Chainweb.Miner.Core`
 | 8    | 314-321 | 278-285    | **nonce**   |
 
 total: 322 bytes
+
 total work: 286 bytes
 
 
