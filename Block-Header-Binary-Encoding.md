@@ -105,3 +105,5 @@ total work: 286 bytes
 For arithmetic comparisons the `hash-target` is interpreted as unsigned 256 bit integral number in little endian encoding.
 
 `time` is a little endian twoth complement encoded integral number that counts SI microseconds since POSIX epoch (leap seconds are ignored). The value is always positive (highest bit is 0).
+
+Kadena miners (ASICs) use the [Kadena Stratum protocol dialect](https://gist.github.com/mightybyte/f1567c2bec0380539c638225fb8c1cf4) to communicate with mining pools.
