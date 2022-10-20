@@ -1,3 +1,5 @@
+C code for decoding chainweb headers is available in [this repository](https://github.com/larskuhtz/decode-header)
+
 # BlockHeader Binary Format For Chain Graphs of Degree Three without Hash
 
 defined in `Chainweb.BlockHeader`
