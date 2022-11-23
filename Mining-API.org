@@ -40,6 +40,9 @@ Response (Octet Stream):
 | TargetBytes | Encoded form of the current Hash Target.    |
 | HeaderBytes | Encoded form of the Block Header.           |
 
+[[https://github.com/kadena-io/chainweb-node/wiki/Block-Header-Binary-Encoding#work-header-binary-format][This wiki page]]
+provides further details about the encoding of work bytes.
+
 ** Solution Submission
 
 #+begin_quote
