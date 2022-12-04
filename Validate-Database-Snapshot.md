@@ -15,9 +15,9 @@ If the origin of snapshot is not fully trusted, the snapshot should be validated
 This can be done as follows with the following steps:
 
 1. delete all sqlite db files from database directory before starting the node,
-2. run the node with `--prune-chain-database=headers-checked`.
+2. run the node with `--prune-chain-database=headers-checked --only-sync-pact --validateHashesOnReplay`.
 
-On startup the node will first validate all Merkel Hashes (this takes about between 45min and 3h, depending on hardware), and then rebuild the pact databases (takes about between 1h and 4h, depending on hardware). After that the db is fully validated and the `--prune-chain-database` flag can be omitted when restarting the node.
+On startup the node will first validate all Merkel Hashes (this takes about between 1h and 3h, depending on hardware), and then rebuild the pact databases (takes up to a day, depending on hardware). After that the db is fully validated and the `--prune-chain-database` flag can be omitted when restarting the node.
 
 It is also recommended to configure the node so that it doesn't connect to the network during db validation. (use `--enable-private`, `--enable-ignore-bootstrap-nodes`, `--disable-mempool-p2p`.)
 
@@ -43,7 +43,7 @@ Pick a chainweb node that is geographically close to you for `SERVER` (note that
 SERVER=${SERVER:-us-e3.chainweb.com}
 rsync -avz --delete "${SERVER}::db/0/rocksDb" "$DBDIR/0/rocksDb"
 ```
- 
+
 # Validate a Database Snapshot
 
 Delete Pact database:
@@ -59,6 +59,10 @@ the chainweb-node will not connect to the network.
 cat > validate-mainnet-db.yaml <<EOF
 databaseDirectory: "$DBDIR"
 chainweb:
+
+  # stop node after finishing replay of pact databases
+  onlySyncPact: true
+
   # this confirms the Merkle hash of the resulting payload with the respective
   # hash that is stored in the chain database.
   validateHashesOnReplay: true
@@ -114,14 +118,14 @@ Validate Chainweb database Merkle tree and rebuild Pact database:
 chainweb-node --config-file=validate-mainnet-db.yaml
 ```
 
-Terminate the chainweb-node when it prints the following log message: `finished synchronizing Pact DBs`
+After the node terminates look out for the following log message: `finished synchronizing Pact DBs`
 
 # Further Details
 
 The Chainweb database consists of two parts:
 
 1. The chain database, which is stored in a rocksdb database and which contains
-   
+  
    * block headers
    * raw block payloads
    * cached block outputs
@@ -132,7 +136,7 @@ The Chainweb database consists of two parts:
 
 There two aspects of validating the consistency of a Chainweb database:
 
-1. Pact history consistency
+1. Pact state consistency
 2. Consistency of the Chain Merkle Tree.
 
 ## Pact History Replay
@@ -143,7 +147,7 @@ An empty or non-existent Pact database corresponds to the genesis header. Theref
 
 It is thus possible to rebuild the Pact database of an untrusted database simply by deleting the sqlite directory from the chainweb database directory before starting chainweb-node.
 
-Time: ~2.5 hours on a 2019 Macbook Pro at block height 1,450,000.
+Time: several hours, up to a day.
 
 ## Merkle Tree Validation
 
@@ -156,4 +160,4 @@ Depending on the system performance validation of the Merkle tree can take anywh
 
 Using `--prune-chain-database=headers-checked=none` completely disables database pruning and Merkle tree validation.
 
-Time: ~35 minutes on a 2019 Macbook Pro at block height 1,450,000.
+Time: one to four hours
