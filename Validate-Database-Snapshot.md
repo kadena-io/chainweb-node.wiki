@@ -21,7 +21,9 @@ On startup the node will first validate all Merkel Hashes (this takes about betw
 
 It is also recommended to configure the node so that it doesn't connect to the network during db validation. (use `--enable-private`, `--enable-ignore-bootstrap-nodes`, `--disable-mempool-p2p`.)
 
-To speed up the process, ideally, one should use a machine with SSD disks and more than 20 fast CPU cores, or at least as close to 20 cores as possible. (It can be done a bit faster by putting the dbs on a RAM-disk of about 64GB, but than one has to make sure to persist the resulting databases before rebooting the machine).
+To speed up the process, ideally, one should use a machine with SSD disks and more than 22 fast CPU cores, or at least as close to 22 cores as possible. (It can be done a bit faster by putting the dbs on a RAM-disk of about 160GB, but then one has to make sure to persist the resulting databases before rebooting the machine).
+
+Validation takes different time for different chains. In particular chain 0-3 takes much longer than the remaining chains.
 
 # Step by Step Instructions
 
@@ -40,12 +42,7 @@ Pick a chainweb node that is geographically close to you for `SERVER` (note that
 ```sh
 SERVER=${SERVER:-us-e3.chainweb.com}
 rsync -avz --delete "${SERVER}::db/0/rocksDb" "$DBDIR/0/rocksDb"
-rsync -avz --delete "${SERVER}::db/0/rocksDb" "$DBDIR/0/rocksDb"
-rsync -avz --delete "${SERVER}::db/0/rocksDb" "$DBDIR/0/rocksDb"
-rsync -avz --delete "${SERVER}::db/0/rocksDb" "$DBDIR/0/rocksDb"
 ```
-
-Repeat the synchronization `rsync` commands quickly without and delay. The reason is that this synchronizes a live db and with each reacted run the amount of data that needs to be transferred is reduced and the chance of an inconsistent view decreases. If validation fails because of a corrupted rocksDb, just repeat the previous commands and try again.
  
 # Validate a Database Snapshot
 
