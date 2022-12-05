@@ -1,5 +1,3 @@
-# History Replay
-
 Support for partial history replay was implemented in PR #1524:
 
 > Lets us do replays of any part of the node's history, on any chains we want. The
@@ -25,7 +23,7 @@ Support for partial history replay was implemented in PR #1524:
 > initialBlockHeightLimit set will retain the cut at 1_500000, and use it to
 > replay to 1_500000, then begin normal operation.
 
-# Related Configuration:
+# Relevant Configuration:
 
 The relevant configuration settings (with the respective default values) are:
 
