@@ -83,7 +83,9 @@ Encodings for the payload Merkle trees are defined by the Pact smart contract la
 and Pact service in chainweb-node. The content of the payload is not relevant for chainweb
 consensus.
 
-# Chainweb Block Header Merkle Tree
+# Block Header Merkle Tree
+
+The depth of the tree and thus of Merkle proofs is logarithmic in the size of the block (header + payload).
 
 The following diagram shows the structure of a Block Header Merkle tree for a twenty chain graph.
 
@@ -154,6 +156,12 @@ graph TD
   end
   end
 ```
+
+# Chainweb Merkle Tree
+
+Block header Merkle trees for a single Chainweb chain are linked linearly. The depth of the tree is thus linear in the block height. Hence the size of Merkle proofs for a range of blocks are linear in the size of the range.
+
+Merkle trees for the chainweb chains are linked together in a DAG according to the Chainweb graph. Therefor with increasing depth there is an increasingly (exponentially) large number of different path between any two blocks.
 
 The following diagram shows the overall structure of the chain Merkle tree:
 
