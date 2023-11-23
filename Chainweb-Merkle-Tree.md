@@ -89,8 +89,8 @@ The following diagram shows the structure of a Block Header Merkle tree for a tw
 
 Legend:
 
+* diamond nodes: Merkle tree roots of nested Merkle trees
 * rounded nodes: data leafs
-* diamond nodes: Merkle tree roots
 * round nodes: internal Merkle tree nodes
 * trapezoid: sub-Merkle trees with the listed leaf nodes
 * sub-graphs: nested Merkle trees
@@ -153,6 +153,86 @@ graph TD
     end
   end
   end
+```
+
+The following diagram shows the overall structure of the chain Merkle tree:
+
+```mermaid
+graph TB
+  subgraph b0[Block_0]
+    direction TB
+    r0{{BlockHash_0}}
+    h0[/BlockHeader_0\]
+    subgraph p0[Payload_0]
+      x0[/ \]
+    end
+    r0 --> h0
+    h0 --> p0
+    %% h0 --> r0
+  end
+  subgraph b1[Block_1]
+    direction TB
+    r1{{BlockHash_1}}
+    subgraph p1[Payload_1]
+       x1[/ \]
+    end
+    h1[/BlockHeader_1\]
+    r1 --> h1
+    h1 --> p1
+  end
+  subgraph bn[Block_n]
+    direction TB
+    rn{{BlockHash_n}}
+    subgraph pn[Payload_n]
+       xn[/ \]
+    end
+    hn[/BlockHeader_n\]
+    rn --> hn
+    hn --> pn
+  end
+  subgraph bn1[Block_n-1]
+    direction TB
+    rn1{{BlockHash_n-1}}
+    subgraph pn1[Payload_n-1]
+       xn1[/ \]
+    end
+    hn1[/BlockHeader_n-1\]
+    rn1 --> hn1
+    hn1 --> pn1
+  end
+  subgraph bn2[Block_n-2]
+    direction TB
+    rn2{{BlockHash_n-2}}
+    subgraph pn2[Payload_n-2]
+       xn2[/ \]
+    end
+    hn2[/BlockHeader_n-2\]
+    rn2 --> hn2
+    hn2 --> pn2
+  end
+
+  an((OtherChains_n))
+  an1((OtherChains_n-1))
+  an2((OtherChains_n-2))
+  a1((OtherChains_1))
+  a0((OtherChains_0))
+
+  hn ---> rn1
+  hn1 ---> rn2
+  hn2 -.....->|....| r1
+  h1 ---> r0
+
+  an ----> rn1
+  hn ----> an1
+  an1 ----> rn2
+  hn1 ----> an2
+  an2 -......->|....| r1
+  hn2 -......->|....| a1
+  a1 ----> r0
+  h1 ----> a0
+
+  an ~~~~~ an1
+  a1 ~~~~~ a0
 ```
 
 
