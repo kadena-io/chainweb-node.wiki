@@ -83,6 +83,16 @@ Encodings for the payload Merkle trees are defined by the Pact smart contract la
 and Pact service in chainweb-node. The content of the payload is not relevant for chainweb
 consensus.
 
+# Chainweb Graphs
+
+At genesis the Kadena mainnet was using the Petersen graph as Chainweb graph:
+
+![petersen-graph](https://kroki.io/tikz/svg/eNplj81uwyAQhO95inkAUjk__RPyKe_Qi21Va0AJCgYLsKIW8e4FR41U9TKHmf1md3vpxDIpG4WhELqor99MeDcPKUSykoyzKm_6JagaGT168l9ponj57549zZfwdAe9LAOjOmubflc8jArNWsTFl26gX0F0wjhxvemgmG2fGayTKrRJeroxCO2FUXlAKgCQ0HDsOPYcB44jR8Z2uyZhGe91p0-LztKkWmL4aFNpfGF4ZXhjeM8DX6ebgmFf5VhlV-VQpal55sCmV1b-vXh1Hk_9AIMGanw=)
+
+Since block height 852,054 (~2020-08-20 16:00:00) the Chainweb on the Kadena mainnet graph is the twenty chain graph:
+
+![twenty-chain-graph](https://kroki.io/tikz/svg/eNqdksGKgzAQhu99irnsbVyctraWID3vC-xFy5LGoKE2SqLIrvjum8S2sBSWZS9_cGa-LwmxKFsxXKXuRcOtzXt1-UJh2u402Z7rkjetlvOqGKz0rUadDTef05X39XO1Mryr7esCmtINnGWl9HTf4lHwUKdEPxjnBigCCLloWnEZlZWoswRBt6W02VQaPiIIZUQj5xNMDgCYIGGwY7BnkDI4MJghikLHDudF9_ahIX_PphgJ17jBrYOjKHdHF7XS1enmCcsz2NXcyoziGME5yEl2SGukFMmJ2IN6gbodQXANowR_VJBlJS3U0sjjr-70pk6QCGmPtEE63NUz-8tlVv9yJ46EvY-Dj52P1Eey9Cn2H0Qh1yE3Ibc-l5HgoIBSUFEwUDBSzPzQyl_DLYXU5c8nD5XHX_ENjeu4Ug==)
+
 # Block Header Merkle Tree
 
 The depth of the tree and thus of Merkle proofs is logarithmic in the size of the block (header + payload).
@@ -244,15 +254,3 @@ graph TB
   an ~~~~~ an1
   a1 ~~~~~ a0
 ```
-
-# Chainweb Graphs
-
-At genesis the Kadena mainnet was using the Petersen graph as Chainweb graph:
-
-![petersen-graph](https://kroki.io/tikz/svg/eNplj81uwyAQhO95inkAUjk__RPyKe_Qi21Va0AJCgYLsKIW8e4FR41U9TKHmf1md3vpxDIpG4WhELqor99MeDcPKUSykoyzKm_6JagaGT168l9ponj57549zZfwdAe9LAOjOmubflc8jArNWsTFl26gX0F0wjhxvemgmG2fGayTKrRJeroxCO2FUXlAKgCQ0HDsOPYcB44jR8Z2uyZhGe91p0-LztKkWmL4aFNpfGF4ZXhjeM8DX6ebgmFf5VhlV-VQpal55sCmV1b-vXh1Hk_9AIMGanw=)
-
-Since block height 852,054 (~2020-08-20 16:00:00) the Chainweb on the Kadena mainnet graph is the twenty chain graph:
-
-![twenty-chain-graph](https://kroki.io/tikz/svg/eNqdksGKgzAQhu99irnsbVyctraWID3vC-xFy5LGoKE2SqLIrvjum8S2sBSWZS9_cGa-LwmxKFsxXKXuRcOtzXt1-UJh2u402Z7rkjetlvOqGKz0rUadDTef05X39XO1Mryr7esCmtINnGWl9HTf4lHwUKdEPxjnBigCCLloWnEZlZWoswRBt6W02VQaPiIIZUQj5xNMDgCYIGGwY7BnkDI4MJghikLHDudF9_ahIX_PphgJ17jBrYOjKHdHF7XS1enmCcsz2NXcyoziGME5yEl2SGukFMmJ2IN6gbodQXANowR_VJBlJS3U0sjjr-70pk6QCGmPtEE63NUz-8tlVv9yJ46EvY-Dj52P1Eey9Cn2H0Qh1yE3Ibc-l5HgoIBSUFEwUDBSzPzQyl_DLYXU5c8nD5XHX_ENjeu4Ug==)
-
-
