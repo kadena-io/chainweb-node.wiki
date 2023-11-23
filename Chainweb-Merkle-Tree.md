@@ -249,7 +249,7 @@ graph TB
 
 At genesis the Kadena mainnet was using the Petersen graph as Chainweb graph:
 
-![petersen-graph](https://kroki.io/tikz/svg/eNplT0tqwzAQ3ecU7wBKwUm8El71GLYpsjQkIvLISDIhFb57LJsESjdv4P1mpjNezyNx0k7F2CZ7_xU6-KnPMSk2ynmm5dDNkYrk7BBUeOZRpdt_9hrUdItfezCY1TDQ1XJ-r_gQJTRZneawdgPdFkSrndf3h40kuKkFaJzSE-wNRbGPJpugHgLaBu1o6ZHXNJBRSZwkzhIXiVpiwfG4KXEe9u7vH0bLaqRG9XKTqtWDc4G6wKnApUBV9EUCh47Y_L11Yz7vvAAGRGsh)
+![petersen-graph](https://kroki.io/tikz/svg/eNplj81uwyAQhO95inkAUjk__RPyKe_Qi21Va0AJCgYLsKIW8e4FR41U9TKHmf1md3vpxDIpG4WhELqor99MeDcPKUSykoyzKm_6JagaGT168l9ponj57549zZfwdAe9LAOjOmubflc8jArNWsTFl26gX0F0wjhxvemgmG2fGayTKrRJeroxCO2FUXlAKgCQ0HDsOPYcB44jR8Z2uyZhGe91p0-LztKkWmL4aFNpfGF4ZXhjeM8DX6ebgmFf5VhlV-VQpal55sCmV1b-vXh1Hk_9AIMGanw=)
 
 The most recent Chainweb graph is the twenty chain graph:
 
