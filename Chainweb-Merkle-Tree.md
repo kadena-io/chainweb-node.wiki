@@ -245,4 +245,14 @@ graph TB
   a1 ~~~~~ a0
 ```
 
+# Chainweb Graphs
+
+At genesis the Kadena mainnet was using the Petersen graph as Chainweb graph:
+
+![petersen-graph](https://kroki.io/tikz/svg/eNplT0tqwzAQ3ecU7wBKwUm8El71GLYpsjQkIvLISDIhFb57LJsESjdv4P1mpjNezyNx0k7F2CZ7_xU6-KnPMSk2ynmm5dDNkYrk7BBUeOZRpdt_9hrUdItfezCY1TDQ1XJ-r_gQJTRZneawdgPdFkSrndf3h40kuKkFaJzSE-wNRbGPJpugHgLaBu1o6ZHXNJBRSZwkzhIXiVpiwfG4KXEe9u7vH0bLaqRG9XKTqtWDc4G6wKnApUBV9EUCh47Y_L11Yz7vvAAGRGsh)
+
+The most recent Chainweb graph is the twenty chain graph:
+
+![twenty-chain-graph](https://kroki.io/tikz/svg/eNqNkc9qwzAMxu95Cl12S0fTPzAwoec9QxKGLYvENHGCnRC6kHefHa2FMVbmgwTS7_tsWaXucerIjthK74vRXD9TdP1QLX6UVsu2t7Qm5eQptlqjnHS3pZNj87taOzk0_pWFTgdAUW3scr_iUYiiweA4ueANUG5CKLDt8TobT6nNzylQN4w3sL0mn3LKF-3knAIahy2tFSxBDbBAJuAg4CjgJOAsYIXdbuv4SbH3-4eFwsqOclmFZhEGwMbYuvo22NIfCpXC0EhPebbfV-JBvkDTz4DSwkwQ3wWka_LQkKPLMz-8-73d7VaRPH1u8i-njcoCDscYzjEcYjjFkPFVignkjmIUGVGs2ThkTjGHzCnmkDkVvz2cJA4QUklW_1ztVnls_wvf_riQ)
+
 
