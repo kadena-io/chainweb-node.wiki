@@ -93,6 +93,16 @@ Since block height 852,054 (~2020-08-20 16:00:00) the Chainweb on the Kadena mai
 
 ![twenty-chain-graph](https://kroki.io/tikz/svg/eNqdksGKgzAQhu99irnsbVyctraWID3vC-xFy5LGoKE2SqLIrvjum8S2sBSWZS9_cGa-LwmxKFsxXKXuRcOtzXt1-UJh2u402Z7rkjetlvOqGKz0rUadDTef05X39XO1Mryr7esCmtINnGWl9HTf4lHwUKdEPxjnBigCCLloWnEZlZWoswRBt6W02VQaPiIIZUQj5xNMDgCYIGGwY7BnkDI4MJghikLHDudF9_ahIX_PphgJ17jBrYOjKHdHF7XS1enmCcsz2NXcyoziGME5yEl2SGukFMmJ2IN6gbodQXANowR_VJBlJS3U0sjjr-70pk6QCGmPtEE63NUz-8tlVv9yJ46EvY-Dj52P1Eey9Cn2H0Qh1yE3Ibc-l5HgoIBSUFEwUDBSzPzQyl_DLYXU5c8nD5XHX_ENjeu4Ug==)
 
+The graphs have the following properties:
+
+|  | Petersen graph | twenty chain graph |
+| ----- | -- | -- |
+| order | 10 | 20 |
+| size | 30 | 60 |
+| degree | 3| 3 |
+| diameter | 2| 3 |
+
+
 # Block Header Merkle Tree
 
 The depth of the tree and thus of Merkle proofs is logarithmic in the size of the block (header + payload).
