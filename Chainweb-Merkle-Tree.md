@@ -69,3 +69,49 @@ graph TD
   end
   end
 ```
+
+There are two types of leafs in a Merkle tree:
+
+1. Tree nodes: the value is the root of a sub-Merkle tree without additional hashing.
+2. Input nodes: the value is the tagged hash of the indexed data.
+
+Node values are computed as follows:
+
+1. leaf node for input data `d` : `hash(0x00 <> tag(type(d)) <> bytes(d))`
+2. leaf node for sub-Merkle tree root `h`: `h`
+3. inner node: `hash(0x01 <> child_0 <> child_1)`
+
+The domain specific function `tag` assigns each type a unique a 16-bit value 
+in big endian encoding. For chainweb it is defined as follows:
+
+```hs
+    type MerkleTagVal ChainwebHashTag 'VoidTag = 0x0000
+    type MerkleTagVal ChainwebHashTag 'MerkleRootTag = 0x0001
+    type MerkleTagVal ChainwebHashTag 'ChainIdTag = 0x0002
+    type MerkleTagVal ChainwebHashTag 'BlockHeightTag = 0x0003
+    type MerkleTagVal ChainwebHashTag 'BlockWeightTag = 0x0004
+    type MerkleTagVal ChainwebHashTag 'BlockPayloadHashTag = 0x0005
+    type MerkleTagVal ChainwebHashTag 'FeatureFlagsTag = 0x0006
+    type MerkleTagVal ChainwebHashTag 'BlockCreationTimeTag = 0x0007
+    type MerkleTagVal ChainwebHashTag 'ChainwebVersionTag = 0x0008
+    type MerkleTagVal ChainwebHashTag 'PowHashTag = 0x0009
+    type MerkleTagVal ChainwebHashTag 'BlockHashTag = 0x0010
+    type MerkleTagVal ChainwebHashTag 'HashTargetTag = 0x0011
+    type MerkleTagVal ChainwebHashTag 'TransactionTag = 0x0013
+    type MerkleTagVal ChainwebHashTag 'TransactionOutputTag = 0x0014
+    type MerkleTagVal ChainwebHashTag 'BlockTransactionsHashTag = 0x0015
+    type MerkleTagVal ChainwebHashTag 'BlockOutputsHashTag = 0x0016
+    type MerkleTagVal ChainwebHashTag 'MinerDataTag = 0x0017
+    type MerkleTagVal ChainwebHashTag 'CoinbaseOutputTag = 0x0018
+    type MerkleTagVal ChainwebHashTag 'EpochStartTimeTag = 0x0019
+    type MerkleTagVal ChainwebHashTag 'BlockNonceTag = 0x0020
+
+    -- Event Proofs
+    type MerkleTagVal ChainwebHashTag 'OutputEventsTag = 0x0030
+    type MerkleTagVal ChainwebHashTag 'BlockEventsHashTag = 0x0031
+    type MerkleTagVal ChainwebHashTag 'RequestKeyTag = 0x0032
+    type MerkleTagVal ChainwebHashTag 'PactEventTag = 0x0034
+```
+
+The chainweb Merkle tree uses `SHA512_256t` (truncated SHA512) as hash function.
+
