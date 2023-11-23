@@ -8,7 +8,7 @@ For a list of leaf nodes `ls` a Merkle tree is constructed as follows:
 
 ```hs
 let
-  go :: [Node] -> [(Int, Node)] -> IO ()
+  go :: [Node] -> [(Int, Node)] -> Node
 
   -- Create new inner node
   go t ((h0, v0) : (h1, v1) : s) | h0 == h1 = go t ((h0 + 1, mkNode(v1, v0)) : s)
@@ -20,7 +20,7 @@ let
   go [] ((h0, v0) : (_, v1) : s) = go [] ((a + 1, mkNode(v1, v0)) : s)
 
   -- done
-  go _ [] [root] = return root
+  go _ [] [root] = root
   go _ [] [] = error "impossible"
 in
   go ls []
