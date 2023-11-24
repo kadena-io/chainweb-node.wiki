@@ -264,3 +264,50 @@ graph TB
   an ~~~~~ an1
   a1 ~~~~~ a0
 ```
+
+----
+
+# Appendix: Chain Graph Sources
+
+Petersen graph:
+
+```tex
+\documentclass[tikz,crop]{standalone}
+\usetikzlibrary{math}
+\usetikzlibrary{graphs.standard}
+\begin{document}
+\begin{tikzpicture}
+  \graph [clockwise,n=5, nodes={draw, circle}] {
+    { 0; 1; 2; 3; 4; } --
+    subgraph C_n [name=a, V={5, 6, 7, 8, 9}];
+    0 -- 2 -- 4 -- 1 -- 3 -- 0;
+  };  
+\end{tikzpicture}
+\end{document}
+```
+
+Twenty chain graph:
+
+```tex
+\documentclass[tikz,crop]{standalone}
+\usetikzlibrary{math}
+\usetikzlibrary{graphs.standard}
+\begin{document}
+\begin{tikzpicture}
+  \graph [clockwise,n=5, nodes={draw, circle}] {
+    { 5; 6; 7; 8; 9; } --
+    subgraph I_n [V={0,1,2,3,4}] --[matching]
+    { 
+        subgraph I_n [phase=100, V={10,16,12,18,14}];
+        % how can we draw edges here?
+        subgraph I_n [phase=80, V={15,11,17,13,19}];
+    };
+    subgraph I_n [V={0,1,2,3,4}] --
+    subgraph I_n [phase=80, V={15,11,17,13,19}];
+    5 -- 7 -- 9 -- 6 -- 8 -- 5;
+    10 -- 11 -- 12 -- 13 -- 14 -- 
+    15 -- 16 -- 17 -- 18 -- 19 -- 10;    
+  };  
+\end{tikzpicture}
+\end{document}
+```
