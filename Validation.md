@@ -78,29 +78,29 @@ eventually succeed.
 
 ## Block Header Validation Properties
 
-| Context      | Definite | Failure                     | Property                                | Description|
-| ------------ | :------: | --------------------------- | --------------------------------------- | ---------- |
-| block        | ✓        | IncorrectGenesisParent      | `prop_block_genesis_parent b`           | A block header is the genesis block header of the chain and the Chainweb version of the block header if and only if the parent hash is the genesis parent hash of the respective chain and Chainweb version. |
-| block        | ✓        | IncorrectGenesisTarget      | `prop_block_genesis_target b`           | If a block header is the genesis block header of the chain and the Chainweb version of the block header then the block target is the genesis block target of the respective chain and Chainweb version. |
-| block        | ✓        | IncorrectHash               | `prop_block_hash b`                     | The block hash of the block header is the result of computing the hash for the block. |
-| block        | ✓        | IncorrectPow                | `prop_block_pow b`                      | The POW hash of the block header is smaller than the target. |
-| block        | ✗        | BlockInTheFuture            | `prop_block_current t b`                | The creation time of the block header is smaller or equal the current time. |
-| block        | ✓        | InvalidFeatureFlags         | `prop_block_featureFlags b`             | The feature flags of the block are all zero. |
-| block        | ✓        | AdjacentChainMismatch       | `prop_block_adjacent_chainIds b`        | The block uses the correct set of adjacent chainIds for the chain graph for the Chainweb version. |
-| block        | ✗        | MissingPayload              | cf. note below                          | The payload of the block exists. This property is enforced indirectly in Pact service as part of payload validation. |
-| block        | ✓        | IncorrectPayloadHash        | cf. note below                          | The payload hash matchs the payload hash that results from payload validation |
-| parent       | ✓        | IncorrectHeight             | `prop_block_height s`                   | The height of the genesis block header is 0 and the block height of the parent header plus one, otherwise. |
-| parent       | ✓        | VersionMismatch             | `prop_block_chainwebVersion s`          | The chainweb version of the header equals the version of the parent header. |
-| parent       | ✓        | IncorrectWeight             | `prop_block_weight s`                   | The weight of the block header is difficulty of the POW target of the header plus the weight of the parent header. |
-| parent       | ✓        | ChainMismatch               | `prop_block_chainId s`                  | The chain id of the block header equals the chain id of the parent header. |
-| parent       | ✗        | MissingParent               | `validateBlockParentExists l h`         | The referenced parent header exists. |
-| parent       | ✓        | IncorrectEpoch              | `prop_block_epoch s`                    | The epoch start time of the first block of an epoch equals the block creation time of the parent block. For all other blocks the epoch start time equals the epoch start time of the parent block. |
-| parents      | ✓        | IncorrectTarget             | `prop_block_target s`                   | The target of the first block of an epoch is the adjusted target of the previous epoch. For all other blocks the target equals the target of the parent block. |
-| parents      | ✓        | CreatedBeforeParent         | `prop_block_creationTime s`             | The creation time of the block header is strictly larger than the creation time of all parent headers. |
-| parents      | ✓        | AdjacentParentChainMismatch | `prop_block_adjacent_parents s`         | Adjacent parent hashes reference blocks on their respective chain. |
-| parents      | ✓        | InvalidAdjacentVersion      | `prop_block_adjacent_parents_version s` | The chainweb version of all adjancent parents match the version of the validated header. |
-| parents      | ✗        | MissingAdjacentParent       | `validateAllParentsExist l h`           | All referenced adjacent parent headers exist. |
-| grandparents | ✓        | InvalidBraiding             | cf. note below                        | The braiding property is enforced in the cut merge algorithm , namely in `monotonicCutExtension`. The property that is checked in the cut validation is stronger than the braiding property that we could check as block validation (which is the property that is described in the chainweb paper), but we would have to look back 2 steps in history. |
+| Context | Definite | Failure                      | Property                                | Description|
+| ------- | :------: | ---------------------------- | --------------------------------------- | ---------- |
+| block   | ✓        | `IncorrectGenesisParent`     | `prop_block_genesis_parent b`           | A block header is the genesis block header of the chain and the Chainweb version of the block header if and only if the parent hash is the genesis parent hash of the respective chain and Chainweb version. |
+| block   | ✓        | `IncorrectGenesisTarget`     | `prop_block_genesis_target b`           | If a block header is the genesis block header of the chain and the Chainweb version of the block header then the block target is the genesis block target of the respective chain and Chainweb version. |
+| block   | ✓        | `IncorrectHash`              | `prop_block_hash b`                     | The block hash of the block header is the result of computing the hash for the block. |
+| block   | ✓        | `IncorrectPow`               | `prop_block_pow b`                      | The POW hash of the block header is smaller than the target. |
+| block   | ✗        | `BlockInTheFuture`           | `prop_block_current t b`                | The creation time of the block header is smaller or equal the current time. |
+| block   | ✓        | `InvalidFeatureFlags`        | `prop_block_featureFlags b`             | The feature flags of the block are all zero. |
+| block   | ✓        | `AdjacentChainMismatch`      | `prop_block_adjacent_chainIds b`        | The block uses the correct set of adjacent chainIds for the chain graph for the Chainweb version. |
+| block   | ✗        | `MissingPayload`             | cf. note below                          | The payload of the block exists. This property is enforced indirectly in Pact service as part of payload validation. |
+| block   | ✓        | `IncorrectPayloadHash`       | cf. note below                          | The payload hash matchs the payload hash that results from payload validation |
+| parent  | ✓        | `IncorrectHeight`            | `prop_block_height s`                   | The height of the genesis block header is 0 and the block height of the parent header plus one, otherwise. |
+| parent  | ✓        | `VersionMismatch`            | `prop_block_chainwebVersion s`          | The chainweb version of the header equals the version of the parent header. |
+| parent  | ✓        | `IncorrectWeight`            | `prop_block_weight s`                   | The weight of the block header is difficulty of the POW target of the header plus the weight of the parent header. |
+| parent  | ✓        | `ChainMismatch`              | `prop_block_chainId s`                  | The chain id of the block header equals the chain id of the parent header. |
+| parent  | ✗        | `MissingParent`              | `validateBlockParentExists l h`         | The referenced parent header exists. |
+| parent  | ✓        | `IncorrectEpoch`             | `prop_block_epoch s`                    | The epoch start time of the first block of an epoch equals the block creation time of the parent block. For all other blocks the epoch start time equals the epoch start time of the parent block. |
+| parents | ✓        | `IncorrectTarget`            | `prop_block_target s`                   | The target of the first block of an epoch is the adjusted target of the previous epoch. For all other blocks the target equals the target of the parent block. |
+| parents | ✓        | `CreatedBeforeParent`        | `prop_block_creationTime s`             | The creation time of the block header is strictly larger than the creation time of all parent headers. |
+| parents | ✓        | `AdjacentParentChainMismatch`| `prop_block_adjacent_parents s`         | Adjacent parent hashes reference blocks on their respective chain. |
+| parents | ✓        | `InvalidAdjacentVersion`     | `prop_block_adjacent_parents_version s` | The chainweb version of all adjancent parents match the version of the validated header. |
+| parents | ✗        | `MissingAdjacentParent`      | `validateAllParentsExist l h`           | All referenced adjacent parent headers exist. |
+| cut     | ✓        | `InvalidBraiding`            | cf. note below                        | The braiding property is enforced in the cut merge algorithm , namely in `monotonicCutExtension`. The property that is checked in the cut validation is stronger than the braiding property that we could check as block validation (which is the property that is described in the chainweb paper), but we would have to look back 2 steps in history. |
 
 
 Notes
