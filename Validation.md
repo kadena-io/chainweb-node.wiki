@@ -9,6 +9,8 @@ possible classification of requirements for Chainweb.
     happen.
 
     All data that is authenticated is available, i.e. the hash can be checked.
+    (This property will be relaxed in the future with the introduction of
+    shallow nodes.)
 
     All authenticated data satisfies all correctness constraints.
 
@@ -42,74 +44,68 @@ possible classification of requirements for Chainweb.
 
 The reminder of this document is concerned only with *Chainweb Consistency*.
 
-# Block Validation
+# Block Header Validation
 
 We distinguish between intrinsic and inductive properties. Intrinsic properties
 are properties of just a single block header and don't depend on the chain
-context. Inductive properties relate the block header to it's context in a chain
-and are established inductively with respect to the parent header.
+context. Inductive properties relate the block header to its context in a chain
+and are established inductively with respect to the parent header and the
+adjacent parent headers.
 
 Most (pure) properties of block headers are implemented in the module
 [Chainweb.BlockHeader.Validation](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs).
 The module is well documented, and the code of most properties is short and easy
 to understand.
 
-## Chain Properties
+## Block Header Validation Failures
 
-Intrinsic block header properties:
+All block header validation failures are defined in [Chainweb.BlockHeader.Validation](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs).
 
-1.  [`prop_block_hash`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs):
-    The block hash of the block header is the result of computing the hash for
-    the block.
+For validation failures we distinguish between *definite* and *ephemeral*
+failures.
 
-2.  [`prop_block_pow`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs):
-    The POW hash of the block header is smaller than the target.
+Definite block validation failures are independent of any external context. A
+block for which validation fails with one of these failures must be discarded.
 
-3.  [`prop_block_genesis_parent`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs):
-    A block header is the genesis block header of the chain and the Chainweb
-    version of the block header if and only if the parent hash is the genesis
-    parent hash of the respective chain and Chainweb version.
+No node on the Chainweb network should propgate blocks with these failures. If a
+block that causes a definite validation failure is receveived from a Chainweb
+node, that Chainweb node should be blacklisted or removed from the peer
+database.
 
-4.  [`prop_block_genesis_target`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs):
-    If a block header is the genesis block header of the chain and the Chainweb
-    version of the block header then the block target is the genesis block
-    target of the respective chain and Chainweb version.
+Ephemaral block validation failures depend on a local context and validation *may*
+succeed in the future. In case of 'BlockInTheFuture' validation *will*
+eventually succeed.
 
-5.  [`prop_block_current`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs): The creation time of the block header is smaller or
-    equal the current time.
+## Block Header Validation Properties
 
-Inductive block header properties:
+| Context      | Definite | Failure                     | Property                                | Description|
+| ------------ | :------: | --------------------------- | --------------------------------------- | ---------- |
+| block        | ✓        | IncorrectGenesisParent      | `prop_block_genesis_parent b`           | A block header is the genesis block header of the chain and the Chainweb version of the block header if and only if the parent hash is the genesis parent hash of the respective chain and Chainweb version. |
+| block        | ✓        | IncorrectGenesisTarget      | `prop_block_genesis_target b`           | If a block header is the genesis block header of the chain and the Chainweb version of the block header then the block target is the genesis block target of the respective chain and Chainweb version. |
+| block        | ✓        | IncorrectHash               | `prop_block_hash b`                     | The block hash of the block header is the result of computing the hash for the block. |
+| block        | ✓        | IncorrectPow                | `prop_block_pow b`                      | The POW hash of the block header is smaller than the target. |
+| block        | ✗        | BlockInTheFuture            | `prop_block_current t b`                | The creation time of the block header is smaller or equal the current time. |
+| block        | ✓        | InvalidFeatureFlags         | `prop_block_featureFlags b`             | The feature flags of the block are all zero. |
+| block        | ✓        | AdjacentChainMismatch       | `prop_block_adjacent_chainIds b`        | The block uses the correct set of adjacent chainIds for the chain graph for the Chainweb version. |
+| block        | ✗        | MissingPayload              | cf. note below                          | The payload of the block exists. This property is enforced indirectly in Pact service as part of payload validation. |
+| block        | ✓        | IncorrectPayloadHash        | cf. note below                          | The payload hash matchs the payload hash that results from payload validation |
+| parent       | ✓        | IncorrectHeight             | `prop_block_height s`                   | The height of the genesis block header is 0 and the block height of the parent header plus one, otherwise. |
+| parent       | ✓        | VersionMismatch             | `prop_block_chainwebVersion s`          | The chainweb version of the header equals the version of the parent header. |
+| parent       | ✓        | IncorrectWeight             | `prop_block_weight s`                   | The weight of the block header is difficulty of the POW target of the header plus the weight of the parent header. |
+| parent       | ✓        | ChainMismatch               | `prop_block_chainId s`                  | The chain id of the block header equals the chain id of the parent header. |
+| parent       | ✗        | MissingParent               | `validateBlockParentExists l h`         | The referenced parent header exists. |
+| parent       | ✓        | IncorrectEpoch              | `prop_block_epoch s`                    | The epoch start time of the first block of an epoch equals the block creation time of the parent block. For all other blocks the epoch start time equals the epoch start time of the parent block. |
+| parents      | ✓        | IncorrectTarget             | `prop_block_target s`                   | The target of the first block of an epoch is the adjusted target of the previous epoch. For all other blocks the target equals the target of the parent block. |
+| parents      | ✓        | CreatedBeforeParent         | `prop_block_creationTime s`             | The creation time of the block header is strictly larger than the creation time of all parent headers. |
+| parents      | ✓        | AdjacentParentChainMismatch | `prop_block_adjacent_parents s`         | Adjacent parent hashes reference blocks on their respective chain. |
+| parents      | ✓        | InvalidAdjacentVersion      | `prop_block_adjacent_parents_version s` | The chainweb version of all adjancent parents match the version of the validated header. |
+| parents      | ✗        | MissingAdjacentParent       | `validateAllParentsExist l h`           | All referenced adjacent parent headers exist. |
+| grandparents | ✓        | InvalidBraiding             | cf. note below                        | The braiding property is enforced in the cut merge algorithm , namely in `monotonicCutExtension`. The property that is checked in the cut validation is stronger than the braiding property that we could check as block validation (which is the property that is described in the chainweb paper), but we would have to look back 2 steps in history. |
 
-6.  [`prop_block_height`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs):
-    The height of the genesis block header is 0 and the block height of the
-    parent header plus one, otherwise.
 
-7.  [`prop_block_chainwebVersion`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs):
-    The chainweb version of the header equals the version of the parent header.
+Notes
 
-8.  [`prop_block_creationTime`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs):
-    The creation time of the block header is strictly larger than the creation
-    time of the parent header.
-
-9.  [`prop_block_weight`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs):
-    The weight of the block header is difficulty of the POW target of the header
-    plus the weight of the parent header.
-
-10. [`prop_block_chainId`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs):
-    The chain id of the block header equals the chain id of the parent header.
-
-11. [`prop_block_target`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs):
-    The given target of the block is not correct. The target of the first block
-    of an epoch is the adjusted target of the previous epoch. For all other
-    blocks the target equals the target of the parent block.
-
-12. [`prop_block_epoch`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/BlockHeader/Validation.hs):
-    The epoch start time value of the block is incorrect. The epoch start time
-    of the first block of an epoch equals the block creation time of that block.
-    For all other blocks the epoch start time equls the epoch start time of the
-    parent block.
-
-13. [`prop_payload_hash`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/Sync/WebBlockHeaderStore.hs#L299):
+*   [`IncorrectPayloadHash`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/Sync/WebBlockHeaderStore.hs#L299):
     The payload hash matches the payload hash computed from the
     `PayloadWithOutputs` data structure that results from calling pact
     validation with the `PayloadData` of the block for the parent hash of the
@@ -118,50 +114,21 @@ Inductive block header properties:
     The match of the payload hashes is checked in
     [PactExecutionService](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/Pact/PactService.hs#L310)
 
-## Chainweb Properties:
+*   Braiding is implied by cut validation, which provides a stronger guarantee.
+    In particular each block that is part of a cut satisfies the braiding
+    invariant.
 
-Intrinsic:
+    It is enforced in the cut merge algorithm , namely in
+    `monotonicCutExtension`. The property that is checked in cut validation is
+    stronger than the braiding property (which is described in the Chainweb
+    white paper).
+  
+    To enforce it as part of block header validation one would have to look back
+    2 steps in history.
 
-14. [`prop_block_adjacent_chains`](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/Sync/WebBlockHeaderStore.hs#L279):
-    There is an adjacent parent entry for each adjacent chain of the chain of
-    the block header for the Chainweb version of the block header.
-
-    This is also checked each time a block header is decoded.
-
-Inductive:
-
-15.  `prop_block_adjacent_chainId`:
-    The chain id of an adjacent block header is the same as the chain id of the
-    block header.
-
-16.  `prop_block_adjacent_chainwebVersion`:
-    The chainweb version of an adjacent block header is the same as the chainweb
-    version of the block header.
-
-Existence of adjacent parent hashes is guaranteed by the
-[dependency resolution
-code](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/Sync/WebBlockHeaderStore.hs#L279)
-
-Braiding is implied by cut validation, which provides a stronger guarantee. In
-particular each block that is part of a cut satisfies the braiding invariant.
-
-## Enforced Implicitely
-
-Not explicitly checked but covered by other validation properties:
-
-*   `prop_block_adjacent_chains` (covered by adjacent parent validation)
-*   `prop_block_adjacent_chainId` (covered by adjacent parent validation + chain properties)
-*   `prop_block_adjacent_chainwebVersion` (covered by adjacent parent validation + chain properties)
-
-## Optional
-
-17.  `prop_block_adjacent_creationTime`:
-    creation time of an adjacent block header is strictly smaller than the creation time of
-    the block header.
-
-There is a [TODO](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/Sync/WebBlockHeaderStore.hs#L289)
-for adding the additional (but currently not strictly needed) guarantee that all
-block headers in the block header database have a valid braiding.
+*   There is a [TODO](https://github.com/kadena-io/chainweb-node/blob/master/src/Chainweb/Sync/WebBlockHeaderStore.hs#L289)
+    for adding the additional (but currently not strictly needed) guarantee that all
+    block headers in the block header database have a valid braiding.
 
 # Cut Validation
 
@@ -177,6 +144,8 @@ In particular it is guaranteed that
 
 # Payload Validation
 
+## Pact Service
+
 The following list is incomplete.
 
 1.  Each transaction hash is unique
@@ -187,9 +156,18 @@ The following list is incomplete.
     on the chain for the given block. I.e. the db state at the beginning of the
     transaction is the db state at the end of the previous transaction.
 
-3.  Chain id is matches the chain id of the block
+3.  Chain id matches the chain id of the block
 
 4.  Chainweb version matches the version of the block
+
+TODO: timing validation, a continuation/x-chain mint is executed at most once,
+merkle validation, max block gas limit, processing timeouts, gas processing,
+coinbase properties, signature validation, txhash validation, etc.
+
+## Pact
+
+TODO: refer to pact documentation. describe how pact execution flags and pact
+version is guaranteed and checked.
 
 # Implementation
 
