@@ -183,7 +183,7 @@ Block header Merkle trees for a single Chainweb chain are linked linearly. The d
 
 Merkle trees for the chainweb chains are linked together in a DAG according to the Chainweb graph. Therefor with increasing depth there is an increasingly (exponentially) large number of different path between any two blocks.
 
-A benefit of a linear tree is that a block at height `n` can be created and verified by using only blocks at height `n - 1`, which enables shallow nodes both for mining and validation.
+A benefit of a linear tree is that a block at height `n` can be created and verified by using only blocks at height `n - 1`, which enables shallow nodes both for mining and validation. Even with full nodes, a balanced Merkle tree over block history would require random access history lookup during block creation and validation. Making the tree creation and validation inductive (so that only constant depth history lookups are needed), would add logarithmic (in the block history size) storage overhead to the block headers.
 
 The following diagram shows the overall structure of the chain Merkle tree:
 
