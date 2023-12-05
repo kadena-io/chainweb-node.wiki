@@ -164,6 +164,36 @@ TODO: timing validation, a continuation/x-chain mint is executed at most once,
 merkle validation, max block gas limit, processing timeouts, gas processing,
 coinbase properties, signature validation, txhash validation, etc.
 
+Pact service transaction validation is implemented in
+[`Chainweb.Pact.PactService.ExecBlock.validateChainwebTxs`](https://github.com/kadena-io/chainweb-node/blob/6996c54f5627178de10c9177f49b081214715d0f/src/Chainweb/Pact/PactService/ExecBlock.hs#L200).
+It is called in
+* [`execNewBlock`](https://github.com/kadena-io/chainweb-node/blob/6996c54f5627178de10c9177f49b081214715d0f/src/Chainweb/Pact/PactService.hs#L528),
+* [`execPreInsertCheck`](https://github.com/kadena-io/chainweb-node/blob/6996c54f5627178de10c9177f49b081214715d0f/src/Chainweb/Pact/PactService.hs#L871), and
+* [`execBlock`](https://github.com/kadena-io/chainweb-node/blob/6996c54f5627178de10c9177f49b081214715d0f/src/Chainweb/Pact/PactService/ExecBlock.hs#L108).
+
+`execBlock` is called by
+[`execValidateBlock`](https://github.com/kadena-io/chainweb-node/blob/6996c54f5627178de10c9177f49b081214715d0f/src/Chainweb/Pact/PactService.hs#L782) and in [`fastForward`](https://github.com/kadena-io/chainweb-node/blob/6996c54f5627178de10c9177f49b081214715d0f/src/Chainweb/Pact/PactService/Checkpointer.hs#L413C1-L413C12)
+during replay.
+
+`validateChainwebTxs` is called for all transactions in a block *before* Pact
+validation of the transaction in a block. It includes the following checks:
+
+* `checkUnique` (assert that a tx hasn't been executed before),
+* `checkTxHash` (assert tht the tx hash is computed correctly),
+* `checkTxSigs` (assert that all signatures are correct),
+* `checkTimes` (assert that creation time and ttl of the transaction are valid and match the local pact time),
+* `checkCompile` (assert that the transaction code can be compiled)
+* `doByGas` (this check is skipped for `execBlock`. TODO: why? because it is
+  done later during tx evaluation?)
+
+TODO:
+* details of timing check
+* max gas limit
+* resulting payload hash
+* chainweb version
+* chain id
+* merkle proofs / verify-spv
+
 ## Pact
 
 TODO: refer to pact documentation. describe how pact execution flags and pact
