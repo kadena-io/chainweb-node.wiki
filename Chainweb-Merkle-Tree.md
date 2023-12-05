@@ -81,7 +81,7 @@ The binary encoding for block headers is described on the [Block Header Binary E
 
 Encodings for the payload Merkle trees are defined by the Pact smart contract language
 and Pact service in chainweb-node. The content of the payload is not relevant for chainweb
-consensus.
+consensus. Details of the payload structure can be found in the wikipage about the [Chain database](https://github.com/kadena-io/chainweb-node/wiki/Chain-Database-Format).
 
 # Chainweb Graphs
 
