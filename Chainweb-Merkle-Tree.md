@@ -1,6 +1,6 @@
 # Merke Log Trees
 
-Chainweb uses the `merkle-log` package for the chain Merkle tree.
+Chainweb uses the [merkle-log](https://hackage.haskell.org/package/merkle-log) package for the chain Merkle tree.
 
 Merkle trees are balanced binary trees which can be nested by including the root of a sub-tree as leaf in a Merkle tree.
 
