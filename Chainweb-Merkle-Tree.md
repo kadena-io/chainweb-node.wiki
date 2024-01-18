@@ -79,6 +79,21 @@ in big endian encoding. For chainweb it is defined as follows:
 
 The binary encoding for block headers is described on the [Block Header Binary Encoding](https://github.com/kadena-io/chainweb-node/wiki/Block-Header-Binary-Encoding) page.
 
+The order of the fields block header fields in the Merkle tree is as follows (cf. [implementation](https://github.com/kadena-io/chainweb-node/blob/3ef504b555860e077dc444976a23125ddab05193/src/Chainweb/BlockHeader.hs#L757)):
+
+1. flags
+2. time
+3. parent
+4. target
+5. payload
+6. chain
+7. weight
+8. height
+9. version
+10. epoch start
+11. nonce
+12. sorted list of adjacent hashes
+
 Encodings for the payload Merkle trees are defined by the Pact smart contract language
 and Pact service in chainweb-node. The content of the payload is not relevant for chainweb
 consensus. Details of the payload structure can be found in the wikipage about the [Chain database](https://github.com/kadena-io/chainweb-node/wiki/Chain-Database-Format).
