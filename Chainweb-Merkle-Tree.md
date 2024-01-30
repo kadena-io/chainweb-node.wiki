@@ -28,25 +28,27 @@ in
 
 There are two types of leafs in a Merkle tree:
 
-1. Tree nodes: the value is the root of a sub-Merkle tree without additional hashing.
+1. Tree nodes: the value is the root of a sub-Merkle tree *without* additional
+   hashing or tagging.
 2. Input nodes: the value is the tagged hash of the indexed data.
 
 Node values are computed as follows:
 
-* leaf node: 
+* leaf node:
     * for input node with data `d` : `hash(0x00 <> tag(type(d)) <> bytes(d))`
     * for tree node with sub-Merkle root `r`: `r`
 * inner node: `hash(0x01 <> child_0 <> child_1)`
 
-The `tag` function is a domain specific function that disambiguates serialized input
-data based on type.
+The `tag` function is a domain specific function that disambiguates serialized
+input data based on type (cf. below).
 
 # Chainweb Merkle Hash Function
 
 The chainweb Merkle tree uses `SHA512-256` as hash function.
 
-The domain specific function `tag` assigns each type a unique a 16-bit value 
-in big endian encoding before the value is hashed. For chainweb it is defined as follows:
+The domain specific function `tag` assigns each type a unique a 16-bit value in
+big endian encoding before the value is hashed (in addition to the Merkle node
+tag as described above). The following tag values are used in Chainweb:
 
 ```hs
     type MerkleTagVal ChainwebHashTag 'ChainIdTag = 0x0002
@@ -70,6 +72,54 @@ in big endian encoding before the value is hashed. For chainweb it is defined as
     type MerkleTagVal ChainwebHashTag 'PactEventTag = 0x0034
 ```
 
+# Payload Merkle Trees
+
+Transactions and transaction outputs are indexed in separate Merkle trees.
+Usually, SPV proofs only use transaction outputs.
+
+The list of transactions and transaction outputs are of the same size.
+
+The order of transactions and outputs is the order in which they are processed
+within the block, which is also order in which they are returned in API queries.
+`MinerData` is the first entry in the transaction tree and `Coinbase` the first
+entry in the outputs tree.
+
+`MinerData` and `Coinbase` are always present. The
+lists of tranactions and outputs can be empty for some blocks.
+
+
+```mermaid
+graph TD
+  subgraph bpt [BlockPayload]
+    direction TB
+    bph{{BlockPayloadHash}}
+    bph --> btt
+    bph --> bot
+
+    subgraph btt [BlockTransactions]
+      direction TB
+      bth{{BlockTransactionsHash}}
+      bth --> txs[/MinerData, Transactions \]
+    end
+
+    subgraph bot [BlockOutputs]
+      direction TB
+      boh{{BlockOutputsHash}}
+      boh --> outs[/Coinbase, Outputs\]
+    end
+  end
+```
+
+The REST API of chainweb-node returns the payload structures in base64Url
+encoding. For the Merkle tree the unencoded binary content (usually some unicode
+text) is hashed (subject to proper tagging as described above).
+
+The format of payload data is defined by the Pact smart contract language
+and Pact service in chainweb-node. The content of the payload is not relevant for chainweb
+consensus. Details of the payload structure can be found in the wikipage about the [Chain database](https://github.com/kadena-io/chainweb-node/wiki/Chain-Database-Format).
+
+# Block Header Merkle Tree
+
 The binary encoding for block headers is described on the [Block Header Binary Encoding](https://github.com/kadena-io/chainweb-node/wiki/Block-Header-Binary-Encoding) page.
 
 The order of the fields block header fields in the Merkle tree is as follows (cf. [implementation](https://github.com/kadena-io/chainweb-node/blob/3ef504b555860e077dc444976a23125ddab05193/src/Chainweb/BlockHeader.hs#L757)):
@@ -87,35 +137,11 @@ The order of the fields block header fields in the Merkle tree is as follows (cf
 11. nonce
 12. sorted list of adjacent hashes
 
-Encodings for the payload Merkle trees are defined by the Pact smart contract language
-and Pact service in chainweb-node. The content of the payload is not relevant for chainweb
-consensus. Details of the payload structure can be found in the wikipage about the [Chain database](https://github.com/kadena-io/chainweb-node/wiki/Chain-Database-Format).
+The depth of the tree and thus of Merkle proofs is logarithmic in the size of
+the block (header + payload).
 
-# Chainweb Graphs
-
-At genesis the Kadena mainnet was using the Petersen graph as Chainweb graph:
-
-![petersen-graph](https://kroki.io/tikz/svg/eNplj81uwyAQhO95inkAUjk__RPyKe_Qi21Va0AJCgYLsKIW8e4FR41U9TKHmf1md3vpxDIpG4WhELqor99MeDcPKUSykoyzKm_6JagaGT168l9ponj57549zZfwdAe9LAOjOmubflc8jArNWsTFl26gX0F0wjhxvemgmG2fGayTKrRJeroxCO2FUXlAKgCQ0HDsOPYcB44jR8Z2uyZhGe91p0-LztKkWmL4aFNpfGF4ZXhjeM8DX6ebgmFf5VhlV-VQpal55sCmV1b-vXh1Hk_9AIMGanw=)
-
-Since block height 852,054 (~2020-08-20 16:00:00) the Chainweb on the Kadena mainnet graph is the twenty chain graph:
-
-![twenty-chain-graph](https://kroki.io/tikz/svg/eNqdksGKgzAQhu99irnsbVyctraWID3vC-xFy5LGoKE2SqLIrvjum8S2sBSWZS9_cGa-LwmxKFsxXKXuRcOtzXt1-UJh2u402Z7rkjetlvOqGKz0rUadDTef05X39XO1Mryr7esCmtINnGWl9HTf4lHwUKdEPxjnBigCCLloWnEZlZWoswRBt6W02VQaPiIIZUQj5xNMDgCYIGGwY7BnkDI4MJghikLHDudF9_ahIX_PphgJ17jBrYOjKHdHF7XS1enmCcsz2NXcyoziGME5yEl2SGukFMmJ2IN6gbodQXANowR_VJBlJS3U0sjjr-70pk6QCGmPtEE63NUz-8tlVv9yJ46EvY-Dj52P1Eey9Cn2H0Qh1yE3Ibc-l5HgoIBSUFEwUDBSzPzQyl_DLYXU5c8nD5XHX_ENjeu4Ug==)
-
-The graphs have the following properties:
-
-|  | Petersen graph | twenty chain graph |
-| ----- | -- | -- |
-| order | 10 | 20 |
-| size | 30 | 60 |
-| degree | 3| 3 |
-| diameter | 2| 3 |
-
-
-# Block Header Merkle Tree
-
-The depth of the tree and thus of Merkle proofs is logarithmic in the size of the block (header + payload).
-
-The following diagram shows the structure of a Block Header Merkle tree for a twenty chain graph.
+The following diagram shows the structure of a Block Header Merkle tree for a
+twenty chain graph.
 
 Legend:
 
@@ -148,7 +174,7 @@ graph TD
 
   subgraph bht [BlockHeader]
     direction TB
-    
+  
     %% root
     bhash{{BlockHash}}
 
@@ -172,11 +198,12 @@ graph TD
     n0( ) --> bf & bc
     n1( ) --> bp & bt
     n2( ) --> n0 & n1
-    n2 ~~~ bpt
+    n2 ~~~~ bpt
     n3( ) --> bpt
     n3( ) --> bi
     n4( ) --> bw & bh
     n5( ) --> n3 & n4
+    n5 ~~~~ bi
     n6( ) --> n2 & n5
     n7( ) --> bv & be
     n8( ) --> bn & ba1
@@ -189,11 +216,21 @@ graph TD
 
 # Chainweb Merkle Tree
 
-Block header Merkle trees for a single Chainweb chain are linked linearly. The depth of the tree is thus linear in the block height. Hence the size of Merkle proofs for a range of blocks are linear in the size of the range.
+Block header Merkle trees for a single Chainweb chain are linked linearly. The
+depth of the tree is thus linear in the block height. Hence the size of Merkle
+proofs for a range of blocks are linear in the size of the range.
 
-Merkle trees for the chainweb chains are linked together in a DAG according to the Chainweb graph. Therefor with increasing depth there is an increasingly (exponentially) large number of different path between any two blocks.
+Merkle trees for the chainweb chains are linked together in a DAG according to
+the Chainweb graph. Therefor with increasing depth there is an increasingly
+(exponentially) large number of different path between any two blocks.
 
-A benefit of a linear tree is that a block at height `n` can be created and verified by using only blocks at height `n - 1`, which enables shallow nodes both for mining and validation. Even with full nodes, a balanced Merkle tree over block history would require random access history lookup during block creation and validation. Making the tree creation and validation inductive (so that only constant depth history lookups are needed), would add logarithmic (in the block history size) storage overhead to the block headers.
+A benefit of a linear tree is that a block at height `n` can be created and
+verified by using only blocks at height `n - 1`, which enables shallow nodes
+both for mining and validation. Even with full nodes, a balanced Merkle tree
+over block history would require random access history lookup during block
+creation and validation. Making the tree creation and validation inductive (so
+that only constant depth history lookups are needed), would add logarithmic (in
+the block history size) storage overhead to the block headers.
 
 The following diagram shows the overall structure of the chain Merkle tree:
 
@@ -277,6 +314,27 @@ graph TB
 
 ----
 
+# Chainweb Graphs
+
+At genesis the Kadena mainnet was using the Petersen graph as Chainweb graph:
+
+![petersen-graph](https://kroki.io/tikz/svg/eNplj81uwyAQhO95inkAUjk__RPyKe_Qi21Va0AJCgYLsKIW8e4FR41U9TKHmf1md3vpxDIpG4WhELqor99MeDcPKUSykoyzKm_6JagaGT168l9ponj57549zZfwdAe9LAOjOmubflc8jArNWsTFl26gX0F0wjhxvemgmG2fGayTKrRJeroxCO2FUXlAKgCQ0HDsOPYcB44jR8Z2uyZhGe91p0-LztKkWmL4aFNpfGF4ZXhjeM8DX6ebgmFf5VhlV-VQpal55sCmV1b-vXh1Hk_9AIMGanw=)
+
+Since block height 852,054 (~2020-08-20 16:00:00) the Chainweb on the Kadena
+mainnet graph is the twenty chain graph:
+
+![twenty-chain-graph](https://kroki.io/tikz/svg/eNqdksGKgzAQhu99irnsbVyctraWID3vC-xFy5LGoKE2SqLIrvjum8S2sBSWZS9_cGa-LwmxKFsxXKXuRcOtzXt1-UJh2u402Z7rkjetlvOqGKz0rUadDTef05X39XO1Mryr7esCmtINnGWl9HTf4lHwUKdEPxjnBigCCLloWnEZlZWoswRBt6W02VQaPiIIZUQj5xNMDgCYIGGwY7BnkDI4MJghikLHDudF9_ahIX_PphgJ17jBrYOjKHdHF7XS1enmCcsz2NXcyoziGME5yEl2SGukFMmJ2IN6gbodQXANowR_VJBlJS3U0sjjr-70pk6QCGmPtEE63NUz-8tlVv9yJ46EvY-Dj52P1Eey9Cn2H0Qh1yE3Ibc-l5HgoIBSUFEwUDBSzPzQyl_DLYXU5c8nD5XHX_ENjeu4Ug==)
+
+The graphs have the following properties:
+
+|  | Petersen graph | twenty chain graph |
+| ----- | -- | -- |
+| order | 10 | 20 |
+| size | 30 | 60 |
+| degree | 3| 3 |
+| diameter | 2| 3 |
+
+
 # Appendix: Chain Graph Sources
 
 Petersen graph:
@@ -307,7 +365,7 @@ Twenty chain graph:
   \graph [clockwise,n=5, nodes={draw, circle}] {
     { 5; 6; 7; 8; 9; } --
     subgraph I_n [V={0,1,2,3,4}] --[matching]
-    { 
+    {
         subgraph I_n [phase=100, V={10,16,12,18,14}];
         % how can we draw edges here?
         subgraph I_n [phase=80, V={15,11,17,13,19}];
@@ -315,8 +373,8 @@ Twenty chain graph:
     subgraph I_n [V={0,1,2,3,4}] --
     subgraph I_n [phase=80, V={15,11,17,13,19}];
     5 -- 7 -- 9 -- 6 -- 8 -- 5;
-    10 -- 11 -- 12 -- 13 -- 14 -- 
-    15 -- 16 -- 17 -- 18 -- 19 -- 10;    
+    10 -- 11 -- 12 -- 13 -- 14 --
+    15 -- 16 -- 17 -- 18 -- 19 -- 10;  
   };  
 \end{tikzpicture}
 \end{document}
