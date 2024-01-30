@@ -72,6 +72,16 @@ tag as described above). The following tag values are used in Chainweb:
     type MerkleTagVal ChainwebHashTag 'PactEventTag = 0x0034
 ```
 
+# Legend for Tree Diagrams
+
+Legend:
+
+* diamond nodes: Merkle tree roots of nested Merkle trees
+* rounded nodes: data leafs
+* round nodes: internal Merkle tree nodes
+* trapezoid: sub-Merkle trees with the listed leaf nodes
+* sub-graphs: nested Merkle trees
+
 # Payload Merkle Trees
 
 Transactions and transaction outputs are indexed in separate Merkle trees.
@@ -142,14 +152,6 @@ the block (header + payload).
 
 The following diagram shows the structure of a Block Header Merkle tree for a
 twenty chain graph.
-
-Legend:
-
-* diamond nodes: Merkle tree roots of nested Merkle trees
-* rounded nodes: data leafs
-* round nodes: internal Merkle tree nodes
-* trapezoid: sub-Merkle trees with the listed leaf nodes
-* sub-graphs: nested Merkle trees
 
 ```mermaid
 graph TD
