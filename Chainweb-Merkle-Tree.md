@@ -76,8 +76,6 @@ tag as described above). The following tag values are used in Chainweb:
 
 # Legend for Tree Diagrams
 
-Legend:
-
 * diamond nodes: Merkle tree roots of nested Merkle trees
 * rounded nodes: data leafs
 * round nodes: internal Merkle tree nodes
