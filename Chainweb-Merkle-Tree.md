@@ -134,18 +134,11 @@ The binary encoding for block headers is described on the [Block Header Binary E
 
 The order of the fields block header fields in the Merkle tree is as follows (cf. [implementation](https://github.com/kadena-io/chainweb-node/blob/3ef504b555860e077dc444976a23125ddab05193/src/Chainweb/BlockHeader.hs#L757)):
 
-1. flags
-2. time
-3. parent
-4. target
-5. payload
-6. chain
-7. weight
-8. height
-9. version
-10. epoch start
-11. nonce
-12. sorted list of adjacent hashes
+```
+(flags, time, parent, target, payload, chain, weight, height, version, epoch_start, nonce) + adjacent_hashes
+```
+
+The `adjacent_hashes` are sorted numerically by chain id.
 
 The depth of the tree and thus of Merkle proofs is logarithmic in the size of
 the block (header + payload).
