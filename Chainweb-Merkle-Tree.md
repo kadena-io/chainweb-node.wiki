@@ -153,25 +153,6 @@ Legend:
 
 ```mermaid
 graph TD
-  subgraph bpt [BlockPayload]
-    direction TB
-    bph{{BlockPayloadHash}}
-    bph --> btt
-    bph --> bot
-
-    subgraph btt [BlockTransactions]
-      direction TB
-      bth{{BlockTransactionsHash}}
-      bth --> txs[/MinerData, Transactions \]
-    end
-
-    subgraph bot [BlockOutputs]
-      direction TB
-      boh{{BlockOutputsHash}}
-      boh --> outs[/Coinbase, Outputs\]
-    end
-  end
-
   subgraph bht [BlockHeader]
     direction TB
   
@@ -183,7 +164,7 @@ graph TD
     bc([BlockCreationTime])
     bp{{BlockParentHash}}
     bt([BlockTarget])
-    %% block payloads
+    bpt{{BlockPayloadHash}}
     bi([BlockChainId])
     bw([BlockWeight])
     bh([BlockHeight])
@@ -198,12 +179,10 @@ graph TD
     n0( ) --> bf & bc
     n1( ) --> bp & bt
     n2( ) --> n0 & n1
-    n2 ~~~~ bpt
     n3( ) --> bpt
     n3( ) --> bi
     n4( ) --> bw & bh
     n5( ) --> n3 & n4
-    n5 ~~~~ bi
     n6( ) --> n2 & n5
     n7( ) --> bv & be
     n8( ) --> bn & ba1
