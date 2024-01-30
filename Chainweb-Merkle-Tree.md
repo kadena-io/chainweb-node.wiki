@@ -179,7 +179,9 @@ graph TD
     n0( ) --> bf & bc
     n1( ) --> bp & bt
     n2( ) --> n0 & n1
-    n3( ) --> bpt & bi
+    n2 ~~~ bpt
+    n3( ) --> bpt
+    n3( ) --> bi
     n4( ) --> bw & bh
     n5( ) --> n3 & n4
     n6( ) --> n2 & n5
