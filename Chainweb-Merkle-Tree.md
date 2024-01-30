@@ -134,6 +134,25 @@ Legend:
 
 ```mermaid
 graph TD
+  subgraph bpt [BlockPayload]
+    direction TB
+    bph{{BlockPayloadHash}}
+    bph --> btt
+    bph --> bot
+
+    subgraph btt [BlockTransactions]
+      direction TB
+      bth{{BlockTransactionsHash}}
+      bth --> txs[/MinerData, Transactions \]
+    end
+
+    subgraph bot [BlockOutputs]
+      direction TB
+      boh{{BlockOutputsHash}}
+      boh --> outs[/Coinbase, Outputs\]
+    end
+  end
+
   subgraph bht [BlockHeader]
     direction TB
     
@@ -170,25 +189,6 @@ graph TD
     n10( ) --> ba2 & ba3
     n11( ) --> n9 & n10
     bhash --> n6 & n11
-    
-  subgraph bpt [BlockPayload]
-    direction TB
-    bph{{BlockPayloadHash}}
-    bph --> btt
-    bph --> bot
-
-    subgraph btt [BlockTransactions]
-      direction TB
-      bth{{BlockTransactionsHash}}
-      bth --> txs[/MinerData, Transactions \]
-    end
-
-    subgraph bot [BlockOutputs]
-      direction TB
-      boh{{BlockOutputsHash}}
-      boh --> outs[/Coinbase, Outputs\]
-    end
-  end
   end
 ```
 
