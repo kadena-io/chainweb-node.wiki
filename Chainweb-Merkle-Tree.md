@@ -43,28 +43,21 @@ data based on type.
 
 # Chainweb Merkle Hash Function
 
-The chainweb Merkle tree uses `SHA512_256t` (truncated SHA512) as hash function.
+The chainweb Merkle tree uses `SHA512-256` as hash function.
 
 The domain specific function `tag` assigns each type a unique a 16-bit value 
-in big endian encoding. For chainweb it is defined as follows:
+in big endian encoding before the value is hashed. For chainweb it is defined as follows:
 
 ```hs
-    type MerkleTagVal ChainwebHashTag 'VoidTag = 0x0000
-    type MerkleTagVal ChainwebHashTag 'MerkleRootTag = 0x0001
     type MerkleTagVal ChainwebHashTag 'ChainIdTag = 0x0002
     type MerkleTagVal ChainwebHashTag 'BlockHeightTag = 0x0003
     type MerkleTagVal ChainwebHashTag 'BlockWeightTag = 0x0004
-    type MerkleTagVal ChainwebHashTag 'BlockPayloadHashTag = 0x0005
     type MerkleTagVal ChainwebHashTag 'FeatureFlagsTag = 0x0006
     type MerkleTagVal ChainwebHashTag 'BlockCreationTimeTag = 0x0007
     type MerkleTagVal ChainwebHashTag 'ChainwebVersionTag = 0x0008
-    type MerkleTagVal ChainwebHashTag 'PowHashTag = 0x0009
-    type MerkleTagVal ChainwebHashTag 'BlockHashTag = 0x0010
     type MerkleTagVal ChainwebHashTag 'HashTargetTag = 0x0011
     type MerkleTagVal ChainwebHashTag 'TransactionTag = 0x0013
     type MerkleTagVal ChainwebHashTag 'TransactionOutputTag = 0x0014
-    type MerkleTagVal ChainwebHashTag 'BlockTransactionsHashTag = 0x0015
-    type MerkleTagVal ChainwebHashTag 'BlockOutputsHashTag = 0x0016
     type MerkleTagVal ChainwebHashTag 'MinerDataTag = 0x0017
     type MerkleTagVal ChainwebHashTag 'CoinbaseOutputTag = 0x0018
     type MerkleTagVal ChainwebHashTag 'EpochStartTimeTag = 0x0019
