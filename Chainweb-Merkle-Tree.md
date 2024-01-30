@@ -51,25 +51,25 @@ big endian encoding before the value is hashed (in addition to the Merkle node
 tag as described above). The following tag values are used in Chainweb:
 
 ```hs
-    type MerkleTagVal ChainwebHashTag 'ChainIdTag = 0x0002
-    type MerkleTagVal ChainwebHashTag 'BlockHeightTag = 0x0003
-    type MerkleTagVal ChainwebHashTag 'BlockWeightTag = 0x0004
-    type MerkleTagVal ChainwebHashTag 'FeatureFlagsTag = 0x0006
-    type MerkleTagVal ChainwebHashTag 'BlockCreationTimeTag = 0x0007
-    type MerkleTagVal ChainwebHashTag 'ChainwebVersionTag = 0x0008
-    type MerkleTagVal ChainwebHashTag 'HashTargetTag = 0x0011
-    type MerkleTagVal ChainwebHashTag 'TransactionTag = 0x0013
-    type MerkleTagVal ChainwebHashTag 'TransactionOutputTag = 0x0014
-    type MerkleTagVal ChainwebHashTag 'MinerDataTag = 0x0017
-    type MerkleTagVal ChainwebHashTag 'CoinbaseOutputTag = 0x0018
-    type MerkleTagVal ChainwebHashTag 'EpochStartTimeTag = 0x0019
-    type MerkleTagVal ChainwebHashTag 'BlockNonceTag = 0x0020
+    ChainIdTag = 0x0002
+    BlockHeightTag = 0x0003
+    BlockWeightTag = 0x0004
+    FeatureFlagsTag = 0x0006
+    BlockCreationTimeTag = 0x0007
+    ChainwebVersionTag = 0x0008
+    HashTargetTag = 0x0011
+    TransactionTag = 0x0013
+    TransactionOutputTag = 0x0014
+    MinerDataTag = 0x0017
+    CoinbaseOutputTag = 0x0018
+    EpochStartTimeTag = 0x0019
+    BlockNonceTag = 0x0020
 
-    -- Event Proofs
-    type MerkleTagVal ChainwebHashTag 'OutputEventsTag = 0x0030
-    type MerkleTagVal ChainwebHashTag 'BlockEventsHashTag = 0x0031
-    type MerkleTagVal ChainwebHashTag 'RequestKeyTag = 0x0032
-    type MerkleTagVal ChainwebHashTag 'PactEventTag = 0x0034
+    -- Event Proofs (currently not indexed in the header tree)
+    OutputEventsTag = 0x0030
+    BlockEventsHashTag = 0x0031
+    RequestKeyTag = 0x0032
+    PactEventTag = 0x0034
 ```
 
 # Legend for Tree Diagrams
