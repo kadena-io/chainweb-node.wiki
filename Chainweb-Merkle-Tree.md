@@ -45,7 +45,8 @@ input data based on type (cf. below).
 
 # Chainweb Merkle Hash Function
 
-The chainweb Merkle tree uses `SHA512-256` as hash function.
+The chainweb Merkle tree uses NIST SHA-512/256 from the SHA2 family as hash
+function.
 
 The domain specific function `tag` assigns each type a unique a 16-bit value in
 big endian encoding before the value is hashed (in addition to the Merkle node
