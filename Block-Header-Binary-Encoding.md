@@ -40,6 +40,8 @@ Adjacent Parent:
 
 total: 36 bytes
 
+Generally, the size in bytes for a chain graph of degree $d$ is: $210 + d 36$.
+
 ## Fields
 
 **POW related values**:
