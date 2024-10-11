@@ -5,43 +5,55 @@ Chainweb uses the [merkle-log](https://hackage.haskell.org/package/merkle-log) p
 
 Merkle trees are balanced binary trees which can be nested by including the root of a sub-tree as leaf in a Merkle tree.
 
-For a list of leaf nodes `ls` a Merkle tree is constructed as follows:
+A node in a Merkle tree is represented as the hash of its subtrees.
 
 ```hs
-let
-  go :: [Node] -> [(Int, Node)] -> Node
-
-  -- Create new inner node
-  go t ((h0, v0) : (h1, v1) : s) | h0 == h1 = go t ((h0 + 1, mkNode(v1, v0)) : s)
-
-  -- Add new leaf to stack
-  go (l : t) !s = go t ((0, l) : s)
-
-  -- When all leafs are consumed, process remaining nodes on stack
-  go [] ((h0, v0) : (_, v1) : s) = go [] ((a + 1, mkNode(v1, v0)) : s)
-
-  -- done
-  go _ [] [root] = root
-  go _ [] [] = error "impossible"
-in
-  go ls []
+data Node = Node Digest
 ```
 
 There are two types of leafs in a Merkle tree:
 
-1. Tree nodes: the value is the root of a sub-Merkle tree *without* additional
-   hashing or tagging.
+1. Tree nodes: the value is the root of a nested sub-Merkle tree. The
+   value is used *without* additional hashing or tagging.
 2. Input nodes: the value is the tagged hash of the indexed data.
 
-Node values are computed as follows:
+The `Tag` values are domain specific values that disambiguate serialized
+input data based on the type (cf. below).
 
-* leaf node:
-    * for input node with data `d` : `hash(0x00 <> tag(type(d)) <> bytes(d))`
-    * for tree node with sub-Merkle root `r`: `r`
-* inner node: `hash(0x01 <> child_0 <> child_1)`
+```hs
+data Input = SubTree Node | Leaf Tag ByteString
 
-The `tag` function is a domain specific function that disambiguates serialized
-input data based on type (cf. below).
+mkLeafNode :: Input -> Node
+mkLeafNode (Leaf t d) hash ([0x00] <> t <> d)
+mkLeafNode (SubTree n) = n
+
+mkInnerNode :: Node -> Node -> Node
+mkInnerNode l r = hash ([0x01] <> l <> r)
+```
+
+For a list of leaf nodes `ls` a Merkle tree is constructed as follows:
+
+```hs
+merkleRoot :: [Input] -> Node
+merkleRoot ls = go ls []
+  where
+    go :: [Input] -> [(Int, Node)] -> Node
+
+    -- empty tree
+    go [] [] = hash ""
+
+    -- Create new inner node
+    go t ((h0, v0) : (h1, v1) : s) | h0 == h1 = go t ((h0 + 1, mkInnerNode(v1, v0)) : s)
+
+    -- Add new leaf to stack
+    go (l : t) !s = go t ((0, mkLeafNode l) : s)
+
+    -- When all leafs are consumed, process remaining nodes on stack
+    go [] ((h0, v0) : (_, v1) : s) = go [] ((a + 1, mkInnerNode(v1, v0)) : s)
+
+    -- done
+    go [] [root] = root
+```
 
 # Chainweb Merkle Hash Function
 
