@@ -40,7 +40,7 @@ Adjacent Parent:
 
 total: 36 bytes
 
-Generally, the size in bytes for a chain graph of degree $d$ is: $210 + d 36$.
+Generally, the size in bytes for a [chain graph](https://github.com/kadena-io/chainweb-node/wiki/Chainweb-Merkle-Tree#chainweb-graphs) of degree $d$ is: $210 + d 36$.
 
 ## Fields
 
@@ -84,6 +84,8 @@ Values up to 0x0000FFFF are reserved for production versions (which includes `De
 The work bytes received from the `/miner/work` endpoint is slightly different than the above header format. These headers do not include the block hash, instead prefixing the header above (without hash) with chain id and hash target bytes.
 
 The first 36 bytes are informational. Only the bytes from position 36 to the end are subject of the POW hash computation.
+
+The PoW hash is computed as the `blake2s` hash of the 286 work bytes (the work header without the information bytes), which equal the binary block header bytes without the final block hash. 
 
 The final 8 bytes are the nonce. The creation time is encoded in bytes 44-52 (see above for details of the encoding). Miners are allowed,  but not required, to update the time to reflect the solve time for the block more closely.
 A larger value for the creation time increases the accuracy of difficulty adjustment which is in the interest of miners -- the high difficulty guarantees that the outcome of the race of winning blocks is determined by actual hash power. However, blocks that are predated (i.e. have a a creation time that is in the future) are rejected during block header validation. Leaving the time unchanged is a valid choice.
