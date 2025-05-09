@@ -65,12 +65,13 @@ Please consult the code for details of how the result is rounded.
 `version` identifies the chainweb version. It is a 32 bit value in little endian encoding.
 Values up to 0x0000FFFF are reserved for production versions (which includes `Development` and testnets).
 
-| value      | version     |
-| ---------- | ----------- |
-| 0x00000005 | Mainnet01   |
-| 0x00000001 | Development |
-| 0x00000007 | Testnet04   |
-| 0x00000009 | Testnet05   |
+| value      | version         |
+| ---------- | --------------- |
+| 0x00000005 | Mainnet01       |
+| 0x00000001 | Development     |
+| 0x00000007 | Testnet04       |
+| 0x00000009 | Testnet05       |
+| 0x0000000a | evm-development |
 
 **Other**:
 
