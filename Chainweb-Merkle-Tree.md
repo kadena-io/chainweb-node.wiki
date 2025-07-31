@@ -200,6 +200,54 @@ graph TD
   end
 ```
 
+The following diagram shows the structure of a Block Header Merkle tree for a
+graph of degree 4.
+
+
+```mermaid
+graph TD
+  subgraph bht [BlockHeader]
+    direction TB
+  
+    %% root
+    bhash{{BlockHash}}
+
+    %% leafs
+    bf([BlockFlags])
+    bc([BlockCreationTime])
+    bp{{BlockParentHash}}
+    bt([BlockTarget])
+    bpt{{BlockPayloadHash}}
+    bi([BlockChainId])
+    bw([BlockWeight])
+    bh([BlockHeight])
+    bv([BlockChainwebVersion])
+    be([BlockEpochStart])
+    bn([BlockNonce])
+    ba1{{BlockAdjacentParentHash_1}}
+    ba2{{BlockAdjacentParentHash_2}}
+    ba3{{BlockAdjacentParentHash_3}}
+    ba4{{BlockAdjacentParentHash_4}}
+
+    %% inner nodes
+    n0( ) --> bf & bc
+    n1( ) --> bp & bt
+    n2( ) --> n0 & n1
+    n3( ) --> bpt
+    n3( ) --> bi
+    n4( ) --> bw & bh
+    n5( ) --> n3 & n4
+    n6( ) --> n2 & n5
+    n7( ) --> bv & be
+    n8( ) --> bn & ba1
+    n9( ) --> n7 & n8
+    n10( ) --> ba2 & ba3
+    n11( ) --> n10 & ba4
+    n12( ) --> n9 & n11
+    bhash --> n6 & n12
+  end
+```
+
 # Chainweb Merkle Tree
 
 Block header Merkle trees for a single Chainweb chain are linked linearly. The
