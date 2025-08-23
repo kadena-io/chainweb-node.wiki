@@ -71,7 +71,8 @@ Values up to 0x0000FFFF are reserved for production versions (which includes `De
 | 0x00000001 | Development     |
 | 0x00000007 | Testnet04       |
 | 0x00000009 | Testnet05       |
-| 0x0000000a | evm-development |
+| 0x0000000a | evm-testnet     |
+| 0x0000000b | evm-development |
 
 **Other**:
 
